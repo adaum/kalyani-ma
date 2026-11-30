@@ -882,7 +882,7 @@ function init_tracer() {
   }
 
   const tabs=document.querySelectorAll(".pn-tab"),panels=document.querySelectorAll(".pn-panel");
-  tabs.forEach(tab=>{tab.addEventListener("click",()=>{document.querySelectorAll("audio").forEach(a=>{try{a.pause();}catch(e){}});tabs.forEach(t=>{t.classList.remove("active");t.setAttribute("aria-selected","false");});panels.forEach(p=>p.classList.remove("active"));tab.classList.add("active");tab.setAttribute("aria-selected","true");const tid=tab.getAttribute("data-tab");const target=document.getElementById(tid);if(target)target.classList.add("active");syncTabAudio(tid);});});
+  tabs.forEach(tab=>{tab.addEventListener("click",()=>{document.querySelectorAll("audio").forEach(a=>{try{a.pause();}catch(e){}});tabs.forEach(t=>{t.classList.remove("active");t.setAttribute("aria-selected","false");});panels.forEach(p=>p.classList.remove("active"));tab.classList.add("active");tab.setAttribute("aria-selected","true");const tid=tab.getAttribute("data-tab");const target=document.getElementById(tid);if(target)target.classList.add("active");});});
   document.addEventListener("DOMContentLoaded",()=>{
   const i=document.getElementById("memberId"),l=document.getElementById("aiPromptLinkLine");
   if(!i||!l)return;
@@ -962,42 +962,7 @@ const inp=document.getElementById("memberId"),pBtn=document.getElementById("stam
 })();
 </script>
 <script>
-document.addEventListener("click", function(e) {
-  const btn = e.target.closest(".pn-tab, [data-go-tab]");
-  if (!btn) return;
-  const id = btn.getAttribute("data-tab") || btn.getAttribute("data-go-tab");
-  const map = {
-    "tab-house": ["Kalyani’s First Message", "How the Autonomous House Works", "partner-welcome-audio-v2.mp3"],
-    "tab-sharing": ["Sharing", "Sharing Without Selling", "partner-sharing-audio.mp3"],
-    "tab-blueprint": ["Stamped Blueprint", "Your Personal Stamped Blueprint", "partner-pdf-audio.mp3"],
-    "tab-resources": ["Link Tracking", "How They Found You", "tracking-audio.mp3"]
-  };
-  const box = document.getElementById("pn-top-audio");
-  if (window.innerWidth <= 960) {
-    requestAnimationFrame(() => {
-      const tabBar = document.querySelector(".pn-tabs");
-      const activeTab = tabBar ? tabBar.querySelector('.pn-tab[data-tab="' + id + '"]') : null;
-      if (tabBar && activeTab) {
-        const targetLeft = Math.max(0, activeTab.offsetLeft - tabBar.offsetLeft - 14);
-        tabBar.scrollTo({ left: targetLeft, behavior: "smooth" });
-      }
-    });
-  }
-  if (!box || !map[id]) return;
-  const au = box.querySelector("audio");
-  const title = box.querySelector(".pn-audio-title");
-  const meta = box.querySelector(".pn-audio-meta");
-  const src = au ? au.querySelector("source") : null;
-  const url = "https://kalyani-assets.b-cdn.net/" + map[id][2];
-  if (au) au.pause();
-  if (title) title.textContent = map[id][0];
-  if (meta) meta.textContent = map[id][1];
-  if (au && au.currentSrc !== url) {
-    if (src) src.setAttribute("src", url);
-    au.src = url;
-    au.load();
-  }
-}, true);
+document.addEventListener("click",function(e){const b=e.target.closest(".pn-tab,[data-go-tab]");if(!b)return;const id=b.getAttribute("data-tab")||b.getAttribute("data-go-tab");const m={"tab-house":["Kalyani’s First Message","How the Autonomous House Works","partner-welcome-audio-v2.mp3"],"tab-power3":["Power of 3","How You Earn (USD & INR)","partner-power-of-3-v3.mp3"],"tab-sharing":["Sharing","Sharing Without Selling","partner-sharing-audio.mp3"],"tab-blueprint":["Stamped Blueprint","Your Personal Stamped Blueprint","partner-pdf-audio.mp3"],"tab-resources":["Link Tracking","How They Found You","tracking-audio.mp3"]};const x=document.getElementById("pn-top-audio");if(!x||!m[id])return;const a=x.querySelector("audio"),t=x.querySelector(".pn-audio-title"),d=x.querySelector(".pn-audio-meta"),s=a&&a.querySelector("source"),u="https://kalyani-assets.b-cdn.net/"+m[id][2];if(a)a.pause();if(t)t.textContent=m[id][0];if(d)d.textContent=m[id][1];if(s&&s.getAttribute("src")!==u){s.setAttribute("src",u);a.src=u;a.load();}},true);
 </script>
 
 <script>
