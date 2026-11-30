@@ -32,12 +32,20 @@ function toTitleCase(value) {
     .replace(/(^|[\s'\u2018\u2019-])(\p{L})/gu, (_, boundary, letter) => boundary + letter.toUpperCase());
 }
 
+function sourceFrom(value) {
+  const src = String(value || '').trim().toLowerCase();
+  if (!/^[a-z0-9_-]{1,40}$/.test(src)) return '';
+  return src;
+}
+
 function attributesFrom(body) {
-  const { FIRSTNAME, ref, region } = body || {};
+  const { FIRSTNAME, ref, region, src } = body || {};
+  const source = sourceFrom(src);
   return {
     FIRSTNAME: toTitleCase(FIRSTNAME),
     ...(ref ? { REF: String(ref).trim() } : {}),
     ...(region && String(region).trim() ? { REGION: String(region).trim() } : {}),
+    ...(source ? { SOURCE: source } : {}),
   };
 }
 
