@@ -719,6 +719,7 @@ function init_tracer() {
    debug : false }); 
  } 
 </script>
+<script src="/js/ref-capture.js"></script>
 </head>
 <body>
 
@@ -1177,6 +1178,7 @@ function init_tracer() {
           <p style="margin:0 0 20px; font-size:0.93rem; line-height:1.55; color:#c8d3cc;">Enter your details below and we&rsquo;ll email you the complete 16-page <em>Household Botanical Blueprint</em> PDF within 3 minutes.</p>
           <form id="blueprintEmailForm">
             <input type="hidden" name="ref" id="blueprintRefField" value="">
+            <input type="hidden" name="src" id="blueprintSrcField" value="">
             <label style="display:block; margin-bottom:12px;">
               <span style="display:block; font-size:0.82rem; color:#d7e0da; margin-bottom:5px;">First Name</span>
               <input type="text" name="FIRSTNAME" required placeholder="Your first name" autocapitalize="words" style="width:100%; box-sizing:border-box; padding:12px 14px; border-radius:6px; border:1px solid rgba(217,168,78,0.35); background:#09130e; color:#f7f2e7; font-size:0.95rem;">
@@ -1275,24 +1277,18 @@ document.querySelectorAll(".kalyani-audio-box").forEach(box => {
   const statusBox = document.getElementById("blueprintEmailStatus");
   const refField = document.getElementById("blueprintRefField");
 
-  // 1. Capture ?ref= or ?r= attribution with fallback to 44405
-  const params = new URLSearchParams(window.location.search);
-  const urlRef = (params.get("ref") || params.get("r") || "").replace(/[^a-zA-Z0-9_-]/g, "");
-  if (urlRef) {
-    localStorage.setItem("kalyani_ref", urlRef);
-    params.delete("ref");
-    params.delete("r");
-    const cleanSearch = params.toString();
-    const cleanUrl = window.location.pathname + (cleanSearch ? "?" + cleanSearch : "") + window.location.hash;
-    window.history.replaceState({}, document.title, cleanUrl);
-  }
-  const activeRef = urlRef || localStorage.getItem("kalyani_ref") || DEFAULT_REF;
+  // 1. Attribution is captured site-wide by /js/ref-capture.js (ref + utm_source).
+  const srcField = document.getElementById("blueprintSrcField");
+  const activeRef = (window.kalyaniAttribution && window.kalyaniAttribution.ref(DEFAULT_REF)) || localStorage.getItem("kalyani_ref") || DEFAULT_REF;
+  const activeSrc = (window.kalyaniAttribution && window.kalyaniAttribution.src()) || localStorage.getItem("kalyani_src") || "";
   if (refField) refField.value = activeRef;
+  if (srcField) srcField.value = activeSrc;
 
   // 2. Decorate WhatsApp CTA with active referral ID.
   // The number has to be in the path. https://wa.me/?text=... drops the recipient.
   document.querySelectorAll('a[href*="wa.me"]').forEach((a) => {
-    const msg = encodeURIComponent(`Send Blueprint (Ref: ${activeRef})`);
+    const srcNote = activeSrc ? `, Src: ${activeSrc}` : "";
+    const msg = encodeURIComponent(`Send Blueprint (Ref: ${activeRef}${srcNote})`);
     a.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`;
   });
 
@@ -1326,6 +1322,7 @@ document.querySelectorAll(".kalyani-audio-box").forEach(box => {
 
       const data = Object.fromEntries(new FormData(form).entries());
       if (!data.ref) data.ref = activeRef;
+      if (!data.src) data.src = activeSrc;
 
       try {
         const res = await fetch("/api/subscribe", {
