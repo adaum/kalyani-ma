@@ -706,7 +706,7 @@ describe('Blueprint lead email', () => {
       assert.equal(mail.headers.accept, 'application/json');
       assert.equal(mail.headers['content-type'], 'application/json');
       assert.equal(mail.body.sender.email, 'kalyani@kalyanima.in');
-      assert.deepEqual(mail.body.to, [{ email: 'kalyani@kalyanima.in' }]);
+      assert.deepEqual(mail.body.to, [{ email: 'leads@kalyanima.in' }]);
       assert.equal(mail.body.subject, 'New Kalyani Blueprint Lead (WhatsApp)');
       assert.equal(mail.body.subject.startsWith('New Kalyani Blueprint Lead (WhatsApp)'), true);
       const lines = mail.body.textContent.split('\n');

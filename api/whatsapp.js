@@ -8,7 +8,7 @@ const crypto = require('crypto');
 // (image, audio, video, sticker, location, and so on) are ignored.
 //
 // After Graph accepts that Blueprint reply, a lead note is emailed to
-// kalyani@kalyanima.in through Brevo. That fetch is not awaited. It is
+// leads@kalyanima.in through Brevo. That fetch is not awaited. It is
 // handed to waitUntil so the isolate can finish it after the 200.
 //
 // The signature is an HMAC of the exact request bytes. On the Node helper
@@ -338,6 +338,7 @@ function logSendError(err) {
 
 const BREVO_SMTP_URL = 'https://api.brevo.com/v3/smtp/email';
 const LEAD_ADDRESS = 'kalyani@kalyanima.in';
+const LEAD_NOTIFY_TO = 'leads@kalyanima.in';
 
 function profileName(payload, phone) {
   const wanted = String(phone || '');
@@ -429,7 +430,7 @@ function notifyBlueprintLead(payload, { phone, text, ref, req }) {
       },
       body: JSON.stringify({
         sender: { email: LEAD_ADDRESS, name: 'Kalyani Ma' },
-        to: [{ email: LEAD_ADDRESS }],
+        to: [{ email: LEAD_NOTIFY_TO }],
         subject: 'New Kalyani Blueprint Lead (WhatsApp)',
         textContent: leadEmailText({
           phone,
