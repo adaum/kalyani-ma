@@ -8,6 +8,8 @@ It does **not** reply to status callbacks (`delivered`, `read`, and the rest) or
 
 A valid POST always returns 200, including when the Graph send fails, so Meta does not retry-storm. Message ids are remembered on the warm serverless instance so a retry does not send a second link.
 
+When Graph accepts the Blueprint reply, the handler emails `kalyani@kalyanima.in` through Brevo (`POST https://api.brevo.com/v3/smtp/email`, the existing `BREVO_API_KEY`). The subject is `New Kalyani Blueprint Lead (WhatsApp)`. The body starts with `Request channel: WhatsApp` and includes the sender's WhatsApp number, the profile name when the webhook has one, the same REF `extractRef` put on the link, and SOURCE from a `Src:` note in the inbound text. The email is not awaited. A Brevo failure does not change the WhatsApp reply or the 200. Messages that do not receive the link do not send this mail.
+
 Reply copy (the download line is `https://kalyanima.in/api/blueprint?ref=<ID>`):
 
 ```
@@ -38,6 +40,7 @@ Set these on the Vercel project for Production (and Preview, if you exercise the
 | `WHATSAPP_PHONE_NUMBER_ID` | Phone number ID from WhatsApp Manager (a long numeric id). This is not the display number `+1 430-340-4160`. |
 | `WHATSAPP_VERIFY_TOKEN` | Any long random string you invent. Enter the same string in the Meta webhook form. |
 | `WHATSAPP_APP_SECRET` | Recommended. App Secret from the Meta app (App settings → Basic). Every POST is checked with HMAC SHA-256 of the raw body (`X-Hub-Signature-256`). A mismatch returns 401. |
+| `BREVO_API_KEY` | Same key `/api/subscribe` uses. Sends the Blueprint lead note above. Do not commit it. |
 
 ## Meta webhook
 

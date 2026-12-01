@@ -7,19 +7,22 @@ const { EventEmitter } = require('node:events');
 const { PassThrough } = require('node:stream');
 const handler = require('../api/whatsapp');
 
-const { extractRef, buildReply } = handler;
+const { extractRef, extractSource, buildReply } = handler;
 
 const TOKEN = 'test-whatsapp-token';
 const PHONE_NUMBER_ID = '109876543210';
 const VERIFY_TOKEN = 'verify-token';
 const APP_SECRET = 'test-app-secret';
 const GRAPH_URL = `https://graph.facebook.com/v21.0/${PHONE_NUMBER_ID}/messages`;
+const BREVO_URL = 'https://api.brevo.com/v3/smtp/email';
+const LEAD_KEY = 'xkeysib-test-key';
 
 const savedEnv = {
   WHATSAPP_TOKEN: process.env.WHATSAPP_TOKEN,
   WHATSAPP_PHONE_NUMBER_ID: process.env.WHATSAPP_PHONE_NUMBER_ID,
   WHATSAPP_VERIFY_TOKEN: process.env.WHATSAPP_VERIFY_TOKEN,
   WHATSAPP_APP_SECRET: process.env.WHATSAPP_APP_SECRET,
+  BREVO_API_KEY: process.env.BREVO_API_KEY,
 };
 let originalFetch;
 
@@ -161,6 +164,7 @@ beforeEach(() => {
   process.env.WHATSAPP_PHONE_NUMBER_ID = PHONE_NUMBER_ID;
   process.env.WHATSAPP_VERIFY_TOKEN = VERIFY_TOKEN;
   delete process.env.WHATSAPP_APP_SECRET;
+  delete process.env.BREVO_API_KEY;
   handler.resetSeen();
 });
 
@@ -576,6 +580,275 @@ describe('Web Request handlers', () => {
     } finally {
       for (const [name, fn] of originals) console[name] = fn;
     }
+  });
+});
+
+describe('extractSource', () => {
+  it('reads Src from the homepage prefill and leaves extractRef unchanged', () => {
+    const text = 'Send Blueprint (Ref: 99999, Src: instagram)';
+    assert.equal(extractRef(text), '99999Srcinstagram');
+    assert.equal(extractSource(text), 'instagram');
+    assert.equal(extractSource('Send Blueprint (Ref: 99999)'), '');
+    assert.equal(extractSource('(SRC: IG)'), 'ig');
+    assert.equal(extractSource('Src:instagram'), 'instagram');
+    assert.equal(extractSource('Src: has.dot'), '');
+    assert.equal(extractSource(`Src: ${'a'.repeat(41)}`), '');
+    assert.equal(extractSource(''), '');
+    assert.equal(extractSource(null), '');
+  });
+});
+
+function brevoCalls(calls) {
+  return calls.filter((call) => call.url === BREVO_URL);
+}
+
+function leadTextMessage(body, id, name) {
+  const payload = textMessage(body, id);
+  if (name) {
+    payload.entry[0].changes[0].value.contacts = [
+      { profile: { name: 'Other Person' }, wa_id: '19995550000' },
+      { profile: { name }, wa_id: '15551234567' },
+    ];
+  }
+  return payload;
+}
+
+function captureConsole() {
+  const logs = [];
+  const originals = ['log', 'info', 'warn', 'error', 'debug'].map((name) => [name, console[name]]);
+  for (const [name] of originals) console[name] = (...args) => logs.push(args.join(' '));
+  return {
+    logs,
+    restore() {
+      for (const [name, fn] of originals) console[name] = fn;
+    },
+  };
+}
+
+describe('Blueprint lead email', () => {
+  it('emails after Graph accepts the text Blueprint reply, without waiting on Brevo', async () => {
+    process.env.BREVO_API_KEY = LEAD_KEY;
+    let release;
+    const released = new Promise((resolve) => {
+      release = resolve;
+    });
+    const calls = [];
+    global.fetch = (url, options = {}) => {
+      const call = {
+        url: String(url),
+        method: options.method || 'GET',
+        headers: options.headers || {},
+        body: options.body === undefined ? undefined : JSON.parse(options.body),
+      };
+      calls.push(call);
+      if (call.url === BREVO_URL) {
+        return released.then(() => ({
+          ok: true,
+          status: 201,
+          json: async () => ({ messageId: '<lead@brevo>' }),
+          text: async () => '{}',
+        }));
+      }
+      return Promise.resolve({
+        ok: true,
+        status: 200,
+        json: async () => ({ messages: [{ id: 'wamid.OUT' }] }),
+        text: async () => '{}',
+      });
+    };
+
+    const res = mockRes();
+    try {
+      const outcome = await Promise.race([
+        handler(postReq(leadTextMessage('Send Blueprint (Ref: 99999, Src: Instagram)', 'wamid.LEAD', 'Ada\nLovelace')), res).then(() => 'done'),
+        new Promise((resolve) => setTimeout(() => resolve('blocked'), 400)),
+      ]);
+      assert.equal(outcome, 'done');
+      assert.equal(res.statusCode, 200);
+      assert.equal(res.body, 'EVENT_RECEIVED');
+
+      const graph = calls.filter((call) => call.url === GRAPH_URL);
+      const brevo = brevoCalls(calls);
+      assert.equal(graph.length, 1);
+      assert.equal(brevo.length, 1);
+      assert.equal(graph[0].body.type, 'text');
+      assert.equal(graph[0].body.interactive, undefined);
+      assert.equal(graph[0].body.text.body, replyFor('99999SrcInstagram'));
+      assert.equal(graph[0].body.text.preview_url, false);
+
+      const mail = brevo[0];
+      assert.equal(mail.method, 'POST');
+      assert.equal(mail.url.includes(LEAD_KEY), false);
+      assert.equal(mail.headers['api-key'], LEAD_KEY);
+      assert.equal(mail.headers.accept, 'application/json');
+      assert.equal(mail.headers['content-type'], 'application/json');
+      assert.equal(mail.body.sender.email, 'kalyani@kalyanima.in');
+      assert.deepEqual(mail.body.to, [{ email: 'kalyani@kalyanima.in' }]);
+      assert.equal(mail.body.subject, 'New Kalyani Blueprint Lead (WhatsApp)');
+      assert.equal(mail.body.subject.startsWith('New Kalyani Blueprint Lead (WhatsApp)'), true);
+      const lines = mail.body.textContent.split('\n');
+      assert.equal(lines[0], 'Request channel: WhatsApp');
+      assert.equal(lines.includes('Phone: 15551234567'), true);
+      assert.equal(lines.includes('Profile name: Ada Lovelace'), true);
+      assert.equal(lines.includes('REF: 99999SrcInstagram'), true);
+      assert.equal(lines.includes('SOURCE: instagram'), true);
+      assert.equal(mail.body.textContent.includes('Other Person'), false);
+      assert.equal(JSON.stringify(mail.body).includes(LEAD_KEY), false);
+    } finally {
+      release();
+    }
+  });
+
+  it('omits the profile name when the webhook has none', async () => {
+    process.env.BREVO_API_KEY = LEAD_KEY;
+    const calls = installFetch();
+    const res = mockRes();
+    await handler(postReq(textMessage('Hi Kalyani! Please send me the Household Botanical Blueprint.', 'wamid.NONAME')), res);
+    assert.equal(res.statusCode, 200);
+    const mail = brevoCalls(calls)[0];
+    const lines = mail.body.textContent.split('\n');
+    assert.equal(lines[0], 'Request channel: WhatsApp');
+    assert.equal(lines.includes('Phone: 15551234567'), true);
+    assert.equal(lines.some((line) => line.startsWith('Profile name:')), false);
+    assert.equal(lines.includes('REF: 44405'), true);
+    assert.equal(lines.includes('SOURCE: (none)'), true);
+    assert.equal(calls.filter((call) => call.url === GRAPH_URL)[0].body.text.body.includes('https://kalyanima.in/api/blueprint'), true);
+  });
+
+  it('does not email when no Blueprint link is sent', async () => {
+    process.env.BREVO_API_KEY = LEAD_KEY;
+    const calls = installFetch();
+    const res = mockRes();
+    await handler(postReq({
+      object: 'whatsapp_business_account',
+      entry: [{
+        changes: [{
+          value: {
+            contacts: [{ profile: { name: 'Andrew' }, wa_id: '15551234567' }],
+            statuses: [{ id: 'wamid.STATUS', status: 'delivered', recipient_id: '15551234567' }],
+          },
+        }],
+      }],
+    }), res);
+    assert.equal(res.statusCode, 200);
+    assert.equal(calls.length, 0);
+
+    const image = mockRes();
+    await handler(postReq({
+      entry: [{
+        changes: [{
+          value: {
+            messages: [{ from: '15550000001', id: 'wamid.IMGLEAD', type: 'image', image: { id: 'media' } }],
+          },
+        }],
+      }],
+    }), image);
+    assert.equal(image.statusCode, 200);
+    assert.equal(calls.length, 0);
+  });
+
+  it('does not email when the Graph send fails', async () => {
+    process.env.BREVO_API_KEY = LEAD_KEY;
+    const calls = installFetch(() => ({ status: 401, text: 'rejected' }));
+    const res = mockRes();
+    await handler(postReq(textMessage('Send Blueprint (Ref: 99999)', 'wamid.GRAPHFAIL')), res);
+    assert.equal(res.statusCode, 200);
+    assert.equal(res.body, 'EVENT_RECEIVED');
+    assert.equal(calls.length, 1);
+    assert.equal(calls[0].url, GRAPH_URL);
+  });
+
+  it('does not email a second time for a message id it has already seen', async () => {
+    process.env.BREVO_API_KEY = LEAD_KEY;
+    const calls = installFetch();
+    const payload = textMessage('Send Blueprint (Ref: 88888)', 'wamid.LEADONCE');
+    await handler(postReq(payload), mockRes());
+    await handler(postReq(payload), mockRes());
+    assert.equal(calls.filter((call) => call.url === GRAPH_URL).length, 1);
+    assert.equal(brevoCalls(calls).length, 1);
+  });
+
+  it('does not email when the signature is rejected', async () => {
+    process.env.BREVO_API_KEY = LEAD_KEY;
+    process.env.WHATSAPP_APP_SECRET = APP_SECRET;
+    const calls = installFetch();
+    const res = mockRes();
+    await handler(postReq(textMessage('Send Blueprint (Ref: 99999)', 'wamid.LEADSIG'), {
+      'X-Hub-Signature-256': `sha256=${'ab'.repeat(32)}`,
+    }), res);
+    assert.equal(res.statusCode, 401);
+    assert.equal(calls.length, 0);
+  });
+
+  it('returns 200 when Brevo fails, and does not log the key', async () => {
+    process.env.BREVO_API_KEY = LEAD_KEY;
+    const consoleCapture = captureConsole();
+    global.fetch = async (url) => {
+      if (String(url) === BREVO_URL) {
+        return {
+          ok: false,
+          status: 401,
+          json: async () => ({ message: `bad key ${LEAD_KEY}` }),
+          text: async () => `bad key ${LEAD_KEY}`,
+        };
+      }
+      return {
+        ok: true,
+        status: 200,
+        json: async () => ({ messages: [{ id: 'wamid.OUT' }] }),
+        text: async () => '{}',
+      };
+    };
+    try {
+      const res = mockRes();
+      await handler(postReq(textMessage('Send Blueprint (Ref: 99999)', 'wamid.BREVOFAIL')), res);
+      await new Promise((resolve) => setImmediate(resolve));
+      assert.equal(res.statusCode, 200);
+      assert.equal(res.body, 'EVENT_RECEIVED');
+      const logged = consoleCapture.logs.join('\n');
+      assert.match(logged, /Blueprint lead email failed/);
+      assert.match(logged, /\[redacted\]/);
+      assert.equal(logged.includes(LEAD_KEY), false);
+    } finally {
+      consoleCapture.restore();
+    }
+  });
+
+  it('returns 200 when the Brevo request rejects', async () => {
+    process.env.BREVO_API_KEY = LEAD_KEY;
+    const consoleCapture = captureConsole();
+    global.fetch = async (url) => {
+      if (String(url) === BREVO_URL) throw new Error(`network down ${LEAD_KEY}`);
+      return {
+        ok: true,
+        status: 200,
+        json: async () => ({}),
+        text: async () => '{}',
+      };
+    };
+    try {
+      const res = mockRes();
+      await handler(postReq(textMessage('Send Blueprint (Ref: 77777)', 'wamid.BREVOREJECT')), res);
+      await new Promise((resolve) => setImmediate(resolve));
+      assert.equal(res.statusCode, 200);
+      assert.equal(res.body, 'EVENT_RECEIVED');
+      const logged = consoleCapture.logs.join('\n');
+      assert.match(logged, /Blueprint lead email failed/);
+      assert.equal(logged.includes(LEAD_KEY), false);
+    } finally {
+      consoleCapture.restore();
+    }
+  });
+
+  it('does not call Brevo when the key is unset', async () => {
+    delete process.env.BREVO_API_KEY;
+    const calls = installFetch();
+    const res = mockRes();
+    await handler(postReq(textMessage('Send Blueprint (Ref: 99999)', 'wamid.NOKEY')), res);
+    assert.equal(res.statusCode, 200);
+    assert.equal(calls.length, 1);
+    assert.equal(calls[0].url, GRAPH_URL);
+    assert.equal(calls[0].body.text.body, replyFor('99999'));
   });
 });
 

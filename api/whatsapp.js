@@ -7,6 +7,9 @@ const crypto = require('crypto');
 // Botanical Blueprint link. Status callbacks and other non-text messages
 // (image, audio, video, sticker, location, and so on) are ignored.
 //
+// After Graph accepts that Blueprint reply, a lead note is emailed to
+// kalyani@kalyanima.in through Brevo. That mail is not awaited.
+//
 // The signature is an HMAC of the exact request bytes. On the Node helper
 // path, Vercel ignores `config.api.bodyParser`, parses JSON into `req.body`,
 // and does not leave those bytes on `req.read()`. Production therefore
@@ -36,6 +39,18 @@ function extractRef(text) {
   const match = String(text == null ? '' : text).match(/\(\s*ref\s*:\s*([^)]*)\)/i);
   if (!match) return DEFAULT_REF;
   return sanitizeRef(match[1]);
+}
+
+// Homepage prefill is "Send Blueprint (Ref: 99999, Src: instagram)".
+// extractRef is what the Blueprint link uses and is left unchanged.
+// Src is not split out there. The lead email reads it with the same
+// character rules as the subscribe form: lowercase, [a-z0-9_-], length 1-40.
+function extractSource(text) {
+  const match = String(text == null ? '' : text).match(/\bsrc\s*:\s*([^\s),]+)/i);
+  if (!match) return '';
+  const src = match[1].trim().toLowerCase();
+  if (!/^[a-z0-9_-]{1,40}$/.test(src)) return '';
+  return src;
 }
 
 function buildReply(ref) {
@@ -320,6 +335,100 @@ function logSendError(err) {
   console.error('WhatsApp reply failed:', text);
 }
 
+const BREVO_SMTP_URL = 'https://api.brevo.com/v3/smtp/email';
+const LEAD_ADDRESS = 'kalyani@kalyanima.in';
+
+function profileName(payload, phone) {
+  const wanted = String(phone || '');
+  const entries = payload && Array.isArray(payload.entry) ? payload.entry : [];
+  for (const entry of entries) {
+    const changes = entry && Array.isArray(entry.changes) ? entry.changes : [];
+    for (const change of changes) {
+      const contacts = change && change.value && Array.isArray(change.value.contacts)
+        ? change.value.contacts
+        : [];
+      for (const contact of contacts) {
+        if (!contact || typeof contact !== 'object') continue;
+        const waId = contact.wa_id == null ? '' : String(contact.wa_id);
+        if (wanted && waId !== wanted) continue;
+        const raw = contact.profile && typeof contact.profile.name === 'string' ? contact.profile.name : '';
+        const name = raw.replace(/[\r\n]+/g, ' ').trim();
+        if (name) return name;
+      }
+    }
+  }
+  return '';
+}
+
+function oneLine(value) {
+  return String(value == null ? '' : value).replace(/[\r\n]+/g, ' ').trim();
+}
+
+function leadEmailText({ phone, name, ref, source }) {
+  const lines = [
+    'Request channel: WhatsApp',
+    '',
+    `Phone: ${oneLine(phone)}`,
+  ];
+  const profile = oneLine(name);
+  if (profile) lines.push(`Profile name: ${profile}`);
+  lines.push(`REF: ${oneLine(ref)}`);
+  lines.push(`SOURCE: ${oneLine(source) || '(none)'}`);
+  return lines.join('\n');
+}
+
+function logLeadError(message) {
+  const secrets = [
+    process.env.BREVO_API_KEY,
+    process.env.WHATSAPP_TOKEN,
+    process.env.WHATSAPP_APP_SECRET,
+  ].filter(Boolean);
+  let text = String(message || 'send failed');
+  for (const secret of secrets) text = text.split(secret).join('[redacted]');
+  console.error('Blueprint lead email failed:', text);
+}
+
+// Fire-and-forget. The WhatsApp reply is already accepted, and the 200
+// must not wait on Brevo. A failure here cannot change that reply.
+function notifyBlueprintLead(payload, { phone, text, ref }) {
+  try {
+    const apiKey = process.env.BREVO_API_KEY;
+    if (!apiKey) {
+      console.error('Blueprint lead email skipped: BREVO_API_KEY is not configured');
+      return;
+    }
+    const pending = fetch(BREVO_SMTP_URL, {
+      method: 'POST',
+      headers: {
+        accept: 'application/json',
+        'content-type': 'application/json',
+        'api-key': apiKey,
+      },
+      body: JSON.stringify({
+        sender: { email: LEAD_ADDRESS, name: 'Kalyani Ma' },
+        to: [{ email: LEAD_ADDRESS }],
+        subject: 'New Kalyani Blueprint Lead (WhatsApp)',
+        textContent: leadEmailText({
+          phone,
+          name: profileName(payload, phone),
+          ref,
+          source: extractSource(text),
+        }),
+      }),
+    }).then(async (response) => {
+      const detail = await readResponseText(response);
+      if (response && response.ok) return;
+      const status = response && response.status ? response.status : 'no-status';
+      logLeadError(`${status} ${String(detail).slice(0, 300)}`);
+    }).catch((err) => {
+      logLeadError(err && err.message ? err.message : 'send failed');
+    });
+    void pending;
+  } catch (err) {
+    logLeadError(err && err.message ? err.message : 'send failed');
+  }
+}
+
 async function replyToInbound(payload) {
   for (const message of listMessages(payload)) {
     const text = inboundText(message);
@@ -329,11 +438,14 @@ async function replyToInbound(payload) {
     const id = message.id == null ? '' : String(message.id);
     if (id && seenMessageIds.has(id)) continue;
     if (id) remember(id);
+    const ref = extractRef(text);
     try {
-      await sendWhatsAppText(to, buildReply(extractRef(text)));
+      await sendWhatsAppText(to, buildReply(ref));
     } catch (err) {
       logSendError(err);
+      continue;
     }
+    notifyBlueprintLead(payload, { phone: to, text, ref });
   }
 }
 
@@ -488,6 +600,7 @@ module.exports = handler;
 module.exports.GET = GET;
 module.exports.POST = POST;
 module.exports.extractRef = extractRef;
+module.exports.extractSource = extractSource;
 module.exports.buildReply = buildReply;
 module.exports.resetSeen = resetSeen;
 module.exports.config = config;
