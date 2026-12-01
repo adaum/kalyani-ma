@@ -8,7 +8,7 @@ It does **not** reply to status callbacks (`delivered`, `read`, and the rest) or
 
 A valid POST always returns 200, including when the Graph send fails, so Meta does not retry-storm. Message ids are remembered on the warm serverless instance so a retry does not send a second link.
 
-When Graph accepts the Blueprint reply, the handler emails `kalyani@kalyanima.in` through Brevo (`POST https://api.brevo.com/v3/smtp/email`, the existing `BREVO_API_KEY`). The subject is `New Kalyani Blueprint Lead (WhatsApp)`. The body starts with `Request channel: WhatsApp` and includes the sender's WhatsApp number, the profile name when the webhook has one, the same REF `extractRef` put on the link, and SOURCE from a `Src:` note in the inbound text. The email is not awaited. A Brevo failure does not change the WhatsApp reply or the 200. Messages that do not receive the link do not send this mail.
+When Graph accepts the Blueprint reply, the handler emails `kalyani@kalyanima.in` through Brevo (`POST https://api.brevo.com/v3/smtp/email`, the existing `BREVO_API_KEY`). The subject is `New Kalyani Blueprint Lead (WhatsApp)`. The body starts with `Request channel: WhatsApp` and includes the sender's WhatsApp number, the profile name when the webhook has one, the same REF `extractRef` put on the link, and SOURCE from a `Src:` note in the inbound text. The email is not awaited. The in-flight Brevo promise is passed to `waitUntil` from `@vercel/functions` (and to `request.waitUntil` when the runtime provides it) so the isolate can finish the send after the 200. A Brevo failure does not change the WhatsApp reply or the 200. Messages that do not receive the link do not send this mail.
 
 Reply copy (the download line is `https://kalyanima.in/api/blueprint?ref=<ID>`):
 

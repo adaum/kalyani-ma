@@ -613,6 +613,24 @@ function leadTextMessage(body, id, name) {
   return payload;
 }
 
+const VERCEL_REQUEST_CONTEXT = Symbol.for('@vercel/request-context');
+
+function withVercelWaitUntil(waitUntil) {
+  const previous = globalThis[VERCEL_REQUEST_CONTEXT];
+  globalThis[VERCEL_REQUEST_CONTEXT] = { get: () => ({ waitUntil }) };
+  return () => {
+    if (previous === undefined) delete globalThis[VERCEL_REQUEST_CONTEXT];
+    else globalThis[VERCEL_REQUEST_CONTEXT] = previous;
+  };
+}
+
+async function promiseIsPending(promise) {
+  let settled = false;
+  promise.then(() => { settled = true; }, () => { settled = true; });
+  await new Promise((resolve) => setImmediate(resolve));
+  return settled === false;
+}
+
 function captureConsole() {
   const logs = [];
   const originals = ['log', 'info', 'warn', 'error', 'debug'].map((name) => [name, console[name]]);
@@ -657,15 +675,20 @@ describe('Blueprint lead email', () => {
       });
     };
 
+    const waited = [];
+    const req = postReq(leadTextMessage('Send Blueprint (Ref: 99999, Src: Instagram)', 'wamid.LEAD', 'Ada\nLovelace'));
+    req.waitUntil = (promise) => { waited.push(promise); };
     const res = mockRes();
     try {
       const outcome = await Promise.race([
-        handler(postReq(leadTextMessage('Send Blueprint (Ref: 99999, Src: Instagram)', 'wamid.LEAD', 'Ada\nLovelace')), res).then(() => 'done'),
+        handler(req, res).then(() => 'done'),
         new Promise((resolve) => setTimeout(() => resolve('blocked'), 400)),
       ]);
       assert.equal(outcome, 'done');
       assert.equal(res.statusCode, 200);
       assert.equal(res.body, 'EVENT_RECEIVED');
+      assert.equal(waited.length, 1);
+      assert.equal(await promiseIsPending(waited[0]), true);
 
       const graph = calls.filter((call) => call.url === GRAPH_URL);
       const brevo = brevoCalls(calls);
@@ -695,6 +718,65 @@ describe('Blueprint lead email', () => {
       assert.equal(mail.body.textContent.includes('Other Person'), false);
       assert.equal(JSON.stringify(mail.body).includes(LEAD_KEY), false);
     } finally {
+      release();
+    }
+  });
+
+  it('registers the pending Brevo send with @vercel/functions from the Web POST', async () => {
+    process.env.BREVO_API_KEY = LEAD_KEY;
+    let release;
+    const released = new Promise((resolve) => { release = resolve; });
+    const calls = [];
+    const fromPackage = [];
+    const fromRequest = [];
+    global.fetch = (url, options = {}) => {
+      const call = {
+        url: String(url),
+        method: options.method || 'GET',
+        headers: options.headers || {},
+        body: options.body === undefined ? undefined : JSON.parse(options.body),
+      };
+      calls.push(call);
+      if (call.url === BREVO_URL) {
+        return released.then(() => ({
+          ok: true,
+          status: 201,
+          json: async () => ({ messageId: '<lead@brevo>' }),
+          text: async () => '{}',
+        }));
+      }
+      return Promise.resolve({
+        ok: true,
+        status: 200,
+        json: async () => ({ messages: [{ id: 'wamid.OUT' }] }),
+        text: async () => '{}',
+      });
+    };
+    const restore = withVercelWaitUntil((promise) => { fromPackage.push(promise); });
+    const raw = JSON.stringify(textMessage('Send Blueprint (Ref: 99999)', 'wamid.WEBWAIT'));
+    const request = new Request('https://kalyanima.in/api/whatsapp', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: raw,
+    });
+    request.waitUntil = (promise) => { fromRequest.push(promise); };
+    try {
+      const outcome = await Promise.race([
+        handler.POST(request).then((response) => response),
+        new Promise((resolve) => setTimeout(() => resolve('blocked'), 400)),
+      ]);
+      assert.notEqual(outcome, 'blocked');
+      assert.equal(outcome.status, 200);
+      assert.equal(await outcome.text(), 'EVENT_RECEIVED');
+      assert.equal(fromPackage.length, 1);
+      assert.equal(fromRequest.length, 1);
+      assert.equal(fromPackage[0], fromRequest[0]);
+      assert.equal(await promiseIsPending(fromPackage[0]), true);
+      const graph = calls.find((call) => call.url === GRAPH_URL);
+      assert.equal(graph.body.type, 'text');
+      assert.equal(graph.body.text.body, replyFor('99999'));
+    } finally {
+      restore();
       release();
     }
   });
@@ -750,12 +832,21 @@ describe('Blueprint lead email', () => {
   it('does not email when the Graph send fails', async () => {
     process.env.BREVO_API_KEY = LEAD_KEY;
     const calls = installFetch(() => ({ status: 401, text: 'rejected' }));
+    const waited = [];
+    const restore = withVercelWaitUntil((promise) => { waited.push(promise); });
+    const req = postReq(textMessage('Send Blueprint (Ref: 99999)', 'wamid.GRAPHFAIL'));
+    req.waitUntil = (promise) => { waited.push(promise); };
     const res = mockRes();
-    await handler(postReq(textMessage('Send Blueprint (Ref: 99999)', 'wamid.GRAPHFAIL')), res);
-    assert.equal(res.statusCode, 200);
-    assert.equal(res.body, 'EVENT_RECEIVED');
-    assert.equal(calls.length, 1);
-    assert.equal(calls[0].url, GRAPH_URL);
+    try {
+      await handler(req, res);
+      assert.equal(res.statusCode, 200);
+      assert.equal(res.body, 'EVENT_RECEIVED');
+      assert.equal(calls.length, 1);
+      assert.equal(calls[0].url, GRAPH_URL);
+      assert.equal(waited.length, 0);
+    } finally {
+      restore();
+    }
   });
 
   it('does not email a second time for a message id it has already seen', async () => {

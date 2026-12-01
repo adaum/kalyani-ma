@@ -8,7 +8,8 @@ const crypto = require('crypto');
 // (image, audio, video, sticker, location, and so on) are ignored.
 //
 // After Graph accepts that Blueprint reply, a lead note is emailed to
-// kalyani@kalyanima.in through Brevo. That mail is not awaited.
+// kalyani@kalyanima.in through Brevo. That fetch is not awaited. It is
+// handed to waitUntil so the isolate can finish it after the 200.
 //
 // The signature is an HMAC of the exact request bytes. On the Node helper
 // path, Vercel ignores `config.api.bodyParser`, parses JSON into `req.body`,
@@ -388,9 +389,31 @@ function logLeadError(message) {
   console.error('Blueprint lead email failed:', text);
 }
 
-// Fire-and-forget. The WhatsApp reply is already accepted, and the 200
-// must not wait on Brevo. A failure here cannot change that reply.
-function notifyBlueprintLead(payload, { phone, text, ref }) {
+// Register the in-flight mail without awaiting it. @vercel/functions reads
+// the request context Vercel installs. Some runtimes also expose waitUntil
+// on the request. Either one lets the isolate finish after EVENT_RECEIVED.
+function scheduleAfterResponse(promise, req) {
+  const fromRequest = req && req.waitUntil;
+  if (typeof fromRequest === 'function') {
+    try {
+      fromRequest(promise);
+    } catch (err) {
+      logLeadError(err && err.message ? err.message : 'waitUntil failed');
+    }
+  }
+  try {
+    const vercelFunctions = require('@vercel/functions');
+    if (vercelFunctions && typeof vercelFunctions.waitUntil === 'function') {
+      vercelFunctions.waitUntil(promise);
+    }
+  } catch (err) {
+    logLeadError(err && err.message ? err.message : 'waitUntil failed');
+  }
+}
+
+// The WhatsApp reply is already accepted. Do not await this promise before
+// the 200. A failure here cannot change that reply.
+function notifyBlueprintLead(payload, { phone, text, ref, req }) {
   try {
     const apiKey = process.env.BREVO_API_KEY;
     if (!apiKey) {
@@ -423,13 +446,13 @@ function notifyBlueprintLead(payload, { phone, text, ref }) {
     }).catch((err) => {
       logLeadError(err && err.message ? err.message : 'send failed');
     });
-    void pending;
+    scheduleAfterResponse(pending, req);
   } catch (err) {
     logLeadError(err && err.message ? err.message : 'send failed');
   }
 }
 
-async function replyToInbound(payload) {
+async function replyToInbound(payload, req) {
   for (const message of listMessages(payload)) {
     const text = inboundText(message);
     if (text == null) continue;
@@ -445,7 +468,7 @@ async function replyToInbound(payload) {
       logSendError(err);
       continue;
     }
-    notifyBlueprintLead(payload, { phone: to, text, ref });
+    notifyBlueprintLead(payload, { phone: to, text, ref, req });
   }
 }
 
@@ -503,7 +526,7 @@ async function handler(req, res) {
   // Await the send, but always acknowledge a valid payload. Returning an
   // error makes Meta retry, and the runtime would drop work we did not await.
   try {
-    await replyToInbound(payload);
+    await replyToInbound(payload, req);
   } catch (err) {
     logSendError(err);
   }
@@ -582,6 +605,9 @@ async function POST(request) {
     headers: request.headers,
     rawBody,
     bodySource: 'web',
+    waitUntil: typeof request.waitUntil === 'function'
+      ? (promise) => request.waitUntil(promise)
+      : undefined,
   });
 }
 
