@@ -508,7 +508,7 @@ function init_tracer() {
 <div id="partnerGateOverlay" role="dialog" aria-modal="true" aria-labelledby="partnerGateTitle">
   <form class="gate-card" id="partnerGateForm" novalidate>
     <div class="gate-seal" aria-hidden="true">KM</div>
-    <h2 id="partnerGateTitle">Keeper's Private Room — Partner Verification</h2>
+    <h2 id="partnerGateTitle">Keeper's Private Room — Partner Verification &amp; Sign-In</h2>
     <p class="gate-sub">Enter your d&#333;TERRA advocate details below to verify downline status and unlock the Partner Operations workspace.</p>
     <div class="gate-field">
       <label class="gate-label" for="gateMemberId">d&#333;TERRA Member ID</label>
@@ -517,10 +517,6 @@ function init_tracer() {
     <div class="gate-field">
       <label class="gate-label" for="gateEmail">d&#333;TERRA Enrollment Email</label>
       <input id="gateEmail" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
-    </div>
-    <div class="gate-field">
-      <label class="gate-label" for="gateJoinDate">d&#333;TERRA Join Date</label>
-      <input id="gateJoinDate" name="joinDate" type="date" min="2008-04-25" required>
     </div>
     <button class="gate-submit" type="submit">Verify &amp; Enter Portal</button>
     <p id="partnerGateError" role="alert" hidden></p>
@@ -764,8 +760,7 @@ function init_tracer() {
   const form = document.getElementById("partnerGateForm");
   const idInput = document.getElementById("gateMemberId");
   const emailInput = document.getElementById("gateEmail");
-  const dateInput = document.getElementById("gateJoinDate");
-  const errorEl = document.getElementById("partnerGateError");
+    const errorEl = document.getElementById("partnerGateError");
   const submit = form.querySelector("button[type='submit']");
 
   const DUMMY_IDS = new Set([
@@ -788,20 +783,20 @@ function init_tracer() {
 
   function unlock(mid) {
     try {
-      sessionStorage.setItem(UNLOCK_KEY, "1");
-      if (mid) sessionStorage.setItem(VERIFIED_ID_KEY, mid);
+      localStorage.setItem(UNLOCK_KEY, "1");
+      if (mid) localStorage.setItem(VERIFIED_ID_KEY, mid);
     } catch (e) {}
     overlay.hidden = true;
     content.hidden = false;
     showError("");
-    const savedId = mid || (function() { try { return sessionStorage.getItem(VERIFIED_ID_KEY) || ""; } catch (e) { return ""; } })();
+    const savedId = mid || (function() { try { return localStorage.getItem(VERIFIED_ID_KEY) || ""; } catch (e) { return ""; } })();
     if (savedId) {
       setTimeout(function() { applyVerifiedMemberId(savedId); }, 0);
     }
   }
 
   try {
-    if (sessionStorage.getItem(UNLOCK_KEY) === "1") unlock("");
+    if (localStorage.getItem(UNLOCK_KEY) === "1") unlock("");
   } catch (e) {}
 
   form.addEventListener("submit", async function(event) {
@@ -810,8 +805,7 @@ function init_tracer() {
 
     const rawId = idInput.value.trim();
     const email = emailInput.value.trim();
-    const joinDate = dateInput.value.trim();
-    const isCodeAttempt = /^[A-Za-z]/.test(rawId);
+        const isCodeAttempt = /^[A-Za-z]/.test(rawId);
 
     if (!isCodeAttempt) {
       if (!/^[0-9]{5,9}$/.test(rawId) || /^(\d)\1+$/.test(rawId) || DUMMY_IDS.has(rawId)) {
@@ -822,11 +816,6 @@ function init_tracer() {
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
         showError("Verification failed: Please enter the exact email address on file with dōTERRA.");
         emailInput.focus();
-        return;
-      }
-      if (!joinDate) {
-        showError("Verification failed: Please enter your dōTERRA enrollment date.");
-        dateInput.focus();
         return;
       }
     }
@@ -846,7 +835,6 @@ function init_tracer() {
           memberId: rawId,
           passcode: rawId,
           email: email,
-          joinDate: joinDate,
           sponsorRef: sponsorRef
         }),
       });
@@ -855,7 +843,6 @@ function init_tracer() {
         const confirmedId = data.memberId || (!isCodeAttempt ? rawId : "");
         idInput.value = "";
         emailInput.value = "";
-        dateInput.value = "";
         unlock(confirmedId);
         return;
       }
@@ -1199,5 +1186,5 @@ const book = document.getElementById("gozhcManualBook");
   <img id="pnFbModalImg" src="" alt="Expanded manual screenshot">
 </div>
 <script>document.addEventListener("DOMContentLoaded",()=>{const sc=document.getElementById("pnFbScreen"),im=document.getElementById("pnFbImg"),mo=document.getElementById("pnFbModal"),mi=document.getElementById("pnFbModalImg"),cl=document.getElementById("pnFbModalClose");if(!sc||!im)return;sc.addEventListener("mousemove",e=>{const r=sc.getBoundingClientRect();im.style.transformOrigin=`${((e.clientX-r.left)/r.width)*100}% ${((e.clientY-r.top)/r.height)*100}%`;sc.classList.add("is-zooming");});sc.addEventListener("mouseleave",()=>{sc.classList.remove("is-zooming");im.style.transformOrigin="center center";});if(mo&&mi){sc.addEventListener("click",()=>{mi.src=im.currentSrc||im.src;mi.alt=im.alt;mo.classList.add("open");});mo.addEventListener("click",e=>{if(e.target===mo||e.target===cl)mo.classList.remove("open");});document.addEventListener("keydown",e=>{if(e.key==="Escape")mo.classList.remove("open");});}});</script>
-<script>document.getElementById("partnerLogoutBtn").onclick=function(){try{sessionStorage.removeItem("km_partner_unlocked");sessionStorage.removeItem("km_verified_member_id");}catch(e){}var m=document.getElementById("memberId");if(m){m.value="";m.dispatchEvent(new Event("input",{bubbles:true}));}document.getElementById("protectedPortalContent").hidden=true;document.getElementById("partnerGateOverlay").hidden=false;};</script></body>
+<script>document.getElementById("partnerLogoutBtn").onclick=function(){try{localStorage.removeItem("km_partner_unlocked");localStorage.removeItem("km_verified_member_id");}catch(e){}var m=document.getElementById("memberId");if(m){m.value="";m.dispatchEvent(new Event("input",{bubbles:true}));}document.getElementById("protectedPortalContent").hidden=true;document.getElementById("partnerGateOverlay").hidden=false;};</script></body>
 </html>

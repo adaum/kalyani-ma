@@ -54,7 +54,6 @@ async function sendAuditEmail({ memberId, email, joinDate, sponsorRef }) {
     '<h3>New Partner Operations Portal Verification</h3>',
     '<p><strong>dōTERRA Member ID:</strong> ' + memberId + '</p>',
     '<p><strong>Enrollment Email:</strong> ' + email + '</p>',
-    '<p><strong>Join Date:</strong> ' + joinDate + '</p>',
     '<p><strong>Referring Sponsor ID:</strong> ' + (sponsorRef || 'Direct / None') + '</p>',
     '<p><strong>Verified At (UTC):</strong> ' + new Date().toISOString() + '</p>'
   ].join('');
@@ -107,13 +106,6 @@ async function POST(request) {
       error: 'Verification failed: Please enter the exact email address on file with dōTERRA.'
     });
   }
-  if (!isValidJoinDate(joinDate)) {
-    return json(401, {
-      ok: false,
-      error: 'Verification failed: Please enter a valid dōTERRA enrollment date.'
-    });
-  }
-
   await sendAuditEmail({ memberId: rawId, email, joinDate, sponsorRef });
   return json(200, { ok: true, memberId: rawId });
 }
