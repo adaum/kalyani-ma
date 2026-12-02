@@ -814,8 +814,8 @@ function init_tracer() {
     const isCodeAttempt = /^[A-Za-z]/.test(rawId);
 
     if (!isCodeAttempt) {
-      if (!/^[0-9]{5,8}$/.test(rawId) || /^(\d)\1+$/.test(rawId) || DUMMY_IDS.has(rawId)) {
-        showError("Verification failed: Please enter a valid 5–8 digit dōTERRA Wellness Advocate ID.");
+      if (!/^[0-9]{5,9}$/.test(rawId) || /^(\d)\1+$/.test(rawId) || DUMMY_IDS.has(rawId)) {
+        showError("Verification failed: Please enter a valid 5–9 digit dōTERRA Wellness Advocate ID.");
         idInput.focus();
         return;
       }

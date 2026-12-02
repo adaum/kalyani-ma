@@ -26,7 +26,7 @@ function passcodeMatches(provided, expected) {
 }
 
 function isValidMemberId(id) {
-  if (!/^[0-9]{5,8}$/.test(id)) return false;
+  if (!/^[0-9]{5,9}$/.test(id)) return false;
   if (/^(\d)\1+$/.test(id)) return false;
   if (DUMMY_IDS.has(id)) return false;
   return true;
@@ -98,7 +98,7 @@ async function POST(request) {
   if (!isValidMemberId(rawId)) {
     return json(401, {
       ok: false,
-      error: 'Verification failed: Please enter a valid 5–8 digit dōTERRA Wellness Advocate ID.'
+      error: 'Verification failed: Please enter a valid 5–9 digit dōTERRA Wellness Advocate ID.'
     });
   }
   if (!isValidEmail(email)) {
