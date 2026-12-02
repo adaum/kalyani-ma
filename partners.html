@@ -549,7 +549,7 @@ function init_tracer() {
         <h1>Partner Operations</h1>
       </div>
     </div>
-    <div class="bo-status"><span class="bo-dot"></span>Automated Guest Follow-Up &amp; PDF Stamping Active</div>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;"><div class="bo-status"><span class="bo-dot"></span>Automated Guest Follow-Up &amp; PDF Stamping Active</div><button type="button" id="partnerLogoutBtn" style="background:rgba(15,26,18,0.9);border:1px solid rgba(203,178,121,0.42);border-radius:999px;padding:7px 14px;font-family:'JetBrains Mono',monospace;font-size:11.5px;color:#CBB279;cursor:pointer;">Log Out</button></div>
   </header>
   <div class="bo-grid">
     <aside class="bo-sidebar">
@@ -1199,5 +1199,5 @@ const book = document.getElementById("gozhcManualBook");
   <img id="pnFbModalImg" src="" alt="Expanded manual screenshot">
 </div>
 <script>document.addEventListener("DOMContentLoaded",()=>{const sc=document.getElementById("pnFbScreen"),im=document.getElementById("pnFbImg"),mo=document.getElementById("pnFbModal"),mi=document.getElementById("pnFbModalImg"),cl=document.getElementById("pnFbModalClose");if(!sc||!im)return;sc.addEventListener("mousemove",e=>{const r=sc.getBoundingClientRect();im.style.transformOrigin=`${((e.clientX-r.left)/r.width)*100}% ${((e.clientY-r.top)/r.height)*100}%`;sc.classList.add("is-zooming");});sc.addEventListener("mouseleave",()=>{sc.classList.remove("is-zooming");im.style.transformOrigin="center center";});if(mo&&mi){sc.addEventListener("click",()=>{mi.src=im.currentSrc||im.src;mi.alt=im.alt;mo.classList.add("open");});mo.addEventListener("click",e=>{if(e.target===mo||e.target===cl)mo.classList.remove("open");});document.addEventListener("keydown",e=>{if(e.key==="Escape")mo.classList.remove("open");});}});</script>
-</body>
+<script>document.getElementById("partnerLogoutBtn").onclick=function(){try{sessionStorage.removeItem("km_partner_unlocked");sessionStorage.removeItem("km_verified_member_id");}catch(e){}var m=document.getElementById("memberId");if(m){m.value="";m.dispatchEvent(new Event("input",{bubbles:true}));}document.getElementById("protectedPortalContent").hidden=true;document.getElementById("partnerGateOverlay").hidden=false;};</script></body>
 </html>
