@@ -485,6 +485,13 @@ footer{
 }
 
 .pn-tabs{justify-content:center;flex-wrap:nowrap;gap:4px;}.pn-tab{flex:0 1 auto!important;padding:10px 10px!important;font-size:11px!important;letter-spacing:.06em!important;}.pn-tab-sep{padding:0 1px!important;}.pn-tab[data-tab="tab-power3"]{font-weight:800;color:#F2CA76;border-bottom:2px solid rgba(242,202,118,.55);}.pn-tab[data-tab="tab-power3"].active{color:#102217!important;background:#F2CA76!important;border-radius:8px 8px 0 0;}.pn-fb-pages{display:flex;align-items:center;gap:6px;}.pn-fb-num{width:28px;height:28px;border-radius:6px;border:1px solid var(--border);background:rgba(255,255,255,.04);color:var(--text-muted);font-family:monospace;font-size:12px;cursor:pointer;}.pn-fb-num.active{background:#F2CA76;color:#102217;font-weight:700;border-color:#F2CA76;}.pn-fb-count{font-family:monospace;font-size:12px;color:#F2CA76;}.pn-fb-slide{display:none;}.pn-fb-slide.active{display:block;}.pn-fb-imgwrap{border-radius:8px;overflow:hidden;border:1px solid rgba(201,164,92,.32);background:#050806;}.pn-fb-imgwrap img{display:block;width:100%;height:auto;max-width:100%;}.pn-fb-cap{margin-top:14px;padding:14px 16px;border-radius:8px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);}.pn-fb-cap h3{font-family:"Cormorant Garamond",Georgia,serif;font-size:22px;color:#F5EFE0;margin:4px 0 8px;}.pn-kicker,.bo-sidebar label,.output-group label,.pn-fb-step{font-size:12.5px!important;color:#F2CA76!important;letter-spacing:.12em;}.pn-card p,.pn-steps li div,.pn-fb-cap p,.voice-note p{color:#EFE6CF!important;font-size:15.5px;line-height:1.68;}
+
+.gate-sub{font-family:'Newsreader',Georgia,serif;font-size:15.5px;line-height:1.55;color:#A6B0A7;margin:0 0 18px;text-align:center;}
+.gate-field{margin-bottom:13px;text-align:left;}
+.gate-field .gate-label{display:block;margin-bottom:5px;}
+.gate-field input{width:100%;background:#060A07;border:1px solid rgba(203,178,121,0.42);border-radius:6px;padding:11px 13px;color:#fff;font-family:'JetBrains Mono',monospace;font-size:14.5px;outline:none;color-scheme:dark;}
+.gate-field input:focus{border-color:#F2CA76;box-shadow:0 0 0 2px rgba(203,178,121,0.18);}
+.gate-note{font-size:12px;line-height:1.45;color:#7D877E;margin-top:12px;text-align:center;}
 </style>
 <script async defer src='https://app.visitortracking.com/assets/js/tracer.js'></script>
 <script>
@@ -499,13 +506,25 @@ function init_tracer() {
 <body>
 
 <div id="partnerGateOverlay" role="dialog" aria-modal="true" aria-labelledby="partnerGateTitle">
-  <form class="gate-card" id="partnerGateForm">
+  <form class="gate-card" id="partnerGateForm" novalidate>
     <div class="gate-seal" aria-hidden="true">KM</div>
-    <h2 id="partnerGateTitle">Keeper's Private Room — Partner Portal Access</h2>
-    <label class="gate-label" for="partnerPasscode">Passcode</label>
-    <input id="partnerPasscode" name="passcode" type="password" autocomplete="current-password" required>
-    <button class="gate-submit" type="submit">Enter</button>
+    <h2 id="partnerGateTitle">Keeper's Private Room — Partner Verification</h2>
+    <p class="gate-sub">Enter your d&#333;TERRA advocate details below to verify downline status and unlock the Partner Operations workspace.</p>
+    <div class="gate-field">
+      <label class="gate-label" for="gateMemberId">d&#333;TERRA Member ID</label>
+      <input id="gateMemberId" name="memberId" type="text" placeholder="e.g. 44405" autocomplete="off" required>
+    </div>
+    <div class="gate-field">
+      <label class="gate-label" for="gateEmail">d&#333;TERRA Enrollment Email</label>
+      <input id="gateEmail" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+    </div>
+    <div class="gate-field">
+      <label class="gate-label" for="gateJoinDate">d&#333;TERRA Join Date</label>
+      <input id="gateJoinDate" name="joinDate" type="date" min="2008-04-25" required>
+    </div>
+    <button class="gate-submit" type="submit">Verify &amp; Enter Portal</button>
     <p id="partnerGateError" role="alert" hidden></p>
+    <p class="gate-note">All entries are audited against active organization genealogy records.</p>
   </form>
 </div>
 
@@ -739,50 +758,113 @@ function init_tracer() {
 <script>
 (function() {
   const UNLOCK_KEY = "km_partner_unlocked";
+  const VERIFIED_ID_KEY = "km_verified_member_id";
   const overlay = document.getElementById("partnerGateOverlay");
   const content = document.getElementById("protectedPortalContent");
   const form = document.getElementById("partnerGateForm");
-  const input = document.getElementById("partnerPasscode");
+  const idInput = document.getElementById("gateMemberId");
+  const emailInput = document.getElementById("gateEmail");
+  const dateInput = document.getElementById("gateJoinDate");
   const errorEl = document.getElementById("partnerGateError");
   const submit = form.querySelector("button[type='submit']");
+
+  const DUMMY_IDS = new Set([
+    "12345","123456","1234567","12345678","54321","654321","7654321","87654321"
+  ]);
 
   function showError(message) {
     errorEl.textContent = message;
     errorEl.hidden = !message;
   }
 
-  function unlock() {
-    try { sessionStorage.setItem(UNLOCK_KEY, "1"); } catch (e) {}
+  function applyVerifiedMemberId(mid) {
+    if (!mid) return;
+    const portalIdInput = document.getElementById("memberId");
+    if (portalIdInput) {
+      portalIdInput.value = mid;
+      portalIdInput.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+  }
+
+  function unlock(mid) {
+    try {
+      sessionStorage.setItem(UNLOCK_KEY, "1");
+      if (mid) sessionStorage.setItem(VERIFIED_ID_KEY, mid);
+    } catch (e) {}
     overlay.hidden = true;
     content.hidden = false;
     showError("");
+    const savedId = mid || (function() { try { return sessionStorage.getItem(VERIFIED_ID_KEY) || ""; } catch (e) { return ""; } })();
+    if (savedId) {
+      setTimeout(function() { applyVerifiedMemberId(savedId); }, 0);
+    }
   }
 
   try {
-    if (sessionStorage.getItem(UNLOCK_KEY) === "1") unlock();
+    if (sessionStorage.getItem(UNLOCK_KEY) === "1") unlock("");
   } catch (e) {}
 
   form.addEventListener("submit", async function(event) {
     event.preventDefault();
     showError("");
+
+    const rawId = idInput.value.trim();
+    const email = emailInput.value.trim();
+    const joinDate = dateInput.value.trim();
+    const isCodeAttempt = /^[A-Za-z]/.test(rawId);
+
+    if (!isCodeAttempt) {
+      if (!/^[0-9]{5,8}$/.test(rawId) || /^(\d)\1+$/.test(rawId) || DUMMY_IDS.has(rawId)) {
+        showError("Verification failed: Please enter a valid 5–8 digit dōTERRA Wellness Advocate ID.");
+        idInput.focus();
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+        showError("Verification failed: Please enter the exact email address on file with dōTERRA.");
+        emailInput.focus();
+        return;
+      }
+      if (!joinDate) {
+        showError("Verification failed: Please enter your dōTERRA enrollment date.");
+        dateInput.focus();
+        return;
+      }
+    }
+
+    let sponsorRef = "";
+    try { sponsorRef = localStorage.getItem("km_ref") || ""; } catch (e) {}
+
     submit.disabled = true;
+    const origText = submit.textContent;
+    submit.textContent = "Verifying Advocate Record...";
+
     try {
       const response = await fetch("/api/partner-auth", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ passcode: input.value }),
+        body: JSON.stringify({
+          memberId: rawId,
+          passcode: rawId,
+          email: email,
+          joinDate: joinDate,
+          sponsorRef: sponsorRef
+        }),
       });
       const data = await response.json().catch(function() { return {}; });
       if (response.ok && data.ok === true) {
-        input.value = "";
-        unlock();
+        const confirmedId = data.memberId || (!isCodeAttempt ? rawId : "");
+        idInput.value = "";
+        emailInput.value = "";
+        dateInput.value = "";
+        unlock(confirmedId);
         return;
       }
-      showError(data.error || "Incorrect partner passcode.");
+      showError(data.error || "Unable to verify Member ID against active advocate records.");
     } catch (e) {
-      showError("Could not reach the partner gate.");
+      showError("Could not reach the verification server. Please try again.");
     } finally {
       submit.disabled = false;
+      submit.textContent = origText;
     }
   });
 })();
