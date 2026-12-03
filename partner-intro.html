@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>How This Autonomous System Works &amp; How It Will Benefit You | Kalyani Botanical Archive</title>
+
+  <!-- Google Fonts matching kalyanima.in & partners.html -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            emeraldDeep: '#070C08',
+            emeraldCard: '#0B140E',
+            emeraldElevated: '#0F1A12',
+            parchment: '#FAF7F0',
+            parchmentWarm: '#F3ECE0',
+            goldAntique: '#CBB279',
+            goldLuminous: '#F2CA76',
+            inkMuted: '#B8C4BC',
+          },
+          fontFamily: {
+            display: ['Cinzel', 'Georgia', 'serif'],
+            serif: ['Newsreader', 'Georgia', 'serif'],
+            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Core Archival Surface & Scrollbar Styling */
+    html {
+      scroll-behavior: smooth;
+      background-color: #070C08;
+      color: #FAF7F0;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(203, 178, 121, 0.08) 0%, rgba(7, 12, 8, 0) 52%),
+        radial-gradient(circle at 15% 45%, rgba(24, 48, 32, 0.28) 0%, rgba(7, 12, 8, 0) 45%),
+        #070C08;
+      font-family: 'Newsreader', Georgia, serif;
+      overflow-x: hidden;
+    }
+
+    /* Gold Hairline Borders & Subtle Velvet Lift */
+    .archival-card {
+      background: linear-gradient(180deg, rgba(15, 26, 18, 0.94) 0%, rgba(11, 20, 14, 0.98) 100%);
+      border: 1px solid rgba(203, 178, 121, 0.32);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(242, 202, 118, 0.14);
+      transition: border-color 0.28s ease, box-shadow 0.28s ease, transform 0.28s ease;
+    }
+
+    .archival-card.is-active-step {
+      border-color: rgba(242, 202, 118, 0.85);
+      box-shadow: 0 26px 64px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(242, 202, 118, 0.35), 0 0 32px rgba(203, 178, 121, 0.16);
+    }
+
+    /* Numbered Gold Medallion Badges */
+    .step-medallion {
+      background: radial-gradient(circle at 30% 25%, #F2CA76 0%, #CBB279 65%, #9C824B 100%);
+      color: #070C08;
+      box-shadow: 0 0 0 4px #070C08, 0 0 0 5px rgba(203, 178, 121, 0.55), 0 10px 24px rgba(0, 0, 0, 0.65);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .step-medallion:hover,
+    .step-medallion.is-active {
+      transform: scale(1.08);
+      box-shadow: 0 0 0 4px #070C08, 0 0 0 6px #F2CA76, 0 0 24px rgba(242, 202, 118, 0.45);
+    }
+
+    /* Central Timeline Spine (Desktop) */
+    @media (min-width: 900px) {
+      .timeline-spine::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 50%;
+        width: 2px;
+        transform: translateX(-50%);
+        background: linear-gradient(
+          180deg,
+          rgba(242, 202, 118, 0.75) 0%,
+          rgba(203, 178, 121, 0.42) 50%,
+          rgba(203, 178, 121, 0.18) 100%
+        );
+      }
+    }
+
+    /* Mobile Left Spine */
+    @media (max-width: 899px) {
+      .timeline-spine::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 22px;
+        width: 2px;
+        background: linear-gradient(
+          180deg,
+          rgba(242, 202, 118, 0.7) 0%,
+          rgba(203, 178, 121, 0.35) 75%,
+          rgba(203, 178, 121, 0.12) 100%
+        );
+      }
+    }
+
+    /* Custom Range Scrub Bar */
+    input[type="range"].kalyani-scrub {
+      -webkit-appearance: none;
+      appearance: none;
+      background: rgba(203, 178, 121, 0.22);
+      height: 5px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    input[type="range"].kalyani-scrub::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #F2CA76;
+      border: 2px solid #070C08;
+      box-shadow: 0 0 8px rgba(242, 202, 118, 0.6);
+    }
+
+    input[type="range"].kalyani-scrub::-moz-range-thumb {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #F2CA76;
+      border: 2px solid #070C08;
+      box-shadow: 0 0 8px rgba(242, 202, 118, 0.6);
+    }
+
+    /* Parchment Mini-Sheet Styling for Visual Mockups */
+    .mini-parchment {
+      background: linear-gradient(180deg, #FAF7F0 0%, #EFE7D6 100%);
+      color: #142218;
+      border: 1px solid #CBB279;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55);
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-goldAntique selection:text-emeraldDeep">
+
+  <!-- Top Utility Status Bar -->
+  <div class="border-b border-goldAntique/20 bg-emeraldDeep/90 backdrop-blur-sm">
+    <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+      <div class="flex items-center gap-3">
+        <!-- Circular KM Monogram Crest -->
+        <div class="flex h-10 w-10 items-center justify-center rounded-full border border-goldAntique/70 bg-emeraldCard font-display text-sm font-bold tracking-wider text-goldLuminous shadow-inner">
+          KM
+        </div>
+        <div>
+          <p class="font-display text-[11px] font-semibold uppercase tracking-[0.18em] text-goldAntique">
+            Kalyani Botanical Archive &bull; Private Briefing
+          </p>
+          <p class="font-sans text-xs text-inkMuted">
+            Autonomous Attribution &amp; Sharing Walkthrough
+          </p>
+        </div>
+      </div>
+
+      <!-- Unlisted Briefing Pill Badge -->
+      <div class="inline-flex items-center gap-2 rounded-full border border-goldAntique/35 bg-emeraldElevated px-3.5 py-1.5 font-sans text-xs font-medium text-goldLuminous">
+        <span class="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.8)]"></span>
+        <span>Unlisted Briefing &bull; Friction-Free Attribution</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Briefing Container -->
+  <main class="mx-auto max-w-5xl px-4 pb-20 pt-10 sm:px-6 sm:pt-12">
+
+    <!-- 1. Top Archival Header -->
+    <header class="mx-auto max-w-3xl text-center">
+      <div class="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full border border-goldAntique/80 bg-emeraldCard font-display text-xl font-bold tracking-widest text-goldLuminous shadow-[0_0_30px_rgba(203,178,121,0.16)]">
+        KM
+      </div>
+      <p class="font-display text-xs font-semibold uppercase tracking-[0.22em] text-goldAntique">
+        Kalyani Botanical Archive &bull; Private Briefing
+      </p>
+      <h1 class="mt-3 font-display text-3xl font-semibold leading-tight tracking-wide text-parchment sm:text-4xl md:text-[42px]">
+        How This Autonomous System Works &amp; How It Will Benefit You
+      </h1>
+      <p class="mx-auto mt-4 max-w-2xl font-serif text-lg leading-relaxed text-inkMuted sm:text-xl">
+        Press play below and follow the four numbered stations down the page—you are about to see the exact friction-free path that brought you right here.
+      </p>
+    </header>
+
+    <!-- 2. Top Audio Anchor -->
+    <section aria-label="Kalyani Audio Walkthrough" class="mx-auto mt-8 max-w-3xl">
+      <div class="archival-card rounded-2xl p-5 sm:p-6">
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div class="flex items-center gap-3.5">
+            <!-- Play / Pause Button -->
+            <button
+              id="audioPlayBtn"
+              type="button"
+              aria-label="Play Kalyani audio briefing"
+              class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-goldLuminous to-goldAntique text-emeraldDeep shadow-lg transition hover:brightness-105 active:scale-95"
+            >
+              <!-- Play Icon -->
+              <svg id="iconPlay" class="ml-0.5 h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+              <!-- Pause Icon -->
+              <svg id="iconPause" class="hidden h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M6 5h4v14H6zm8 0h4v14h-4z" />
+              </svg>
+            </button>
+
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-display text-xs font-bold uppercase tracking-[0.14em] text-goldLuminous">
+                  A Message from Kalyani
+                </span>
+                <span class="rounded bg-goldAntique/15 px-2 py-0.5 font-mono text-[11px] text-goldAntique">
+                  01:38 &bull; Voice Briefing
+                </span>
+              </div>
+              <p class="mt-0.5 font-serif text-base text-parchment sm:text-lg">
+                How This Autonomous System Works &amp; How It Will Benefit You &mdash; <em>How You Arrived at the Kalyani Archive</em>
+              </p>
+            </div>
+          </div>
+
+          <!-- Transcript Toggle -->
+          <button
+            id="transcriptToggleBtn"
+            type="button"
+            aria-expanded="false"
+            class="inline-flex items-center justify-center gap-1.5 self-start rounded-lg border border-goldAntique/40 bg-emeraldDeep/70 px-3 py-2 font-sans text-xs font-semibold text-goldAntique transition hover:border-goldLuminous hover:text-goldLuminous sm:self-center"
+          >
+            <span id="transcriptToggleLabel">Read Transcript</span>
+            <svg id="transcriptChevron" class="h-3.5 w-3.5 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Scrub Bar & Simulated Sync Indicator -->
+        <div class="mt-4 flex items-center gap-3">
+          <span id="audioCurrentTime" class="w-10 font-mono text-xs text-inkMuted">0:00</span>
+          <input
+            id="audioScrub"
+            type="range"
+            min="0"
+            max="98"
+            value="0"
+            aria-label="Audio progress"
+            class="kalyani-scrub w-full"
+          />
+          <span class="w-10 text-right font-mono text-xs text-inkMuted">1:38</span>
+        </div>
+
+        <!-- Quick Step Anchor Strip (Lets listener or reviewer test jumping/highlighting) -->
+        <div class="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-goldAntique/15 pt-3.5">
+          <span class="font-sans text-[11px] uppercase tracking-wider text-inkMuted">
+            Jump to Station:
+          </span>
+          <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Jump to journey step">
+            <button type="button" data-jump-step="1" class="step-pill rounded-full border border-goldAntique/40 bg-emeraldDeep px-2.5 py-1 font-mono text-xs font-semibold text-goldLuminous transition hover:border-goldLuminous">
+              01 &bull; Origin
+            </button>
+            <button type="button" data-jump-step="2" class="step-pill rounded-full border border-goldAntique/30 bg-emeraldDeep px-2.5 py-1 font-mono text-xs text-inkMuted transition hover:border-goldLuminous hover:text-goldLuminous">
+              02 &bull; Remembered
+            </button>
+            <button type="button" data-jump-step="3" class="step-pill rounded-full border border-goldAntique/30 bg-emeraldDeep px-2.5 py-1 font-mono text-xs text-inkMuted transition hover:border-goldLuminous hover:text-goldLuminous">
+              03 &bull; Page 16
+            </button>
+            <button type="button" data-jump-step="4" class="step-pill rounded-full border border-goldAntique/30 bg-emeraldDeep px-2.5 py-1 font-mono text-xs text-inkMuted transition hover:border-goldLuminous hover:text-goldLuminous">
+              04 &bull; Credit
+            </button>
+          </div>
+        </div>
+
+        <!-- Expandable Transcript Preview -->
+        <div id="transcriptPanel" class="mt-4 hidden rounded-xl border border-goldAntique/20 bg-emeraldDeep/85 p-4 text-base leading-relaxed text-parchment/95"><p>Namaste, my friend. I am so glad you are here. Before I explain how our sharing system works, let me be completely honest with you: I built this house because I needed it. At my age, I have no desire to spend hours and hours sitting at a computer. And like most good, hardworking people, I had zero interest in becoming a pushy salesperson&mdash;or handing someone a blank sheet of paper and telling them to go pester their friends and family. If I feel that way, I&rsquo;m sure others feel the same way. So, in the end, the system had to be developed so anyone could use it to build a business.</p><p>So, with the help of a few friends and the integration of AI, we built the self-running system we wished existed&mdash;and put it to work on our own archive first. In fact, we already know it works; you being here proves that. You arrived here in one of three friction-free, passive ways: by clicking an Archive Partner&rsquo;s link on social media, tapping a direct link via text or WhatsApp, or opening a copy of <em>The Household Botanical Blueprint</em> stamped with their Member ID.</p><p>The moment you landed on the Kalyani Ma website, the archive quietly captured that referring partner&rsquo;s Member ID in your browser&rsquo;s localStorage, and keeps it stored until the referral process is completed at the d&#333;TERRA website. When you requested <em>The Household Botanical Blueprint</em> via email or WhatsApp, that referring partner&rsquo;s ID was automatically stamped onto Page 16 and carried forward to the d&#333;TERRA wholesale bridge&mdash;giving them full credit for the referral.</p><p>Once you open a Wholesale or Wellness Advocate account on d&#333;TERRA&rsquo;s site, the referring partner automatically receives credit for the referral, earns a commission when purchases are made, and places you inside their organization.</p><p>The process is simple&mdash;and that is the beauty of it. No selling, no hassling your friends or family, no parties, and no cold outreach required. You simply follow the exact flow that brought you here. Like I said, you are already here&mdash;and it is all explained and clearly laid out in the Partner Ops area. Link to enter Ops area is below. Hope to see you soon.</p><p><strong>Oh, I forgot to mention:</strong> all the tools in the Partner Ops area are free. There&rsquo;s nothing to buy&mdash;no upsells, no gimmicks or trickery. Just free.</p></div>
+      </div>
+    </section>
+
+    <!-- Vertical Connector from Audio Player into Station 01 -->
+    <div class="mx-auto flex h-10 w-px bg-gradient-to-b from-goldAntique/60 to-goldLuminous" aria-hidden="true"></div>
+
+    <!-- 3. WIDE '01 • YOU STARTED HERE' ORIGIN CLUSTER -->
+    <section id="step-1" data-step-card="1" class="archival-card is-active-step relative rounded-2xl p-6 sm:p-8">
+      <!-- Top Row: Large '01' Badge + Title -->
+      <div class="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div class="flex items-center gap-4">
+          <button
+            type="button"
+            data-select-step="1"
+            aria-label="Highlight Step 01"
+            class="step-medallion is-active flex h-14 w-14 shrink-0 items-center justify-center rounded-full font-display text-xl font-bold tracking-wider"
+          >
+            01
+          </button>
+          <div>
+            <span class="font-display text-xs font-bold uppercase tracking-[0.18em] text-goldLuminous">
+              Step 01 &bull; Where It All Started
+            </span>
+            <h2 class="mt-0.5 font-display text-2xl font-semibold text-parchment sm:text-3xl">
+              Your Journey Began Here
+            </h2>
+          </div>
+        </div>
+
+        <div class="rounded-lg border border-goldAntique/30 bg-emeraldDeep/80 px-3 py-1.5 font-mono text-xs text-goldAntique">
+          Entry Link: <span class="text-parchment">kalyanima.in/?ref=&lt;ID&gt;</span>
+        </div>
+      </div>
+
+      <p class="mt-4 max-w-3xl font-serif text-lg leading-relaxed text-inkMuted">
+        You arrived here in one of three friction-free passive ways: by clicking an Archive Partner&rsquo;s link on social media, tapping a direct link via text or WhatsApp, or opening a copy of <em>The Household Botanical Blueprint</em> stamped with their Member ID.
+      </p>
+
+      <!-- Visual Origin Grid: Social Brand Badges + Miniature Blueprint Cover -->
+      <div class="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-stretch">
+
+        <!-- Left 8 Cols: Recognizable Entry Channel Badges -->
+        <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:col-span-8">
+
+          <!-- Facebook -->
+          <div class="flex items-center gap-3 rounded-xl border border-goldAntique/20 bg-emeraldDeep/85 p-3.5 transition hover:border-goldAntique/50">
+            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#1877F2] text-white shadow">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.5c0-.9.3-1.6 1.6-1.6h1.7V4c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v2.5H7.5v3.2h2.7V22h3.3z"/>
+              </svg>
+            </div>
+            <div>
+              <p class="font-sans text-sm font-semibold text-parchment">Facebook</p>
+              <p class="font-sans text-xs text-inkMuted">Post or Bio Link</p>
+            </div>
+          </div>
+
+          <!-- TikTok -->
+          <div class="flex items-center gap-3 rounded-xl border border-goldAntique/20 bg-emeraldDeep/85 p-3.5 transition hover:border-goldAntique/50">
+            <div class="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-white/15 bg-[#09090B] text-white shadow">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/>
+              </svg>
+              <span class="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-[#25F4EE] ring-2 ring-[#09090B]"></span>
+            </div>
+            <div>
+              <p class="font-sans text-sm font-semibold text-parchment">TikTok</p>
+              <p class="font-sans text-xs text-inkMuted">Reel or Profile</p>
+            </div>
+          </div>
+
+          <!-- YouTube -->
+          <div class="flex items-center gap-3 rounded-xl border border-goldAntique/20 bg-emeraldDeep/85 p-3.5 transition hover:border-goldAntique/50">
+            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#FF0000] text-white shadow">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/>
+              </svg>
+            </div>
+            <div>
+              <p class="font-sans text-sm font-semibold text-parchment">YouTube</p>
+              <p class="font-sans text-xs text-inkMuted">Shorts or Video</p>
+            </div>
+          </div>
+
+          <!-- Instagram -->
+          <div class="flex items-center gap-3 rounded-xl border border-goldAntique/20 bg-emeraldDeep/85 p-3.5 transition hover:border-goldAntique/50">
+            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-gradient-to-tr from-[#F58529] via-[#DD2A7B] to-[#8134AF] text-white shadow">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="2.5" y="2.5" width="19" height="19" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+              </svg>
+            </div>
+            <div>
+              <p class="font-sans text-sm font-semibold text-parchment">Instagram</p>
+              <p class="font-sans text-xs text-inkMuted">Reel or Bio Link</p>
+            </div>
+          </div>
+
+          <!-- Pinterest -->
+          <div class="flex items-center gap-3 rounded-xl border border-goldAntique/20 bg-emeraldDeep/85 p-3.5 transition hover:border-goldAntique/50">
+            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#E60023] font-serif text-lg font-bold text-white shadow">
+              P
+            </div>
+            <div>
+              <p class="font-sans text-sm font-semibold text-parchment">Pinterest</p>
+              <p class="font-sans text-xs text-inkMuted">Infographic Pin</p>
+            </div>
+          </div>
+
+          <!-- Direct Text / WhatsApp -->
+          <div class="flex items-center gap-3 rounded-xl border border-goldAntique/20 bg-emeraldDeep/85 p-3.5 transition hover:border-goldAntique/50">
+            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#25D366] text-emeraldDeep shadow">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-3 11H7v-2h10v2zm0-3H7V8h10v2z"/>
+              </svg>
+            </div>
+            <div>
+              <p class="font-sans text-sm font-semibold text-parchment">Direct Message</p>
+              <p class="font-sans text-xs text-inkMuted">WhatsApp or SMS</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 4 Cols: Miniature Cover Card of The Household Botanical Blueprint -->
+        <div class="flex items-center justify-between gap-4 rounded-xl border border-goldAntique/40 bg-gradient-to-br from-[#122217] to-[#080F0A] p-4 lg:col-span-4">
+          <!-- Miniature Illustrated PDF Cover -->
+          <div class="flex h-36 w-24 shrink-0 flex-col justify-between rounded-md border border-goldAntique bg-[#0B170F] p-2.5 text-center shadow-[0_10px_22px_rgba(0,0,0,0.75)]">
+            <div class="mx-auto flex h-5 w-5 items-center justify-center rounded-full border border-goldAntique/80 font-display text-[8px] font-bold text-goldLuminous">
+              KM
+            </div>
+            <div>
+              <p class="font-display text-[7px] uppercase tracking-widest text-goldAntique">
+                Field Guide
+              </p>
+              <p class="mt-0.5 font-display text-[9px] font-bold leading-tight text-parchment">
+                The Household Botanical Blueprint
+              </p>
+            </div>
+            <div class="border-t border-goldAntique/30 pt-1 font-mono text-[6.5px] text-goldAntique">
+              16 PAGES &bull; PDF
+            </div>
+          </div>
+
+          <!-- Blueprint Entry Explanation -->
+          <div>
+            <span class="inline-block rounded bg-goldAntique/15 px-2 py-0.5 font-display text-[10px] font-semibold uppercase tracking-widest text-goldLuminous">
+              Or Shared PDF Link
+            </span>
+            <h3 class="mt-1.5 font-display text-base font-semibold text-parchment">
+              The Household Botanical Blueprint
+            </h3>
+            <p class="mt-1 font-serif text-sm leading-snug text-inkMuted">
+              Even if someone forwarded you their 16-page Blueprint directly, tapping the link inside carries their referral ID straight to the archive.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CENTRAL BRUSHED-GOLD VERTICAL TIMELINE SPINE (STATIONS 02, 03, 04) -->
+    <div class="timeline-spine relative mt-2 pt-10">
+
+      <!-- ==============================================================
+           STATION 02: Left Text Card / Right Browser-Bar & localStorage Mockup
+           ============================================================== -->
+      <article id="step-2" data-step-card="2" class="relative mb-14 grid grid-cols-1 items-center gap-6 pl-14 md:grid-cols-12 md:gap-10 md:pl-0">
+
+        <!-- Center Spine Numbered Medallion '02' -->
+        <button
+          type="button"
+          data-select-step="2"
+          aria-label="Highlight Step 02"
+          class="step-medallion absolute left-0 top-2 z-10 flex h-11 w-11 items-center justify-center rounded-full font-display text-base font-bold md:left-1/2 md:top-1/2 md:h-13 md:w-13 md:-translate-x-1/2 md:-translate-y-1/2 md:text-lg"
+        >
+          02
+        </button>
+
+        <!-- Left Column: Station 02 Narrative Card -->
+        <div class="archival-card rounded-2xl p-6 md:col-span-5 md:text-right">
+          <span class="font-display text-xs font-bold uppercase tracking-[0.18em] text-goldLuminous">
+            Step 02 &bull; Quiet Attribution
+          </span>
+          <h3 class="mt-1 font-display text-2xl font-semibold text-parchment">
+            The House Remembered
+          </h3>
+          <p class="mt-3 font-serif text-base leading-relaxed text-inkMuted sm:text-lg">
+            The moment you landed on <span class="font-mono text-sm text-parchment">kalyanima.in</span>, the archive quietly recorded the referring partner&rsquo;s Member ID in your browser&rsquo;s <span class="font-mono text-sm text-goldAntique">localStorage</span> (<span class="font-mono text-sm text-goldAntique">kalyani_ref</span>) and scrubbed <span class="font-mono text-sm text-parchment">?ref=</span> from the address bar&mdash;leaving a clean URL and keeps it stored until the referral process is completed at the doterra website.
+          </p>
+        </div>
+
+        <!-- Center Spacer for Spine on Desktop -->
+        <div class="hidden md:col-span-2 md:block"></div>
+
+        <!-- Right Column: Visual Browser-Bar & localStorage Lock Mockup -->
+        <div class="archival-card rounded-2xl p-5 md:col-span-5">
+          <div class="mb-3 flex items-center justify-between">
+            <span class="font-display text-[10px] font-semibold uppercase tracking-[0.16em] text-goldAntique">
+              Live Browser Behavior
+            </span>
+            <span class="font-mono text-[11px] text-emerald-400">
+              &#10003; URL Scrubbed
+            </span>
+          </div>
+
+          <!-- Clean Address Bar Mockup -->
+          <div class="rounded-xl border border-goldAntique/30 bg-emeraldDeep p-3">
+            <div class="flex items-center gap-2 rounded-lg border border-white/10 bg-[#050806] px-3 py-2 font-mono text-xs">
+              <svg class="h-3.5 w-3.5 shrink-0 text-emerald-400" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd" d="M10 1a4.5 4.5 0 00-4.5 4.5V9H5a2 2 0 00-2 2v6a2 2 0 002 2h10a2 2 0 002-2v-6a2 2 0 00-2-2h-.5V5.5A4.5 4.5 0 0010 1zm3 8V5.5a3 3 0 10-6 0V9h6z" clip-rule="evenodd" />
+              </svg>
+              <span class="text-parchment">https://kalyanima.in/</span>
+              <span class="ml-auto rounded bg-emerald-500/15 px-1.5 py-0.5 text-[10px] text-emerald-300">Clean Bar</span>
+            </div>
+
+            <!-- Background Storage Pill -->
+            <div class="mt-3 flex items-center justify-between rounded-lg border border-goldAntique/35 bg-emeraldElevated/90 px-3.5 py-2.5">
+              <div>
+                <p class="font-sans text-[11px] font-semibold uppercase tracking-wider text-goldAntique">
+                  Saved Quietly in Background
+                </p>
+                <p class="font-mono text-xs text-parchment">
+                  localStorage.kalyani_ref = <span class="font-bold text-goldLuminous">"44405"</span>
+                </p>
+              </div>
+              <div class="flex h-8 w-8 items-center justify-center rounded-full border border-goldAntique/50 bg-emeraldDeep text-goldLuminous">
+                <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd" />
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==============================================================
+           STATION 03: Left Close-Up Page 16 Stamp Mockup / Right Text Card
+           ============================================================== -->
+      <article id="step-3" data-step-card="3" class="relative mb-14 grid grid-cols-1 items-center gap-6 pl-14 md:grid-cols-12 md:gap-10 md:pl-0">
+
+        <!-- Center Spine Numbered Medallion '03' -->
+        <button
+          type="button"
+          data-select-step="3"
+          aria-label="Highlight Step 03"
+          class="step-medallion absolute left-0 top-2 z-10 flex h-11 w-11 items-center justify-center rounded-full font-display text-base font-bold md:left-1/2 md:top-1/2 md:h-13 md:w-13 md:-translate-x-1/2 md:-translate-y-1/2 md:text-lg"
+        >
+          03
+        </button>
+
+        <!-- Left Column on Desktop (Order 2 on Mobile): Close-Up Page 16 Stamp Mockup -->
+        <div class="archival-card order-2 rounded-2xl p-5 md:order-1 md:col-span-5">
+          <div class="mb-3 flex items-center justify-between">
+            <span class="font-display text-[10px] font-semibold uppercase tracking-[0.16em] text-goldAntique">
+              Page 16 Dynamic Stamp Preview
+            </span>
+            <span class="font-mono text-[11px] text-goldLuminous">
+              /api/blueprint
+            </span>
+          </div>
+
+          <!-- Parchment Page 16 Close-Up Sheet -->
+          <div class="mini-parchment rounded-xl p-4">
+            <div class="border-b border-[#CBB279]/60 pb-2">
+              <p class="font-display text-[10px] font-bold uppercase tracking-[0.16em] text-[#5C4B26]">
+                Page 16 &bull; Where We Source Our Oils
+              </p>
+              <p class="mt-1 font-serif text-xs leading-snug text-[#253629]">
+                Your referring Archive Partner&rsquo;s ID is embedded automatically into your personal copy and carried forward to d&#333;TERRA:
+              </p>
+            </div>
+
+            <!-- Simulated Wholesale CTA Button -->
+            <div class="mt-3 rounded-lg bg-[#14301E] px-3 py-2 text-center font-sans text-xs font-semibold text-[#FAF7F0] shadow">
+              Access Your 25% Wholesale Account &rarr;
+            </div>
+
+            <!-- Archival Footer Stamp (DOC #:<ID>) -->
+            <div class="mt-3.5 flex items-end justify-between border-t border-[#CBB279]/50 pt-2.5">
+              <div class="font-mono text-[10px] leading-tight text-[#4B584E]">
+                <div>KALYANI BOTANICAL ARCHIVE &bull; KALYANIMA.IN</div>
+                <div class="mt-0.5 inline-block rounded bg-[#CBB279]/30 px-1.5 py-0.5 font-bold text-[#142218]">
+                  DOC #:44405
+                </div>
+              </div>
+              <span class="font-display text-[9px] font-bold uppercase tracking-widest text-[#7A6230]">
+                Stamped
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Center Spacer for Spine on Desktop -->
+        <div class="hidden md:order-2 md:col-span-2 md:block"></div>
+
+        <!-- Right Column on Desktop (Order 1 on Mobile): Station 03 Narrative Card -->
+        <div class="archival-card order-1 rounded-2xl p-6 md:order-3 md:col-span-5">
+          <span class="font-display text-xs font-bold uppercase tracking-[0.18em] text-goldLuminous">
+            Step 03 &bull; Automatic PDF Stamping
+          </span>
+          <h3 class="mt-1 font-display text-2xl font-semibold text-parchment">
+            Stamped on Page 16
+          </h3>
+          <p class="mt-3 font-serif text-base leading-relaxed text-inkMuted sm:text-lg">
+            When you initiated <em>The Household Botanical Blueprint</em> request via Email or WhatsApp, the referring partner&rsquo;s ID was automatically stamped onto Page 16 (<span class="font-mono text-sm text-goldAntique">DOC #:&lt;ID&gt;</span>) and carried forward to the d&#333;TERRA wholesale bridge&mdash;giving them full credit for the referral.
+          </p>
+        </div>
+      </article>
+
+      <!-- ==============================================================
+           STATION 04: Left Text Card / Right Wholesale Credit & Loop Diagram
+           ============================================================== -->
+      <article id="step-4" data-step-card="4" class="relative grid grid-cols-1 items-center gap-6 pl-14 md:grid-cols-12 md:gap-10 md:pl-0">
+
+        <!-- Center Spine Numbered Medallion '04' -->
+        <button
+          type="button"
+          data-select-step="4"
+          aria-label="Highlight Step 04"
+          class="step-medallion absolute left-0 top-2 z-10 flex h-11 w-11 items-center justify-center rounded-full font-display text-base font-bold md:left-1/2 md:top-1/2 md:h-13 md:w-13 md:-translate-x-1/2 md:-translate-y-1/2 md:text-lg"
+        >
+          04
+        </button>
+
+        <!-- Left Column: Station 04 Narrative Card -->
+        <div class="archival-card rounded-2xl p-6 md:col-span-5 md:text-right">
+          <span class="font-display text-xs font-bold uppercase tracking-[0.18em] text-goldLuminous">
+            Step 04 &bull; Credit, Commission &amp; Loop
+          </span>
+          <h3 class="mt-1 font-display text-2xl font-semibold text-parchment">
+            Automatic Credit &amp; Placement
+          </h3>
+          <p class="mt-3 font-serif text-base leading-relaxed text-inkMuted sm:text-lg">
+            Once you open a Wholesale or Wellness Advocate account on d&#333;TERRA&rsquo;s site, the referring partner receives credit for the referral automatically&mdash;earning a commission when purchases are made and placing you in their organization. And if you ever share your own link, the exact same loop repeats for you.
+          </p>
+        </div>
+
+        <!-- Center Spacer for Spine on Desktop -->
+        <div class="hidden md:col-span-2 md:block"></div>
+
+        <!-- Right Column: Visual Wholesale Credit & Loop Diagram -->
+        <div class="archival-card rounded-2xl p-5 md:col-span-5">
+          <div class="mb-3 flex items-center justify-between">
+            <span class="font-display text-[10px] font-semibold uppercase tracking-[0.16em] text-goldAntique">
+              Automatic Attribution Outcomes
+            </span>
+            <span class="rounded bg-goldAntique/15 px-2 py-0.5 font-mono text-[11px] text-goldLuminous">
+              25% Wholesale
+            </span>
+          </div>
+
+          <div class="space-y-2.5">
+            <div class="flex items-center gap-3 rounded-xl border border-goldAntique/25 bg-emeraldDeep/90 px-3.5 py-2.5">
+              <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-goldAntique/20 font-mono text-xs font-bold text-goldLuminous">1</span>
+              <p class="font-sans text-xs text-parchment sm:text-sm">
+                <strong>Referral Credited:</strong> Enroller &amp; sponsor ID attached automatically.
+              </p>
+            </div>
+
+            <div class="flex items-center gap-3 rounded-xl border border-goldAntique/25 bg-emeraldDeep/90 px-3.5 py-2.5">
+              <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-goldAntique/20 font-mono text-xs font-bold text-goldLuminous">2</span>
+              <p class="font-sans text-xs text-parchment sm:text-sm">
+                <strong>Commission &amp; Placement:</strong> Partner earns when orders are placed and welcomes you to their organization.
+              </p>
+            </div>
+
+            <div class="flex items-center gap-3 rounded-xl border border-goldLuminous/45 bg-gradient-to-r from-goldAntique/15 to-emeraldDeep px-3.5 py-2.5">
+              <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-goldLuminous font-mono text-xs font-bold text-emeraldDeep">&#8635;</span>
+              <p class="font-sans text-xs text-goldLuminous sm:text-sm">
+                <strong>Your Turn (Optional):</strong> Share your own link anytime and the house runs this exact loop for you.
+              </p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- 5. BOTTOM CLOSING NOTE -->
+    <section aria-label="Closing Note" class="mx-auto mt-16 max-w-3xl">
+      <div class="archival-card rounded-2xl p-6 text-center sm:p-8">
+        <div class="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-full border border-goldAntique/60 bg-emeraldDeep font-display text-sm font-bold text-goldLuminous">
+          KM
+        </div>
+        <p class="font-display text-xs font-semibold uppercase tracking-[0.2em] text-goldAntique">
+          Zero friction sponsoring • easy to duplicate system
+        </p>
+        <h2 class="mt-2 font-display text-2xl font-semibold text-parchment">
+          No selling. no pressure. no hassles
+        </h2>
+        <p class="mx-auto mt-3 max-w-2xl font-serif text-lg leading-relaxed text-inkMuted">
+The process is simple&mdash;and that's the beauty of it. No selling, no hassling your friends or family, no parties, and no cold outreach required. You basically follow the exact flow that brought you here. Like I said, you are here. It's all explained and clearly laid out in the Partner Ops area.   Hope to see you soon,   &mdash; Kalyani Ma</p>
+
+        <div class="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <a
+            href="/partners"
+            class="inline-flex items-center justify-center rounded-xl border border-goldAntique/45 bg-emeraldDeep/80 px-5 py-3 font-sans text-sm font-semibold text-parchment transition hover:border-goldLuminous hover:text-goldLuminous"
+          >
+            Enter The Kalyani Ma Partner Ops Area &rarr;
+          </a>
+        </div>
+
+        <p class="mt-5 font-mono text-[11px] text-inkMuted/80">
+          Kalyani Botanical Archive &bull; Unlisted Overview &bull; Existing Referrer Attribution Preserved
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Interactive Audio Simulation & Station Highlight Script -->
+  <script>
+    (function () {
+      const playBtn = document.getElementById('audioPlayBtn');
+      const iconPlay = document.getElementById('iconPlay');
+      const iconPause = document.getElementById('iconPause');
+      const scrub = document.getElementById('audioScrub');
+      const timeLabel = document.getElementById('audioCurrentTime');
+      const transcriptBtn = document.getElementById('transcriptToggleBtn');
+      const transcriptLabel = document.getElementById('transcriptToggleLabel');
+      const transcriptChevron = document.getElementById('transcriptChevron');
+      const transcriptPanel = document.getElementById('transcriptPanel');
+
+      const stepCards = document.querySelectorAll('[data-step-card]');
+      const medallions = document.querySelectorAll('[data-select-step]');
+      const jumpPills = document.querySelectorAll('[data-jump-step]');
+
+      let isPlaying = false;
+      let timerId = null;
+
+      function formatTime(sec) {
+        const m = Math.floor(sec / 60);
+        const s = Math.floor(sec % 60);
+        return m + ':' + (s < 10 ? '0' : '') + s;
+      }
+
+      // Highlight active station (01-04) across card, medallion, and top pill strip
+      function setActiveStep(stepNum, shouldScroll) {
+        const target = String(stepNum);
+
+        stepCards.forEach((card) => {
+          card.classList.toggle('is-active-step', card.dataset.stepCard === target);
+        });
+
+        medallions.forEach((btn) => {
+          btn.classList.toggle('is-active', btn.dataset.selectStep === target);
+        });
+
+        jumpPills.forEach((pill) => {
+          const active = pill.dataset.jumpStep === target;
+          pill.classList.toggle('border-goldLuminous', active);
+          pill.classList.toggle('text-goldLuminous', active);
+          pill.classList.toggle('font-semibold', active);
+          pill.classList.toggle('text-inkMuted', !active);
+        });
+
+        if (shouldScroll) {
+          const el = document.getElementById('step-' + target);
+          if (el) {
+            el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        }
+      }
+
+      // Sync simulated audio timeline position to matching station
+      function syncStepToSeconds(sec) {
+        if (sec < 34) {
+          setActiveStep(1, false);
+        } else if (sec < 56) {
+          setActiveStep(2, false);
+        } else if (sec < 76) {
+          setActiveStep(3, false);
+        } else {
+          setActiveStep(4, false);
+        }
+      }
+
+      function stopPlayback() {
+        isPlaying = false;
+        iconPlay.classList.remove('hidden');
+        iconPause.classList.add('hidden');
+        if (timerId) {
+          clearInterval(timerId);
+          timerId = null;
+        }
+      }
+
+      function startPlayback() {
+        isPlaying = true;
+        iconPlay.classList.add('hidden');
+        iconPause.classList.remove('hidden');
+
+        timerId = setInterval(() => {
+          let current = parseInt(scrub.value, 10) || 0;
+          if (current >= 98) {
+            scrub.value = 0;
+            timeLabel.textContent = '0:00';
+            setActiveStep(1, false);
+            stopPlayback();
+            return;
+          }
+          current += 1;
+          scrub.value = current;
+          timeLabel.textContent = formatTime(current);
+          syncStepToSeconds(current);
+        }, 1000);
+      }
+
+      playBtn.addEventListener('click', () => {
+        if (isPlaying) {
+          stopPlayback();
+        } else {
+          startPlayback();
+        }
+      });
+
+      scrub.addEventListener('input', () => {
+        const sec = parseInt(scrub.value, 10) || 0;
+        timeLabel.textContent = formatTime(sec);
+        syncStepToSeconds(sec);
+      });
+
+      transcriptBtn.addEventListener('click', () => {
+        const isHidden = transcriptPanel.classList.toggle('hidden');
+        transcriptBtn.setAttribute('aria-expanded', String(!isHidden));
+        transcriptLabel.textContent = isHidden ? 'Read Transcript' : 'Hide Transcript';
+        transcriptChevron.style.transform = isHidden ? 'rotate(0deg)' : 'rotate(180deg)';
+      });
+
+      // Clicking any numbered medallion highlights that station
+      medallions.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          setActiveStep(btn.dataset.selectStep, false);
+        });
+      });
+
+      // Clicking any top station pill highlights and scrolls smoothly to that station
+      jumpPills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          setActiveStep(pill.dataset.jumpStep, true);
+        });
+      });
+
+      // Preserve existing kalyani_ref in localStorage without overwriting
+      try {
+        const existingRef = localStorage.getItem('kalyani_ref');
+        if (existingRef) {
+          const stampEls = document.querySelectorAll('.mini-parchment .font-bold');
+          if (stampEls.length > 0 && /^\d+$/.test(existingRef)) {
+            stampEls[0].textContent = 'DOC #:' + existingRef;
+          }
+        }
+      } catch (e) {
+        // Ignore storage restrictions in sandboxed preview
+      }
+    })();
+  </script>
+</body>
+</html>
