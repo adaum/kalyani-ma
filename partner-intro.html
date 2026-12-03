@@ -211,6 +211,7 @@
         <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div class="flex items-center gap-3.5">
             <!-- Play / Pause Button -->
+            <audio id="kalyaniAudio" preload="metadata" src="https://kalyani-assets.b-cdn.net/info-page.mp3"></audio>
             <button
               id="audioPlayBtn"
               type="button"
@@ -233,7 +234,7 @@
                   A Message from Kalyani
                 </span>
                 <span class="rounded bg-goldAntique/15 px-2 py-0.5 font-mono text-[11px] text-goldAntique">
-                  01:38 &bull; Voice Briefing
+                  <span id="audioBadgeTime">01:38</span> &bull; Voice Briefing
                 </span>
               </div>
               <p class="mt-0.5 font-serif text-base text-parchment sm:text-lg">
@@ -268,7 +269,7 @@
             aria-label="Audio progress"
             class="kalyani-scrub w-full"
           />
-          <span class="w-10 text-right font-mono text-xs text-inkMuted">1:38</span>
+          <span id="audioTotalTime" class="w-10 text-right font-mono text-xs text-inkMuted">1:38</span>
         </div>
 
         <!-- Quick Step Anchor Strip (Lets listener or reviewer test jumping/highlighting) -->
@@ -721,27 +722,21 @@ The process is simple&mdash;and that's the beauty of it. No selling, no hassling
       const medallions = document.querySelectorAll('[data-select-step]');
       const jumpPills = document.querySelectorAll('[data-jump-step]');
 
-      let isPlaying = false;
-      let timerId = null;
+      const audio = document.getElementById('kalyaniAudio');
+      const totalLabel = document.getElementById('audioTotalTime');
+      const badgeLabel = document.getElementById('audioBadgeTime');
 
       function formatTime(sec) {
+        if (!isFinite(sec)) return '0:00';
         const m = Math.floor(sec / 60);
         const s = Math.floor(sec % 60);
         return m + ':' + (s < 10 ? '0' : '') + s;
       }
 
-      // Highlight active station (01-04) across card, medallion, and top pill strip
       function setActiveStep(stepNum, shouldScroll) {
         const target = String(stepNum);
-
-        stepCards.forEach((card) => {
-          card.classList.toggle('is-active-step', card.dataset.stepCard === target);
-        });
-
-        medallions.forEach((btn) => {
-          btn.classList.toggle('is-active', btn.dataset.selectStep === target);
-        });
-
+        stepCards.forEach((c) => c.classList.toggle('is-active-step', c.dataset.stepCard === target));
+        medallions.forEach((b) => b.classList.toggle('is-active', b.dataset.selectStep === target));
         jumpPills.forEach((pill) => {
           const active = pill.dataset.jumpStep === target;
           pill.classList.toggle('border-goldLuminous', active);
@@ -749,71 +744,66 @@ The process is simple&mdash;and that's the beauty of it. No selling, no hassling
           pill.classList.toggle('font-semibold', active);
           pill.classList.toggle('text-inkMuted', !active);
         });
-
         if (shouldScroll) {
           const el = document.getElementById('step-' + target);
-          if (el) {
-            el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          }
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
         }
       }
 
-      // Sync simulated audio timeline position to matching station
-      function syncStepToSeconds(sec) {
-        if (sec < 34) {
-          setActiveStep(1, false);
-        } else if (sec < 56) {
-          setActiveStep(2, false);
-        } else if (sec < 76) {
-          setActiveStep(3, false);
-        } else {
-          setActiveStep(4, false);
-        }
+      function syncStepToProgress(pct) {
+        if (pct < 0.32) setActiveStep(1, false);
+        else if (pct < 0.54) setActiveStep(2, false);
+        else if (pct < 0.74) setActiveStep(3, false);
+        else setActiveStep(4, false);
       }
 
-      function stopPlayback() {
-        isPlaying = false;
-        iconPlay.classList.remove('hidden');
-        iconPause.classList.add('hidden');
-        if (timerId) {
-          clearInterval(timerId);
-          timerId = null;
-        }
+      function syncDuration() {
+        if (!audio || !isFinite(audio.duration)) return;
+        const dur = Math.floor(audio.duration);
+        scrub.max = dur;
+        const fmt = formatTime(dur);
+        if (totalLabel) totalLabel.textContent = fmt;
+        if (badgeLabel) badgeLabel.textContent = fmt.padStart(5, '0');
       }
 
-      function startPlayback() {
-        isPlaying = true;
+      audio.addEventListener('loadedmetadata', syncDuration);
+      if (audio.readyState >= 1) syncDuration();
+
+      audio.addEventListener('timeupdate', () => {
+        const cur = Math.floor(audio.currentTime);
+        scrub.value = cur;
+        timeLabel.textContent = formatTime(cur);
+        if (isFinite(audio.duration) && audio.duration > 0) {
+          syncStepToProgress(audio.currentTime / audio.duration);
+        }
+      });
+
+      audio.addEventListener('play', () => {
         iconPlay.classList.add('hidden');
         iconPause.classList.remove('hidden');
+      });
 
-        timerId = setInterval(() => {
-          let current = parseInt(scrub.value, 10) || 0;
-          if (current >= 98) {
-            scrub.value = 0;
-            timeLabel.textContent = '0:00';
-            setActiveStep(1, false);
-            stopPlayback();
-            return;
-          }
-          current += 1;
-          scrub.value = current;
-          timeLabel.textContent = formatTime(current);
-          syncStepToSeconds(current);
-        }, 1000);
-      }
+      audio.addEventListener('pause', () => {
+        iconPlay.classList.remove('hidden');
+        iconPause.classList.add('hidden');
+      });
+
+      audio.addEventListener('ended', () => {
+        audio.currentTime = 0;
+        scrub.value = 0;
+        timeLabel.textContent = '0:00';
+        setActiveStep(1, false);
+      });
 
       playBtn.addEventListener('click', () => {
-        if (isPlaying) {
-          stopPlayback();
-        } else {
-          startPlayback();
-        }
+        if (audio.paused) audio.play();
+        else audio.pause();
       });
 
       scrub.addEventListener('input', () => {
         const sec = parseInt(scrub.value, 10) || 0;
+        audio.currentTime = sec;
         timeLabel.textContent = formatTime(sec);
-        syncStepToSeconds(sec);
       });
 
       transcriptBtn.addEventListener('click', () => {
