@@ -267,7 +267,8 @@
             aria-label="Audio progress"
             class="kalyani-scrub w-full"
           />
-          <span class="w-10 text-right font-mono text-xs text-inkMuted">1:38</span>
+          <span id="audioDuration" class="w-10 text-right font-mono text-xs text-inkMuted">2:56</span>
+          <audio id="briefingAudio" preload="metadata" src="https://kalyani-assets.b-cdn.net/info-page.mp3"></audio>
         </div>
 
         <!-- Quick Step Anchor Strip (Lets listener or reviewer test jumping/highlighting) -->
@@ -726,102 +727,8 @@
       const medallions = document.querySelectorAll('[data-select-step]');
       const jumpPills = document.querySelectorAll('[data-jump-step]');
 
-      let isPlaying = false;
-      let timerId = null;
-
-      function formatTime(sec) {
-        const m = Math.floor(sec / 60);
-        const s = Math.floor(sec % 60);
-        return m + ':' + (s < 10 ? '0' : '') + s;
-      }
-
-      // Highlight active station (01-04) across card, medallion, and top pill strip
-      function setActiveStep(stepNum, shouldScroll) {
-        const target = String(stepNum);
-
-        stepCards.forEach((card) => {
-          card.classList.toggle('is-active-step', card.dataset.stepCard === target);
-        });
-
-        medallions.forEach((btn) => {
-          btn.classList.toggle('is-active', btn.dataset.selectStep === target);
-        });
-
-        jumpPills.forEach((pill) => {
-          const active = pill.dataset.jumpStep === target;
-          pill.classList.toggle('border-goldLuminous', active);
-          pill.classList.toggle('text-goldLuminous', active);
-          pill.classList.toggle('font-semibold', active);
-          pill.classList.toggle('text-inkMuted', !active);
-        });
-
-        if (shouldScroll) {
-          const el = document.getElementById('step-' + target);
-          if (el) {
-            el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          }
-        }
-      }
-
-      // Sync simulated audio timeline position to matching station
-      function syncStepToSeconds(sec) {
-        if (sec < 34) {
-          setActiveStep(1, false);
-        } else if (sec < 56) {
-          setActiveStep(2, false);
-        } else if (sec < 76) {
-          setActiveStep(3, false);
-        } else {
-          setActiveStep(4, false);
-        }
-      }
-
-      function stopPlayback() {
-        isPlaying = false;
-        iconPlay.classList.remove('hidden');
-        iconPause.classList.add('hidden');
-        if (timerId) {
-          clearInterval(timerId);
-          timerId = null;
-        }
-      }
-
-      function startPlayback() {
-        isPlaying = true;
-        iconPlay.classList.add('hidden');
-        iconPause.classList.remove('hidden');
-
-        timerId = setInterval(() => {
-          let current = parseInt(scrub.value, 10) || 0;
-          if (current >= 98) {
-            scrub.value = 0;
-            timeLabel.textContent = '0:00';
-            setActiveStep(1, false);
-            stopPlayback();
-            return;
-          }
-          current += 1;
-          scrub.value = current;
-          timeLabel.textContent = formatTime(current);
-          syncStepToSeconds(current);
-        }, 1000);
-      }
-
-      playBtn.addEventListener('click', () => {
-        if (isPlaying) {
-          stopPlayback();
-        } else {
-          startPlayback();
-        }
-      });
-
-      scrub.addEventListener('input', () => {
-        const sec = parseInt(scrub.value, 10) || 0;
-        timeLabel.textContent = formatTime(sec);
-        syncStepToSeconds(sec);
-      });
-
-      transcriptBtn.addEventListener('click', () => {
+      const audio=document.getElementById('briefingAudio'),durLabel=document.getElementById('audioDuration');const fmt=s=>!isFinite(s)?'0:00':Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');function setActiveStep(n,sc){const t=String(n);stepCards.forEach(c=>c.classList.toggle('is-active-step',c.dataset.stepCard===t));medallions.forEach(b=>b.classList.toggle('is-active',b.dataset.selectStep===t));jumpPills.forEach(p=>{const a=p.dataset.jumpStep===t;p.classList.toggle('border-goldLuminous',a);p.classList.toggle('text-goldLuminous',a);p.classList.toggle('font-semibold',a);p.classList.toggle('text-inkMuted',!a);});if(sc){const el=document.getElementById('step-'+t);if(el)el.scrollIntoView({behavior:'smooth',block:'center'});}}const sync=s=>setActiveStep(s<51?1:s<74?2:s<97?3:4,false);audio.onloadedmetadata=()=>{scrub.max=Math.floor(audio.duration)||176;durLabel.textContent=fmt(audio.duration);};audio.ontimeupdate=()=>{scrub.value=Math.floor(audio.currentTime);timeLabel.textContent=fmt(audio.currentTime);sync(audio.currentTime);};audio.onplay=()=>{iconPlay.classList.add('hidden');iconPause.classList.remove('hidden');};audio.onpause=()=>{iconPlay.classList.remove('hidden');iconPause.classList.add('hidden');};audio.onended=()=>{scrub.value=0;timeLabel.textContent='0:00';setActiveStep(1,false);};playBtn.onclick=()=>audio.paused?audio.play():audio.pause();scrub.oninput=()=>{const s=+scrub.value||0;audio.currentTime=s;timeLabel.textContent=fmt(s);sync(s);};
+transcriptBtn.addEventListener('click', () => {
         const isHidden = transcriptPanel.classList.toggle('hidden');
         transcriptBtn.setAttribute('aria-expanded', String(!isHidden));
         transcriptLabel.textContent = isHidden ? 'Read Transcript' : 'Hide Transcript';
