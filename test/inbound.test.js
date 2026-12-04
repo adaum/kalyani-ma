@@ -172,12 +172,12 @@ describe('decideInboundItem', () => {
       From: { Name: 'Antoine Lefeuvre', Address: 'Antoine@Mailclark.ai' },
       To: [{ Name: 'Kalyani', Address: 'partner@reply.kalyanima.in' }],
       ReplyTo: null,
-      Subject: 'Re: How the Kalyani Sharing System Works',
+      Subject: 'How the Kalyani Sharing System Works',
       SpamScore: 3.3,
       Headers: {
         Received: ['from a', 'from b'],
         From: 'Antoine Lefeuvre <antoine@mailclark.ai>',
-        Subject: 'Re: How the Kalyani Sharing System Works',
+        Subject: 'How the Kalyani Sharing System Works',
       },
       RawTextBody: 'hello there',
     });
@@ -195,16 +195,35 @@ describe('decideInboundItem', () => {
     assert.equal(decision.action, 'qualify');
   });
 
-  it('strips repeated Re, Fwd, and Fw prefixes and surrounding whitespace', () => {
+  it('strips repeated Fwd and Fw prefixes and surrounding whitespace', () => {
     for (const subject of [
-      `  Re:   ${PHRASE}`,
-      `FWD: re: ${PHRASE}`,
+      `  Fwd:   ${PHRASE}`,
+      `FWD: fw: ${PHRASE}`,
       `Fw:${PHRASE}`,
-      `Re: Fwd: Fw: ${PHRASE}`,
+      `Fwd: Fwd: Fw: ${PHRASE}`,
       `fw : ${PHRASE}`,
     ]) {
       const decision = decideInboundItem(item({ Subject: subject }));
       assert.equal(decision.action, 'qualify', subject);
+    }
+  });
+
+  it('skips a subject that starts with a reply prefix even when the phrase is present', () => {
+    for (const subject of [
+      `Re: ${PHRASE}`,
+      `RE: ${PHRASE}`,
+      `  re :   ${PHRASE}`,
+      `Aw: ${PHRASE}`,
+      `AW: ${PHRASE}`,
+      `Sv: ${PHRASE}`,
+      `Re[2]: ${PHRASE}`,
+      `Re: Fwd: ${PHRASE}`,
+      `Fwd: Re: ${PHRASE}`,
+      `FWD: re: ${PHRASE}`,
+    ]) {
+      const decision = decideInboundItem(item({ Subject: subject }));
+      assert.equal(decision.reason, 'subject', subject);
+      assert.equal(decision.action, 'skip', subject);
     }
   });
 
