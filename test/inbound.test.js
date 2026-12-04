@@ -188,11 +188,15 @@ describe('decideInboundItem', () => {
     });
   });
 
-  it('matches the phrase case-insensitively anywhere in the subject', () => {
-    const decision = decideInboundItem(item({
-      Subject: 'question: HOW THE KALYANI SHARING SYSTEM WORKS today',
-    }));
-    assert.equal(decision.action, 'qualify');
+  it('qualifies generic subjects including info, info request, and an empty subject', () => {
+    for (const subject of ['info', 'info request', '', '   ', 'Hello']) {
+      const decision = decideInboundItem(item({ Subject: subject }));
+      assert.equal(decision.action, 'qualify', JSON.stringify(subject));
+      assert.equal(decision.email, 'ada@example.com', JSON.stringify(subject));
+    }
+    const missing = decideInboundItem(item({ Subject: undefined }));
+    assert.equal(missing.action, 'qualify');
+    assert.equal(missing.email, 'ada@example.com');
   });
 
   it('strips repeated Fwd and Fw prefixes and surrounding whitespace', () => {
@@ -227,17 +231,17 @@ describe('decideInboundItem', () => {
     }
   });
 
-  it('skips when the phrase is missing, including when it is only in the body', () => {
-    assert.deepEqual(
-      decideInboundItem(item({ Subject: 'How the Kalyani System Works' })),
-      { action: 'skip', reason: 'subject', email: 'ada@example.com' },
+  it('does not skip a generic or empty subject; a missing sender is skipped later', () => {
+    assert.equal(
+      decideInboundItem(item({ Subject: 'How the Kalyani System Works' })).action,
+      'qualify',
     );
     assert.equal(
-      decideInboundItem(item({ Subject: 'Hello', RawTextBody: PHRASE })).reason,
-      'subject',
+      decideInboundItem(item({ Subject: 'Hello', RawTextBody: PHRASE })).action,
+      'qualify',
     );
-    assert.equal(decideInboundItem(null).reason, 'subject');
-    assert.equal(decideInboundItem({ Subject: 12 }).reason, 'subject');
+    assert.deepEqual(decideInboundItem(null), { action: 'skip', reason: 'sender' });
+    assert.deepEqual(decideInboundItem({ Subject: 12 }), { action: 'skip', reason: 'sender' });
   });
 
   it('keeps the threshold at 5 and skips scores at or above it', () => {
@@ -567,7 +571,7 @@ describe('POST /api/inbound', () => {
     await handler(post({
       items: [
         null,
-        item({ Subject: 'Something else' }),
+        item({ Subject: 'Re: Something else' }),
         item({ Spam: { Score: 5 } }),
         item({ From: { Name: 'Mail', Address: 'mailer-daemon@example.com' } }),
         item({ Headers: { 'X-Autoreply': 'yes' } }),
@@ -580,9 +584,9 @@ describe('POST /api/inbound', () => {
 
     assert.equal(res.statusCode, 200);
     assert.deepEqual(res.body, counts(6, 1, {
-      subject: 2,
+      subject: 1,
       spam: 1,
-      sender: 1,
+      sender: 2,
       autoresponder: 1,
     }));
     assert.deepEqual(calls[1].body, {
