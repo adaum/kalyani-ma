@@ -11,33 +11,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            emeraldDeep: '#070C08',
-            emeraldCard: '#0B140E',
-            emeraldElevated: '#0F1A12',
-            parchment: '#FAF7F0',
-            parchmentWarm: '#F3ECE0',
-            goldAntique: '#CBB279',
-            goldLuminous: '#F2CA76',
-            inkMuted: '#B8C4BC',
-          },
-          fontFamily: {
-            display: ['Cinzel', 'Georgia', 'serif'],
-            serif: ['Newsreader', 'Georgia', 'serif'],
-            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
-          }
-        }
-      }
-    }
-  </script>
-
   <style>
     /* Core Archival Surface & Scrollbar Styling */
     html {
@@ -162,6 +135,7 @@
   [data-select-step].is-active { transform: scale(1.18); border-color: #F2CA76 !important; color: #FFF3D1 !important; background: #16291D !important; box-shadow: 0 0 0 6px rgba(242,202,118,0.16), 0 0 28px rgba(242,202,118,0.6) !important; animation: kalyaniHalo 2.2s ease-in-out infinite; }
   @keyframes kalyaniHalo { 0%,100% { box-shadow: 0 0 0 5px rgba(242,202,118,0.15), 0 0 24px rgba(242,202,118,0.5); } 50% { box-shadow: 0 0 0 9px rgba(242,202,118,0.24), 0 0 38px rgba(242,202,118,0.75); } }
 .is-active-step{border-color:#F2CA76!important;box-shadow:0 0 0 1px rgba(242,202,118,.45),0 0 36px rgba(242,202,118,.18)!important;opacity:1!important;transition:all .35s ease}[data-step-card]:not(.is-active-step){opacity:.72;transition:all .35s ease}[data-select-step].is-active{transform:scale(1.18);border-color:#F2CA76!important;color:#FFF3D1!important;background:#16291D!important;box-shadow:0 0 0 6px rgba(242,202,118,.16),0 0 28px rgba(242,202,118,.6)!important;animation:kalyaniHalo 2.2s ease-in-out infinite}@keyframes kalyaniHalo{0%,100%{box-shadow:0 0 0 5px rgba(242,202,118,.15),0 0 24px rgba(242,202,118,.5)}50%{box-shadow:0 0 0 9px rgba(242,202,118,.24),0 0 38px rgba(242,202,118,.75)}}</style>
+  <link rel="stylesheet" href="/css/partner-intro.css">
 </head>
 <body class="min-h-screen antialiased selection:bg-goldAntique selection:text-emeraldDeep">
 
