@@ -39,11 +39,18 @@ function firstNameFrom(name) {
   return toTitleCaseWord(first);
 }
 
-function stripReplyPrefixes(subject) {
+// Fwd:/Fw: are stripped before the phrase is matched, so a forwarded
+// inquiry still qualifies. Reply prefixes (Re:, AW:, Sv:, etc.) are not
+// stripped: a reply is ignored so answering the auto-reply does not
+// trigger it again after the 24 hour window.
+const REPLY_PREFIX = /^(?:re|aw|sv|vs|antw|rif|res|odp)(?:\[\d+\])?\s*:\s*/i;
+const FORWARD_PREFIX = /^(?:fwd|fw)\s*:\s*/i;
+
+function stripForwardPrefixes(subject) {
   if (typeof subject !== 'string') return '';
   let value = subject.trim();
   for (let i = 0; i < 10; i += 1) {
-    const next = value.replace(/^(?:re|fwd|fw)\s*:\s*/i, '').trim();
+    const next = value.replace(FORWARD_PREFIX, '').trim();
     if (next === value) break;
     value = next;
   }
@@ -51,7 +58,9 @@ function stripReplyPrefixes(subject) {
 }
 
 function subjectQualifies(subject) {
-  return stripReplyPrefixes(subject).toLowerCase().includes(SUBJECT_PHRASE);
+  const stripped = stripForwardPrefixes(subject);
+  if (!stripped || REPLY_PREFIX.test(stripped)) return false;
+  return stripped.toLowerCase().includes(SUBJECT_PHRASE);
 }
 
 function coerceScore(raw) {
