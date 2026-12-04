@@ -14,7 +14,6 @@ const SPAM_SCORE_THRESHOLD = 5;
 const RATE_LIMIT_MS = 24 * 60 * 60 * 1000;
 const DEFAULT_PARTNER_LIST_ID = 6;
 const NEWSLETTER_LIST_ID = 5;
-const SUBJECT_PHRASE = 'how the kalyani sharing system works';
 const BLOCKED_DOMAINS = [
   'kalyanima.in',
   'reply.kalyanima.in',
@@ -39,10 +38,12 @@ function firstNameFrom(name) {
   return toTitleCaseWord(first);
 }
 
-// Fwd:/Fw: are stripped before the phrase is matched, so a forwarded
-// inquiry still qualifies. Reply prefixes (Re:, AW:, Sv:, etc.) are not
-// stripped: a reply is ignored so answering the auto-reply does not
-// trigger it again after the 24 hour window.
+// Any non-reply subject qualifies, including an empty subject, so a
+// reader who types info@ by hand still gets the auto-reply. Fwd:/Fw:
+// prefixes are stripped first so a forwarded inquiry still qualifies.
+// Reply prefixes (Re:, AW:, Sv:, etc.) are not stripped: a reply is
+// ignored so answering the auto-reply does not trigger it again after
+// the 24 hour window.
 const REPLY_PREFIX = /^(?:re|aw|sv|vs|antw|rif|res|odp)(?:\[\d+\])?\s*:\s*/i;
 const FORWARD_PREFIX = /^(?:fwd|fw)\s*:\s*/i;
 
@@ -59,8 +60,7 @@ function stripForwardPrefixes(subject) {
 
 function subjectQualifies(subject) {
   const stripped = stripForwardPrefixes(subject);
-  if (!stripped || REPLY_PREFIX.test(stripped)) return false;
-  return stripped.toLowerCase().includes(SUBJECT_PHRASE);
+  return !REPLY_PREFIX.test(stripped);
 }
 
 function coerceScore(raw) {
