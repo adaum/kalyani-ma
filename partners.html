@@ -142,7 +142,8 @@ label{
   gap:10px;
   margin-bottom:24px;
 }
-input[type="text"]{
+input[type="text"],
+#aiCustomShortLink{
   flex:1;
   background:var(--bg-input);
   border:1px solid var(--border-gold);
@@ -153,9 +154,23 @@ input[type="text"]{
   font-size:18px;
   outline:none;
 }
-input[type="text"]:focus{
+input[type="text"]:focus,
+#aiCustomShortLink:focus{
   border-color:#F2CA76;
   box-shadow:0 0 0 2px rgba(203,178,121,0.18);
+}
+.ai-shortlink-field{margin:0 0 14px;}
+.ai-shortlink-field label{line-height:1.45;}
+#aiCustomShortLink{
+  display:block;
+  width:100%;
+  max-width:100%;
+  flex:none;
+  color-scheme:dark;
+}
+#aiCustomShortLink::placeholder{color:var(--text-dim);opacity:1;}
+@media (max-width:720px){
+  #aiCustomShortLink{font-size:14.5px;padding:12px 12px;}
 }
 
 .output-group{
@@ -651,7 +666,11 @@ function init_tracer() {
             <span class="pn-kicker">Put Your Own Sharing on Autopilot</span>
             <h2>Set Up a Free AI Assistant to Write Your Daily Posts</h2>
             <p>Just as Kalyani Ma runs autonomously on its own, you can use a free AI assistant (like Grok or ChatGPT) to draft calm, educational posts about spotting synthetic fillers and checking oil purity so you stay consistent without spending hours writing. Like the notes, customize these messages and posts to fit your personality. Just starting points.</p>
-            <div style="margin:12px 0 14px;padding:11px 14px;border-radius:8px;background:rgba(203,178,121,0.12);border:1px solid rgba(203,178,121,0.45);color:#EFE6CF;font-size:14px;line-height:1.5;"><strong style="color:#F2CA76;">Must Do:</strong> Be sure to enter your d&#333;TERRA Member ID under <strong>Start Here</strong> first&mdash;otherwise <code>&lt;your ID#&gt;</code> will stay blank instead of filling your link into the prompt below. Verify your ID# is in the link below.</div>
+            <div style="margin:12px 0 14px;padding:11px 14px;border-radius:8px;background:rgba(203,178,121,0.12);border:1px solid rgba(203,178,121,0.45);color:#EFE6CF;font-size:14px;line-height:1.5;"><strong style="color:#F2CA76;">Must Do:</strong> Be sure to enter your d&#333;TERRA Member ID under <strong>Start Here</strong> first&mdash;otherwise <code>&lt;your ID#&gt;</code> will stay blank instead of filling your link into the prompt below. Verify your ID# is in the link below.<div style="margin-top:8px;">Want to see which posts bring visitors? Create a free short link in Link Tracking first and paste it below.</div></div>
+            <div class="ai-shortlink-field">
+              <label for="aiCustomShortLink">OPTIONAL: PASTE YOUR GOZHC.COM TRACKING LINK (TO MEASURE CLICKS FROM THIS BATCH)</label>
+              <input id="aiCustomShortLink" name="aiCustomShortLink" type="url" inputmode="url" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="e.g. https://gozhc.com/yourname-fb (leave blank to use your main Kalyani link)">
+            </div>
             <div class="pn-script-box" style="margin-top:12px;"><div class="pn-script-head"><span class="pn-script-label">1-Click Copy Starter Prompt (Pre-Loaded With Your Link)</span><button type="button" class="pn-mini-btn" data-copy-target="aiPrompt">Copy Prompt</button></div><div class="pn-script-text" id="aiPrompt">Act as a calm, grounded household researcher sharing educational tips about essential oil label transparency. Write 7 short, non-pushy social media posts and photo captions teaching readers how to turn an essential oil bottle around, look for the Latin botanical species name, check the bottom of the glass for a lot number and expiration date, and watch out for mineral oil or synthetic fragrance fillers. Never make medical claims, never use hype or sales pressure, and invite curious readers to read the free 16-page Household Botanical Blueprint at:</div>
             <div id="aiPromptLinkLine" style="display:block;margin-top:16px;padding:12px 15px;border-radius:6px;background:rgba(203,178,121,0.12);border:1px solid rgba(203,178,121,0.45);font-family:'JetBrains Mono',monospace;font-size:16.5px;font-weight:700;color:#F2CA76;letter-spacing:0.01em;word-break:break-all;">https://kalyanima.in/?ref=&lt;your ID#&gt;</div>
             <div style="display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-top:24px;">
@@ -952,18 +971,11 @@ function init_tracer() {
 
   const tabs=document.querySelectorAll(".pn-tab"),panels=document.querySelectorAll(".pn-panel");
   tabs.forEach(tab=>{tab.addEventListener("click",()=>{document.querySelectorAll("audio").forEach(a=>{try{a.pause();}catch(e){}});tabs.forEach(t=>{t.classList.remove("active");t.setAttribute("aria-selected","false");});panels.forEach(p=>p.classList.remove("active"));tab.classList.add("active");tab.setAttribute("aria-selected","true");const tid=tab.getAttribute("data-tab");const target=document.getElementById(tid);if(target)target.classList.add("active");});});
-  document.addEventListener("DOMContentLoaded",()=>{
-  const i=document.getElementById("memberId"),l=document.getElementById("aiPromptLinkLine");
-  if(!i||!l)return;
-  const upd=()=>{const c=i.value.replace(/[^0-9]/g,"");l.textContent=c?"https://kalyanima.in/?ref="+c:"https://kalyanima.in/?ref=<your ID#>";};
-  i.addEventListener("input",upd);upd();
-});
 const inp=document.getElementById("memberId"),pBtn=document.getElementById("stampedPdfBtn"),bpPrevEl=document.getElementById("blueprintPreviewUrl"),footerPrevEl=document.getElementById("pdfFooterPreviewId");
   const list=[
     {el:document.getElementById("sc1"),t:"Hey—have you ever turned an essential oil bottle around and checked what’s actually inside? I came across this botanical archive that breaks down the lab math and the 10-second bottle check before you buy another drop: "},
     {el:document.getElementById("sc2"),t:"Most store-bought “essential oils” are diluted with up to 76% mineral oil or synthetic fragrance—and almost nobody checks the bottom of the glass. This free 16-page botanical blueprint shows the exact 5-second label audit and batch check our elders used: "},
-    {el:document.getElementById("sc3"),t:"No hype. No bias. Just facts. Get the free 16-page Household Botanical Blueprint → "},
-    {el:document.getElementById("aiPrompt"),t:"Act as a calm, grounded household researcher sharing educational tips about essential oil label transparency. Write 7 short, non-pushy social media posts and photo captions teaching readers how to turn an essential oil bottle around, look for the Latin botanical species name, check the bottom of the glass for a lot number and expiration date, and watch out for mineral oil or synthetic fragrance fillers. Never make medical claims, never use hype or sales pressure, and invite curious readers to read the free 16-page Household Botanical Blueprint at: "}
+    {el:document.getElementById("sc3"),t:"No hype. No bias. Just facts. Get the free 16-page Household Botanical Blueprint → "}
   ];
   function syncAll(){
     const id=inp?inp.value.replace(/[^0-9]/g,"").slice(0,10):"";
@@ -981,16 +993,42 @@ const inp=document.getElementById("memberId"),pBtn=document.getElementById("stam
 })();
 </script><script>
 (function(){
-  const inp=document.getElementById("memberId"),linkEl=document.getElementById("aiPromptLinkLine"),promptEl=document.getElementById("aiPrompt"),grokBtn=document.getElementById("openGrokBtn"),gptBtn=document.getElementById("openChatgptBtn");
-  function syncAi(){
+  const inp=document.getElementById("memberId"),shortEl=document.getElementById("aiCustomShortLink"),linkEl=document.getElementById("aiPromptLinkLine"),promptEl=document.getElementById("aiPrompt"),grokBtn=document.getElementById("openGrokBtn"),gptBtn=document.getElementById("openChatgptBtn");
+  const PROMPT_PREFIX="Act as a calm, grounded household researcher sharing educational tips about essential oil label transparency. Write 7 short, non-pushy social media posts and photo captions teaching readers how to turn an essential oil bottle around, look for the Latin botanical species name, check the bottom of the glass for a lot number and expiration date, and watch out for mineral oil or synthetic fragrance fillers. Never make medical claims, never use hype or sales pressure, and invite curious readers to read the free 16-page Household Botanical Blueprint at: ";
+  function customShareUrl(raw){
+    const trimmed=String(raw||"").trim();
+    if(!trimmed)return "";
+    let candidate=trimmed;
+    if(/^gozhc\.com\/\S+$/i.test(candidate))candidate="https://"+candidate;
+    if(!/^https:\/\/\S+$/i.test(candidate))return "";
+    try{
+      const url=new URL(candidate);
+      if(url.protocol!=="https:"||!url.hostname)return "";
+      return url.href;
+    }catch(e){
+      return "";
+    }
+  }
+  function kalyaniShareUrl(){
     const id=inp?inp.value.replace(/[^0-9]/g,""):"";
-    if(linkEl)linkEl.textContent=id?"https://kalyanima.in/?ref="+id:"https://kalyanima.in/?ref=<your ID#>";
+    return id?"https://kalyanima.in/?ref="+id:"https://kalyanima.in/?ref=<your ID#>";
+  }
+  function syncAi(){
+    const share=customShareUrl(shortEl?shortEl.value:"")||kalyaniShareUrl();
+    if(promptEl)promptEl.textContent=PROMPT_PREFIX+share;
+    if(linkEl)linkEl.textContent=share;
     const txt=(promptEl?promptEl.textContent.trim():"")+"\n\n"+(linkEl?linkEl.textContent.trim():"");
     const q=encodeURIComponent(txt);
     if(grokBtn)grokBtn.href="https://grok.com/?q="+q;
     if(gptBtn)gptBtn.href="https://chatgpt.com/?q="+q;
   }
-  if(inp)inp.addEventListener("input",syncAi);
+  function watch(el){
+    if(!el)return;
+    el.addEventListener("input",syncAi);
+    el.addEventListener("change",syncAi);
+  }
+  watch(inp);
+  watch(shortEl);
   syncAi();
 })();
 </script>
