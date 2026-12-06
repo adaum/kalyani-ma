@@ -159,18 +159,112 @@ input[type="text"]:focus,
   border-color:#F2CA76;
   box-shadow:0 0 0 2px rgba(203,178,121,0.18);
 }
-.ai-shortlink-field{margin:0 0 14px;}
-.ai-shortlink-field label{line-height:1.45;}
+.ai-shortlink-callout{
+  background:rgba(203,178,121,.06);
+  border:1px solid rgba(203,178,121,.35);
+  border-radius:10px;
+  padding:14px 16px;
+  margin:12px 0 14px;
+}
+.ai-shortlink-head{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:8px 12px;
+  flex-wrap:wrap;
+  margin-bottom:8px;
+}
+.ai-shortlink-callout label{
+  flex:1 1 200px;
+  margin:0;
+  font-family:'Newsreader',Georgia,serif;
+  font-size:17.5px;
+  font-weight:600;
+  letter-spacing:0.01em;
+  text-transform:none;
+  line-height:1.3;
+  color:#F2CA76;
+  background:linear-gradient(180deg,#FFF6D8 0%,#F2CA76 46%,#C9A45C 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+.ai-shortlink-badge{
+  flex:0 0 auto;
+  margin-top:2px;
+  padding:3px 9px;
+  border-radius:999px;
+  border:1px solid rgba(203,178,121,.4);
+  background:rgba(203,178,121,.12);
+  color:#F2CA76;
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;
+  font-weight:600;
+  letter-spacing:0.08em;
+  line-height:1.4;
+}
+.ai-shortlink-help{
+  margin:0 0 12px;
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:14px;
+  line-height:1.5;
+  color:#C7D0C8;
+}
+.ai-shortlink-help strong{font-weight:700;}
+.ai-shortlink-help em{font-style:italic;}
 #aiCustomShortLink{
   display:block;
   width:100%;
   max-width:100%;
+  min-width:0;
   flex:none;
+  box-sizing:border-box;
   color-scheme:dark;
+  border:1px solid rgba(203,178,121,.45);
+  font-size:16px;
+}
+#aiCustomShortLink:focus{
+  border-color:#F2CA76;
+  box-shadow:0 0 0 3px rgba(242,202,118,0.28);
 }
 #aiCustomShortLink::placeholder{color:var(--text-dim);opacity:1;}
+.ai-track-tip{
+  background:rgba(203,178,121,.06);
+  border:1px solid rgba(203,178,121,.35);
+  border-radius:10px;
+  padding:14px 16px;
+  margin:14px 0 0;
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:14px;
+  line-height:1.5;
+  color:#C7D0C8;
+}
+.ai-track-tip strong{color:#F2CA76;font-weight:700;}
+.ai-track-tip em{font-style:italic;color:#EFE6CF;}
+.ai-tab-link{
+  display:inline;
+  margin:0;
+  padding:0;
+  border:none;
+  background:none;
+  color:#F2CA76;
+  font:inherit;
+  font-weight:700;
+  text-decoration:underline;
+  text-underline-offset:2px;
+  cursor:pointer;
+}
+.ai-tab-link:hover{color:#FFF3D1;}
+.ai-tab-link:focus-visible{outline:2px solid #F2CA76;outline-offset:2px;border-radius:2px;}
 @media (max-width:720px){
-  #aiCustomShortLink{font-size:14.5px;padding:12px 12px;}
+  .pn-card.ai-writer-card{padding:16px 8px;}
+  .ai-shortlink-callout{padding:12px 8px;}
+  #aiCustomShortLink{font-size:16px;padding:12px 8px;}
+  #aiCustomShortLink::placeholder{
+    font-family:'Plus Jakarta Sans',sans-serif;
+    font-size:12px;
+    letter-spacing:0;
+  }
 }
 
 .output-group{
@@ -662,14 +756,18 @@ function init_tracer() {
             </div>
             <div class="pn-script-box" style="margin-top:14px;"><div class="pn-script-head"><span class="pn-script-label">Note 3 &bull; Short Profile Bio</span><button type="button" class="pn-mini-btn" data-copy-target="sc3">Copy Note</button></div><div class="pn-script-text" id="sc3">No hype. No bias. Just facts. Get the free 16-page Household Botanical Blueprint &rarr; https://kalyanima.in/?ref=&lt;your ID#&gt;</div></div>
           </div>
-          <div class="pn-card">
+          <div class="pn-card ai-writer-card">
             <span class="pn-kicker">Put Your Own Sharing on Autopilot</span>
             <h2>Set Up a Free AI Assistant to Write Your Daily Posts</h2>
             <p>Just as Kalyani Ma runs autonomously on its own, you can use a free AI assistant (like Grok or ChatGPT) to draft calm, educational posts about spotting synthetic fillers and checking oil purity so you stay consistent without spending hours writing. Like the notes, customize these messages and posts to fit your personality. Just starting points.</p>
-            <div style="margin:12px 0 14px;padding:11px 14px;border-radius:8px;background:rgba(203,178,121,0.12);border:1px solid rgba(203,178,121,0.45);color:#EFE6CF;font-size:14px;line-height:1.5;"><strong style="color:#F2CA76;">Must Do:</strong> Be sure to enter your d&#333;TERRA Member ID under <strong>Start Here</strong> first&mdash;otherwise <code>&lt;your ID#&gt;</code> will stay blank instead of filling your link into the prompt below. Verify your ID# is in the link below.<div style="margin-top:8px;">Want to see which posts bring visitors? Create a free short link in Link Tracking first and paste it below.</div></div>
-            <div class="ai-shortlink-field">
-              <label for="aiCustomShortLink">OPTIONAL: PASTE YOUR GOZHC.COM TRACKING LINK (TO MEASURE CLICKS FROM THIS BATCH)</label>
-              <input id="aiCustomShortLink" name="aiCustomShortLink" type="url" inputmode="url" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="e.g. https://gozhc.com/yourname-fb (leave blank to use your main Kalyani link)">
+            <div style="margin:12px 0 14px;padding:11px 14px;border-radius:8px;background:rgba(203,178,121,0.12);border:1px solid rgba(203,178,121,0.45);color:#EFE6CF;font-size:14px;line-height:1.5;"><strong style="color:#F2CA76;">Must Do:</strong> Be sure to enter your d&#333;TERRA Member ID under <strong>Start Here</strong> first&mdash;otherwise <code>&lt;your ID#&gt;</code> will stay blank instead of filling your link into the prompt below. Verify your ID# is in the link below.</div>
+            <div class="ai-shortlink-callout">
+              <div class="ai-shortlink-head">
+                <label id="aiCustomShortLinkLabel" for="aiCustomShortLink">Optional: Use a gozhc.com Tracking Link Instead</label>
+                <span class="ai-shortlink-badge">TRACK YOUR CLICKS</span>
+              </div>
+              <div class="ai-shortlink-help" id="aiCustomShortLinkHelp">Want to see which posts bring visitors? Create a free short link in <strong>Link Tracking</strong> first and paste it below&mdash;the prompt and AI buttons will automatically switch to your tracking link. <em>(Leave this box blank to keep using your standard kalyanima.in link.)</em></div>
+              <input id="aiCustomShortLink" name="aiCustomShortLink" type="url" inputmode="url" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-describedby="aiCustomShortLinkHelp" placeholder="Paste gozhc.com/yourname-fb here (optional)">
             </div>
             <div class="pn-script-box" style="margin-top:12px;"><div class="pn-script-head"><span class="pn-script-label">1-Click Copy Starter Prompt (Pre-Loaded With Your Link)</span><button type="button" class="pn-mini-btn" data-copy-target="aiPrompt">Copy Prompt</button></div><div class="pn-script-text" id="aiPrompt">Act as a calm, grounded household researcher sharing educational tips about essential oil label transparency. Write 7 short, non-pushy social media posts and photo captions teaching readers how to turn an essential oil bottle around, look for the Latin botanical species name, check the bottom of the glass for a lot number and expiration date, and watch out for mineral oil or synthetic fragrance fillers. Never make medical claims, never use hype or sales pressure, and invite curious readers to read the free 16-page Household Botanical Blueprint at:</div>
             <div id="aiPromptLinkLine" style="display:block;margin-top:16px;padding:12px 15px;border-radius:6px;background:rgba(203,178,121,0.12);border:1px solid rgba(203,178,121,0.45);font-family:'JetBrains Mono',monospace;font-size:16.5px;font-weight:700;color:#F2CA76;letter-spacing:0.01em;word-break:break-all;">https://kalyanima.in/?ref=&lt;your ID#&gt;</div>
@@ -731,6 +829,7 @@ function init_tracer() {
                 <p class="pn-invite-note">Exclusive to Kalyani Ma partners &bull; Unlocks custom short links, daily click stats, and instant QR codes at $0 cost.</p>
               </div>
             </div>
+            <div class="ai-track-tip"><strong>Using the AI Post Writer?</strong> Once you create a short link on gozhc.com, paste it into the <em>Use a gozhc.com Tracking Link</em> box on the <button type="button" class="ai-tab-link" data-go-tab="tab-sharing"><strong>Sharing</strong></button> tab so Grok or ChatGPT builds all 7 posts around your tracked link automatically.</div>
           </div>
           <div class="pn-next-bar"><div><span class="pn-next-label">Next Step</span><span class="pn-next-text">Your Member ID is locked into your link&mdash;share it wherever conversations happen.</span></div><button type="button" class="pn-next-btn" data-go-tab="tab-sharing">Back to Sharing &rarr;</button></div>
         </div>
