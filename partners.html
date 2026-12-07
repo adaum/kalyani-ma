@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive">
-<title>Your partner link | Kalyani Ma</title>
+<title>Partner Ops | Kalyani Ma</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
@@ -54,9 +54,67 @@ function init_tracer() {
   </div>
 </nav>
 <main>
-  <section class="hero">
-    <h1>Get your link</h1>
-    <p class="hero-lead">Enter your d&#333;TERRA Member ID, copy the link, and you are done.</p>
+  <header class="ops-header">
+    <h1>Partner Ops</h1>
+    <p class="ops-sub">This is how you work it.</p>
+  </header>
+
+  <section class="share-platforms" aria-label="Places to share your link">
+    <p>Share your link on any of these.</p>
+    <ul class="platform-row">
+      <li class="platform-tile">
+        <span class="platform-icon platform-icon-facebook" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.5c0-.9.3-1.6 1.6-1.6h1.7V4c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v2.5H7.5v3.2h2.7V22h3.3z"/></svg>
+        </span>
+        <span class="platform-copy">
+          <span class="platform-name">Facebook</span>
+          <span class="platform-hint">Post or Bio Link</span>
+        </span>
+      </li>
+      <li class="platform-tile">
+        <span class="platform-icon platform-icon-instagram" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        </span>
+        <span class="platform-copy">
+          <span class="platform-name">Instagram</span>
+          <span class="platform-hint">Reel or Bio Link</span>
+        </span>
+      </li>
+      <li class="platform-tile">
+        <span class="platform-icon platform-icon-tiktok" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/></svg>
+          <span class="tiktok-dot"></span>
+        </span>
+        <span class="platform-copy">
+          <span class="platform-name">TikTok</span>
+          <span class="platform-hint">Reel or Profile</span>
+        </span>
+      </li>
+      <li class="platform-tile">
+        <span class="platform-icon platform-icon-youtube" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+        </span>
+        <span class="platform-copy">
+          <span class="platform-name">YouTube</span>
+          <span class="platform-hint">Shorts or Video</span>
+        </span>
+      </li>
+      <li class="platform-tile">
+        <span class="platform-icon platform-icon-message" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-3 11H7v-2h10v2zm0-3H7V8h10v2z"/></svg>
+        </span>
+        <span class="platform-copy">
+          <span class="platform-name">Direct Message</span>
+          <span class="platform-hint">WhatsApp or SMS</span>
+        </span>
+      </li>
+    </ul>
+  </section>
+
+  <section class="hero" id="get-your-link">
+    <p class="step-label">Step 01</p>
+    <h2 class="station-title">Get your link</h2>
+    <p class="hero-lead">Type your Member ID. Tap Copy Link, then share it anywhere.</p>
     <label for="memberId" id="memberIdLabel">Your d&#333;TERRA Member ID</label>
     <input type="text" id="memberId" inputmode="numeric" pattern="[0-9]*" maxlength="10" placeholder="e.g. 12345" autocomplete="off">
     <p id="memberIdHint" class="need-id-note" role="status"></p>
@@ -65,23 +123,26 @@ function init_tracer() {
       <span class="output-url is-placeholder" id="funnelUrl">https://kalyanima.in/?ref=&lt;your ID#&gt;</span>
       <button class="btn-copy" type="button" id="copyBtn">Copy Link</button>
     </div>
-    <p class="done-line">That&rsquo;s it. Share it anywhere.</p>
-    <p class="after-line">When someone opens your link, they can get the free Household Botanical Blueprint. If they join d&#333;TERRA, you get the credit.</p>
     <div class="audio-row" id="pn-top-audio">
       <div class="meta"><strong>A short welcome from Kalyani</strong>About four minutes</div>
       <audio controls preload="metadata"><source src="https://kalyani-assets.b-cdn.net/partner-welcome-audio-v2.mp3" type="audio/mpeg"></audio>
     </div>
   </section>
 
-  <p class="receipts-line">The bottle photos and label checks are on the <a href="https://www.kalyanima.in/">front page</a>.</p>
+  <section class="station" id="share-blueprint">
+    <p class="step-label">Step 02</p>
+    <h2 class="station-title">Share the Blueprint PDF</h2>
+    <p class="step-copy">Your Member ID is printed on the last page, so you still get the credit.</p>
+    <a href="#memberId" target="_blank" rel="noopener" class="pdf-btn" id="stampedPdfBtn">Download my Blueprint PDF</a>
+  </section>
 
-  <div class="extras-head"><h2>Optional extras</h2></div>
-  <p class="extras-lead">Got the hang of sharing your link? When you&rsquo;re ready, try these optional extras.</p>
-
-  <details class="extra">
-    <summary>Ready-to-send invite notes</summary>
-    <div class="extra-body">
-      <p>Copy a note, or rewrite it in your own words. Your link is filled in from the Member ID above.</p>
+  <details class="station" id="invite-notes">
+    <summary>
+      <span class="step-label">Step 03 <span class="opt-tag">Optional</span></span>
+      <h2 class="station-title">Ready-to-send invite notes</h2>
+      <span class="step-copy">Copy a note, or rewrite it in your own words. Your link is filled in from the Member ID above.</span>
+    </summary>
+    <div class="station-body">
       <div class="script-box">
         <div class="script-head"><span class="script-label">Note 1 &bull; Text or WhatsApp</span>
           <button type="button" class="mini-btn" data-copy-target="sc1">Copy Note</button></div>
@@ -100,10 +161,13 @@ function init_tracer() {
     </div>
   </details>
 
-  <details class="extra" id="writing-posts">
-    <summary>AI helper for writing posts</summary>
-    <div class="extra-body">
-      <p>Copy this message, paste it into Grok or ChatGPT, and it will write a week of posts for you.</p>
+  <details class="station" id="writing-posts">
+    <summary>
+      <span class="step-label">Step 04 <span class="opt-tag">Optional</span></span>
+      <h2 class="station-title">AI helper for writing posts</h2>
+      <span class="step-copy">Copy this message, paste it into Grok or ChatGPT, and it will write a week of posts for you.</span>
+    </summary>
+    <div class="station-body">
       <div id="aiPrompt">Act as a calm, grounded household researcher sharing educational tips about essential oil label transparency. Write 7 short, non-pushy social media posts and photo captions teaching readers how to turn an essential oil bottle around, look for the Latin botanical species name, check the bottom of the glass for a lot number and expiration date, and watch out for mineral oil or synthetic fragrance fillers. Never make medical claims, never use hype or sales pressure, and invite curious readers to read the free 16-page Household Botanical Blueprint at:
 https://kalyanima.in/?ref=&lt;your ID#&gt;</div>
       <button type="button" class="btn-primary" id="copyAiMessageBtn">Copy message</button>
@@ -111,18 +175,13 @@ https://kalyanima.in/?ref=&lt;your ID#&gt;</div>
     </div>
   </details>
 
-  <details class="extra">
-    <summary>The Blueprint as a PDF</summary>
-    <div class="extra-body">
-      <p>Your Member ID is printed on the last page, so you still get the credit.</p>
-      <a href="#memberId" target="_blank" rel="noopener" class="pdf-btn" id="stampedPdfBtn">Download my Blueprint PDF</a>
-    </div>
-  </details>
-
-  <details class="extra" id="see-which-posts">
-    <summary>See Which Posts Bring Visitors</summary>
-    <div class="extra-body">
-      <p>Optional. This counts how many times someone clicks the link in a post, so you can see which posts bring visitors. It does not count how many people opened the post itself.</p>
+  <details class="station" id="see-which-posts">
+    <summary>
+      <span class="step-label">Step 05 <span class="opt-tag">Optional</span></span>
+      <h2 class="station-title">See which posts bring visitors</h2>
+      <span class="step-copy">This counts how many times someone clicks the link in a post. It does not count how many people opened the post itself.</span>
+    </summary>
+    <div class="station-body">
       <ol class="see-steps">
         <li class="see-step">Tap <strong>Join with your partner code</strong> and sign up with your name, email, and a password. Your code is filled in for you.
           <a class="step-btn" href="https://gozhc.com/signup?code=KALYANI-JGHW-G7GF" target="_blank" rel="noopener">Join with your partner code</a>
