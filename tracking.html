@@ -49,22 +49,38 @@ function init_tracer() {
       <span class="brand-text">Kalyani Ma</span>
     </a>
     <div class="nav-right">
-      <a class="back-link" href="/partners">&larr; Your link</a>
+      <a class="back-link" href="/partners">Back to your link</a>
     </div>
   </div>
 </nav>
 <main>
   <article class="track-page">
-    <h1 class="subpage-title">See which posts bring visitors</h1>
-    <p class="subpage-lead">This is optional. If you want to see which places actually bring visitors, you can create up to 30 free short links at gozhc.com, all pointing to your same Kalyani URL. Nobody here earns a side commission from this tool.</p>
-    <p class="your-link-chip is-placeholder" id="yourKalyaniLink">Your Kalyani link will appear here once you enter your Member ID on the main page.</p>
-    <p>On gozhc.com, choose <strong>Join with a code</strong> and paste this invite code to open your free account:</p>
-    <div class="invite-row">
-      <span class="invite-code" id="gozhcInviteCode">KALYANI-JGHW-G7GF</span>
-      <button type="button" class="mini-btn" id="copyGozhcCodeBtn">Copy Code</button>
-      <a href="https://gozhc.com" target="_blank" rel="noopener" class="mini-btn">Open gozhc.com &rarr;</a>
-    </div>
-    <p class="ai-help">Once you have a short link, go back to <a href="/partners#writing-posts">your link</a> and paste it into the tracking-link box under <em>A helper for writing posts</em>.</p>
+    <h1 class="subpage-title">Optional: see which posts bring visitors.</h1>
+    <ol class="step-list">
+      <li class="step-card">
+        <p class="step-kicker">Step 1</p>
+        <h2>Copy your invite code</h2>
+        <p>You will paste this on the gozhc.com sign-up page. Their page calls it <strong>Partner code</strong>. Capital letters don&rsquo;t matter.</p>
+        <span class="invite-code" id="gozhcInviteCode">KALYANI-JGHW-G7GF</span>
+        <button type="button" class="step-btn" id="copyGozhcCodeBtn">Copy Code</button>
+      </li>
+      <li class="step-card">
+        <p class="step-kicker">Step 2</p>
+        <h2>Open gozhc.com and sign up with that code</h2>
+        <p>This button opens their sign-up page in a new tab, with your code already filled in. Add your name, email, and a password, then tap <strong>Create my account</strong>.</p>
+        <a class="step-btn" href="https://gozhc.com/signup?code=KALYANI-JGHW-G7GF" target="_blank" rel="noopener">Join with your partner code</a>
+      </li>
+      <li class="step-card">
+        <p class="step-kicker">Step 3</p>
+        <h2>Make a short link that goes to your Kalyani link</h2>
+        <p>On gozhc.com, make a short link that opens the address below. Copy it here so you can paste it into their form.</p>
+        <button type="button" class="step-btn" id="copyKalyaniLinkBtn">
+          <span>Copy your Kalyani link</span>
+          <span class="step-btn-url" id="kalyaniLinkUrl">Enter your Member ID on your link page first</span>
+        </button>
+      </li>
+    </ol>
+    <p class="ai-help">When gozhc.com gives you a short link, go back to <a href="/partners#writing-posts">your link</a> and paste it under <em>A helper for writing posts</em>.</p>
 
     <div class="manual" id="gozhcManualBook" tabindex="0" aria-label="gozhc.com step-by-step guide">
       <div class="manual-top">
@@ -73,9 +89,9 @@ function init_tracer() {
       </div>
       <div id="pnFbStage">
         <div class="manual-imgwrap" id="pnFbScreen"><img id="pnFbImg" src="/assets/gozhc-manual/step-1.webp" alt="Step 1: Copy Code and Open gozhc.com"></div>
-        <h2 id="pnFbTitle" style="margin:12px 0 6px;font-family:'Newsreader',Georgia,serif;font-size:22px;font-weight:500;color:#fff;">Copy your partner invite code</h2>
-        <p id="pnFbText">Tap <strong>Copy Code</strong> next to your Kalyani Partner Invite Code above&mdash;this unlocks your gozhc.com account for free. Then tap <strong>Open gozhc.com</strong> to open the tracker in a second tab beside this guide.</p>
-        <p id="pnFbTip" class="ai-help"><strong>Calm pace:</strong> Keep this guide open in one tab and gozhc.com in the next so you can move through the steps at your own speed.</p>
+        <h2 id="pnFbTitle" style="margin:12px 0 6px;font-family:'Newsreader',Georgia,serif;font-size:22px;font-weight:500;color:#fff;">Pictures of the same three steps</h2>
+        <p id="pnFbText">Start with <strong>Copy Code</strong> in Step 1. Then tap <strong>Join with your partner code</strong>. The sign-up page opens with your code already in the <strong>Partner code</strong> box.</p>
+        <p id="pnFbTip" class="ai-help">Keep this page open in one tab and gozhc.com in the next, so you can look at the pictures as you go.</p>
       </div>
       <div class="manual-nav">
         <button type="button" class="mini-btn" id="pnFbPrev" disabled>&larr; Previous</button>
@@ -100,20 +116,14 @@ function init_tracer() {
   const VERIFIED_ID_KEY = "km_verified_member_id";
   let id = "";
   try { id = (localStorage.getItem(VERIFIED_ID_KEY) || "").replace(/[^0-9]/g, "").slice(0, 10); } catch (e) {}
-  const chip = document.getElementById("yourKalyaniLink");
-  if (chip) {
-    if (id) {
-      chip.textContent = "Your Kalyani link is https://kalyanima.in/?ref=" + id + " — point your short links there.";
-      chip.classList.remove("is-placeholder");
-    } else {
-      chip.textContent = "Your Kalyani link will appear here once you enter your Member ID on the main page.";
-      chip.classList.add("is-placeholder");
-    }
-  }
+  const kalyaniUrl = id ? "https://kalyanima.in/?ref=" + id : "";
+  const urlEl = document.getElementById("kalyaniLinkUrl");
+  if (urlEl) urlEl.textContent = kalyaniUrl || "Enter your Member ID on your link page first";
 
   function showCopied(btn, orig){
     btn.textContent = "Copied!";
-    setTimeout(function(){ btn.textContent = orig; }, 1800);
+    btn.classList.add("copied");
+    setTimeout(function(){ btn.textContent = orig; btn.classList.remove("copied"); }, 1800);
   }
   function fallbackCopy(text){
     const ta = document.createElement("textarea");
@@ -139,32 +149,48 @@ function init_tracer() {
   if (codeBtn) {
     codeBtn.addEventListener("click", function(){ copyText("KALYANI-JGHW-G7GF", codeBtn, "Copy Code"); });
   }
+  var linkBtn = document.getElementById("copyKalyaniLinkBtn");
+  if (linkBtn) {
+    linkBtn.addEventListener("click", function(){
+      if (!kalyaniUrl) { window.location.href = "/partners"; return; }
+      const label = linkBtn.querySelector("span");
+      const orig = label ? label.textContent : "Copy your Kalyani link";
+      function mark(){
+        if (label) label.textContent = "Copied!";
+        linkBtn.classList.add("copied");
+        setTimeout(function(){ if (label) label.textContent = orig; linkBtn.classList.remove("copied"); }, 1800);
+      }
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(kalyaniUrl).then(mark).catch(function(){ if (fallbackCopy(kalyaniUrl)) mark(); });
+      } else if (fallbackCopy(kalyaniUrl)) mark();
+    });
+  }
 
   const pages = [
-    { kicker:"Page 1 of 6 • Getting started", title:"Copy your partner invite code",
-      img:"/assets/gozhc-manual/step-1.webp", alt:"Step 1: Copy Code and Open gozhc.com",
-      text:"Tap <strong>Copy Code</strong> next to your Kalyani Partner Invite Code above—this unlocks your gozhc.com account for free. Then tap <strong>Open gozhc.com</strong> to open the tracker in a second tab beside this guide.",
-      tip:"<strong>Calm pace:</strong> Keep this guide open in one tab and gozhc.com in the next so you can move through the steps at your own speed." },
-    { kicker:"Page 2 of 6 • Free account", title:"Join with your partner code",
-      img:"/assets/gozhc-manual/step-2.webp", alt:"Step 2: Fill out the Join gozhc.com registration form",
-      text:"On gozhc.com, tap <strong>Join with your partner code</strong>. Paste your invite code into the top box, fill in your name, email, and a password (at least 10 characters), then tap <strong>Create my account</strong>.",
-      tip:"<strong>Note:</strong> Capital letters do not matter for the partner invite code." },
-    { kicker:"Page 3 of 6 • Email confirmation", title:"Verify your email within 24 hours",
-      img:"/assets/gozhc-manual/step-3.webp", alt:"Step 3: Check your email confirmation screen",
-      text:"After you submit the form, you will see the <strong>Check your email</strong> screen. Open the confirmation message from gozhc.com (check spam if needed) and click the verification link within 24 hours. Then sign in to open your dashboard.",
-      tip:"<strong>Didn’t see it?</strong> You can tap <em>Send it again</em> on that confirmation screen." },
-    { kicker:"Page 4 of 6 • Creating tracked links", title:"Enter your Member ID and create a short link",
-      img:"/assets/gozhc-manual/step-4.webp", alt:"Step 4: Make a new short link in My links",
-      text:"Inside <strong>My links</strong>, enter your dōTERRA Member ID in the top box (so the link goes to <code>kalyanima.in/?ref=yourID</code>). Add an optional ending such as <strong>fb5</strong>, give it a clear name, and tap <strong>Make my short link</strong>.",
-      tip:"<strong>Locked attribution:</strong> Once created, where a link goes is locked so your Member ID stays protected." },
-    { kicker:"Page 5 of 6 • Click stats", title:"Copy your link and view click stats",
-      img:"/assets/gozhc-manual/step-5.webp", alt:"Step 5: Live short link and click analytics",
-      text:"Your live short link (such as <strong>gozhc.com/fb5</strong>) opens with a one-tap <strong>Copy link</strong> button. You can filter clicks by today, 7 days, 30 days, or all time, and see where people clicked from.",
-      tip:"<strong>Clean numbers:</strong> gozhc.com counts real human visits only—never link previews, bots, or visitor IP addresses." },
-    { kicker:"Page 6 of 6 • Notes and QR codes", title:"Save notes and download a QR code",
-      img:"/assets/gozhc-manual/step-6.webp", alt:"Step 6: Link notes and QR code download",
-      text:"Add a note about where and when you posted, then tap <strong>Save changes</strong>. You can also download a <strong>QR code</strong> as a PNG or SVG for cards or flyers—every scan counts as a tracked click.",
-      tip:"<strong>A simple habit:</strong> Keep your short links, QR codes, and stamped Blueprint PDF in one folder on your phone or computer." }
+    { kicker:"Page 1 of 6 • Getting started", title:"Pictures of the same three steps",
+      img:"/assets/gozhc-manual/step-1.webp", alt:"Step 1: Copy Code and open gozhc.com",
+      text:"Start with <strong>Copy Code</strong> in Step 1. Then tap <strong>Join with your partner code</strong>. The sign-up page opens with your code already in the <strong>Partner code</strong> box.",
+      tip:"Keep this page open in one tab and gozhc.com in the next, so you can look at the pictures as you go." },
+    { kicker:"Page 2 of 6 • Sign up", title:"Join with your partner code",
+      img:"/assets/gozhc-manual/step-2.webp", alt:"The gozhc.com sign-up page",
+      text:"The top box is labeled <strong>Partner code</strong>. Step 2 fills it in for you. Add your name, email, and a password of at least 10 characters, then tap <strong>Create my account</strong>.",
+      tip:"Capital letters don&rsquo;t matter for the Partner code. That is what gozhc.com says on the form." },
+    { kicker:"Page 3 of 6 • Check your email", title:"Open the email from gozhc.com",
+      img:"/assets/gozhc-manual/step-3.webp", alt:"Check your email screen",
+      text:"After you tap <strong>Create my account</strong>, you will see a screen that asks you to check your email. Open the message from gozhc.com (look in spam if you do not see it) and tap the link inside within 24 hours. Then sign in.",
+      tip:"If the email does not arrive, use <em>Send it again</em> on that same screen." },
+    { kicker:"Page 4 of 6 • Your short link", title:"Point the short link at your Kalyani link",
+      img:"/assets/gozhc-manual/step-4.webp", alt:"Making a short link",
+      text:"Make a new short link. Where it asks where the link should go, paste the Kalyani link from Step 3 (<code>kalyanima.in/?ref=</code> and your Member ID). Give it a simple name, such as Facebook, and save it.",
+      tip:"Use the <strong>Copy your Kalyani link</strong> button above so you do not have to type the address." },
+    { kicker:"Page 5 of 6 • How many people opened it", title:"Copy the short link",
+      img:"/assets/gozhc-manual/step-5.webp", alt:"A finished short link and click counts",
+      text:"Your short link (such as <strong>gozhc.com/fb5</strong>) appears with a <strong>Copy link</strong> button. You can see how many people opened it today, over 7 days, over 30 days, or for all time.",
+      tip:"These counts are real visits. gozhc.com does not save anyone&rsquo;s IP address." },
+    { kicker:"Page 6 of 6 • Notes and a QR code", title:"Write where you shared it",
+      img:"/assets/gozhc-manual/step-6.webp", alt:"Notes and a QR code",
+      text:"Write a note about where you shared the link, then save it. You can also download a QR code as a picture for a card or a flyer. Every scan is counted.",
+      tip:"Keep your short links, QR codes, and Blueprint PDF in one folder on your phone." }
   ];
   const imgEl = document.getElementById("pnFbImg");
   const kickerEl = document.getElementById("pnFbKicker");

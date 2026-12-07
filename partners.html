@@ -49,7 +49,6 @@ function init_tracer() {
       <span class="brand-text">Kalyani Ma</span>
     </a>
     <div class="nav-right">
-      <a class="back-link" href="/">&larr; <span class="back-long">Return to </span>Archive</a>
       <button type="button" class="logout-link" id="partnerLogoutBtn">Log Out</button>
     </div>
   </div>
@@ -66,14 +65,14 @@ function init_tracer() {
       <button class="btn-copy" type="button" id="copyBtn">Copy Link</button>
     </div>
     <p class="done-line">That&rsquo;s it. Share it anywhere.</p>
-    <p class="after-line">When someone opens your link, they can request the free Household Botanical Blueprint. Your Member ID stays attached, so if they join d&#333;TERRA, you receive the credit.</p>
+    <p class="after-line">When someone opens your link, they can get the free Household Botanical Blueprint. If they join d&#333;TERRA, you get the credit.</p>
     <div class="audio-row" id="pn-top-audio">
       <div class="meta"><strong>A short welcome from Kalyani</strong>About four minutes</div>
       <audio controls preload="metadata"><source src="https://kalyani-assets.b-cdn.net/partner-welcome-audio-v2.mp3" type="audio/mpeg"></audio>
     </div>
   </section>
 
-  <p class="receipts-line">The product label examples live on the <a href="https://www.kalyanima.in/">front page</a>.</p>
+  <p class="receipts-line">The bottle photos and label checks are on the <a href="https://www.kalyanima.in/">front page</a>.</p>
 
   <div class="extras-head"><h2>Optional extras</h2></div>
   <p class="extras-lead">You only need the link. These are here if you want them.</p>
@@ -81,7 +80,7 @@ function init_tracer() {
   <details class="extra">
     <summary>Ready-to-send invite notes</summary>
     <div class="extra-body">
-      <p>Copy a note, or change it so it sounds like you. Your Member ID fills in automatically once you enter it above.</p>
+      <p>Copy a note, or rewrite it in your own words. Your link is filled in from the Member ID above.</p>
       <div class="script-box">
         <div class="script-head"><span class="script-label">Note 1 &bull; Text or WhatsApp</span>
           <button type="button" class="mini-btn" data-copy-target="sc1">Copy Note</button></div>
@@ -103,10 +102,10 @@ function init_tracer() {
   <details class="extra" id="writing-posts">
     <summary>A helper for writing posts</summary>
     <div class="extra-body">
-      <p>Paste this prompt into a free helper such as Grok or ChatGPT to draft a week of calm, educational posts. Enter your Member ID above first, so your link is included.</p>
+      <p>Copy the message below into Grok or ChatGPT. It writes a week of calm posts for you. Enter your Member ID at the top first, so your link is in the message.</p>
       <div class="ai-callout">
-        <label id="aiCustomShortLinkLabel" for="aiCustomShortLink">Optional: use a gozhc.com tracking link instead</label>
-        <p class="ai-help" id="aiCustomShortLinkHelp">If you have already made a short link on the <a href="/tracking">tracking page</a>, paste it here and it will replace the Kalyani link in the prompt.</p>
+        <label id="aiCustomShortLinkLabel" for="aiCustomShortLink">Have a gozhc.com short link?</label>
+        <p class="ai-help" id="aiCustomShortLinkHelp">Paste it here. The posts will use that short link instead of your main Kalyani link. You can make one on the <a href="/tracking">tracking page</a>.</p>
         <input id="aiCustomShortLink" name="aiCustomShortLink" type="url" inputmode="url" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-describedby="aiCustomShortLinkHelp" placeholder="https://gozhc.com/your-link">
       </div>
       <div id="aiPrompt">Act as a calm, grounded household researcher sharing educational tips about essential oil label transparency. Write 7 short, non-pushy social media posts and photo captions teaching readers how to turn an essential oil bottle around, look for the Latin botanical species name, check the bottom of the glass for a lot number and expiration date, and watch out for mineral oil or synthetic fragrance fillers. Never make medical claims, never use hype or sales pressure, and invite curious readers to read the free 16-page Household Botanical Blueprint at:</div>
@@ -120,10 +119,10 @@ function init_tracer() {
   </details>
 
   <details class="extra">
-    <summary>Your ID-stamped Blueprint PDF</summary>
+    <summary>The Blueprint as a PDF</summary>
     <div class="extra-body">
-      <p>If you would rather send the 16-page Household Botanical Blueprint as a file, download your copy. Your Member ID is stamped on page 16, so you still receive the credit.</p>
-      <a href="https://kalyanima.in/api/blueprint" target="_blank" rel="noopener" class="pdf-btn" id="stampedPdfBtn">Open / Download My Stamped Blueprint PDF &rarr;</a>
+      <p>If you would rather send the 16-page guide as a file, download your copy. Your Member ID is printed on page 16, so you still get the credit.</p>
+      <a href="https://kalyanima.in/api/blueprint" target="_blank" rel="noopener" class="pdf-btn" id="stampedPdfBtn">Download my Blueprint PDF &rarr;</a>
       <span class="pdf-url" id="stampedPdfUrl">https://kalyanima.in/api/blueprint?ref=&lt;your ID#&gt;</span>
       <div class="pdf-preview">
         <div class="doc">KALYANI BOTANICAL ARCHIVE &bull; KALYANIMA.IN</div>
@@ -132,13 +131,13 @@ function init_tracer() {
           <span style="opacity:.75;">PAGE 16</span>
         </div>
       </div>
-      <p style="margin-top:12px;font-size:15px;color:var(--text-muted);">On the bottom left of page 16, under the archive line, you will see your ID printed as a document number.</p>
+      <p style="margin-top:12px;font-size:15px;color:var(--text-muted);">On page 16, your ID is printed at the bottom left, under the line that says Kalyani Botanical Archive.</p>
     </div>
   </details>
 
   <div class="more-links">
-    <p>Want to see which posts bring visitors? There is a short guide on the <a href="/tracking">tracking page</a>.</p>
-    <p>How Power of 3 works, and how you earn, is on <a href="/how-you-earn">its own page</a>.</p>
+    <p>Want to see which posts people actually open? Use the <a href="/tracking">tracking page</a>.</p>
+    <p>How you get paid is on <a href="/how-you-earn">its own page</a>.</p>
     <p class="disclosure-note">d&#333;TERRA Opportunity &amp; Earnings Disclosure: Individual results vary; no income is guaranteed. See <a href="https://www.doterra.com" target="_blank" rel="noopener">doterra.com</a>.</p>
   </div>
 </main>
