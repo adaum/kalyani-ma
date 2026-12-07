@@ -64,21 +64,30 @@ describe('POST /api/partner-auth', () => {
 });
 
 describe('partners page gate', () => {
-  const html = fs.readFileSync(path.join(__dirname, '../partners.html'), 'utf8');
+  const pages = ['partners.html', 'how-you-earn.html', 'tracking.html'].map((name) =>
+    fs.readFileSync(path.join(__dirname, '..', name), 'utf8')
+  );
+  const gate = fs.readFileSync(path.join(__dirname, '../js/partner-gate.js'), 'utf8');
+  const css = fs.readFileSync(path.join(__dirname, '../css/partners.css'), 'utf8');
 
   it('hides the generator behind the overlay and does not embed a passcode', () => {
-    assert.match(html, /id="partnerGateOverlay"/);
-    assert.match(html, /id="protectedPortalContent"/);
-    assert.match(html, /Keeper's Private Room — Partner Portal Access/);
-    assert.match(html, /#0B140E/);
-    assert.match(html, /#CBB279/);
-    assert.match(html, />KM</);
-    assert.match(html, /\/api\/partner-auth/);
-    assert.match(html, /sessionStorage/);
-    assert.match(html, /type="password"/);
-    assert.doesNotMatch(html, /name="username"|id="username"|for="username"/);
-    assert.doesNotMatch(html, /passcode\s*[:=]\s*['"][^'"]+['"]/);
-    assert.equal(html.includes(PASSCODE), false);
+    for (const html of pages) {
+      assert.match(html, /id="partnerGateOverlay"/);
+      assert.match(html, /id="protectedPortalContent" hidden/);
+      assert.match(html, /Keeper's Private Room — Partner Verification &amp; Sign-In/);
+      assert.match(html, />KM</);
+      assert.match(html, /src="\/js\/partner-gate\.js"/);
+      assert.doesNotMatch(html, /name="username"|id="username"|for="username"/);
+      assert.doesNotMatch(html, /passcode\s*[:=]\s*['"][^'"]+['"]/);
+      assert.equal(html.includes(PASSCODE), false);
+    }
+    assert.match(css, /#0B140E/);
+    assert.match(css, /#CBB279/);
+    assert.match(gate, /\/api\/partner-auth/);
+    assert.match(gate, /km_partner_unlocked/);
+    assert.match(gate, /km_verified_member_id/);
+    assert.doesNotMatch(gate, /passcode\s*[:=]\s*['"][^'"]+['"]/);
+    assert.equal(gate.includes(PASSCODE), false);
   });
 
   it('does not let middleware block /api/partner-auth', () => {

@@ -4,612 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive">
-<title>Partner Field Portal | Kalyani Ma</title>
+<title>Your partner link | Kalyani Ma</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bg:#070C08;
-  --bg-card:#0B140E;
-  --bg-card-subtle:#0F1A12;
-  --bg-input:#060A07;
-  --text-main:#E4E8E3;
-  --text-muted:#A6B0A7;
-  --text-dim:#7D877E;
-  --accent-gold:#CBB279;
-  --accent-gold-light:#EFE6CF;
-  --border:#1A261D;
-  --border-gold:rgba(203,178,121,0.32);
-  --green-badge:#152B1E;
-  --green-text:#52B77C;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-body{
-  min-height:100vh;
-  background:radial-gradient(circle at 50% 0%, rgba(26,45,30,0.38) 0%, #070C08 65%);
-  color:var(--text-main);
-  font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,sans-serif;
-  line-height:1.65;
-  display:flex;
-  flex-direction:column;
-}
-.top-nav{
-  border-bottom:1px solid rgba(203,178,121,0.22);
-  padding:16px 24px;
-  background:rgba(7,12,8,0.95);
-}
-.nav-wrap{
-  max-width:860px;
-  margin:0 auto;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-}
-.brand{
-  display:flex;
-  align-items:center;
-  gap:12px;
-  text-decoration:none;
-}
-.seal{
-  width:36px;
-  height:36px;
-  border-radius:50%;
-  border:1.5px solid var(--accent-gold);
-  background:var(--bg-card);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-family:'Cinzel',serif;
-  font-weight:700;
-  font-size:12px;
-  color:var(--accent-gold);
-  letter-spacing:0.05em;
-}
-.brand-text{
-  font-family:'Newsreader',Georgia,serif;
-  font-size:19px;
-  font-weight:600;
-  color:#fff;
-}
-.back-link{
-  font-family:'JetBrains Mono',monospace;
-  font-size:12px;
-  color:var(--accent-gold);
-  text-decoration:none;
-}
-.back-link:hover{text-decoration:underline}
-
-main{
-  flex:1;
-  width:100%;
-  max-width:680px;
-  margin:0 auto;
-  padding:48px 20px 64px;
-}
-.header{
-  text-align:center;
-  margin-bottom:32px;
-}
-.kicker{
-  display:inline-block;
-  font-family:'Cinzel',serif;
-  font-size:11px;
-  letter-spacing:0.16em;
-  text-transform:uppercase;
-  color:var(--accent-gold);
-  border:1px solid var(--border-gold);
-  background:var(--bg-card-subtle);
-  padding:5px 12px;
-  border-radius:3px;
-  margin-bottom:14px;
-}
-h1{
-  font-family:'Newsreader',Georgia,serif;
-  font-size:clamp(28px,4.5vw,38px);
-  font-weight:500;
-  color:#fff;
-  margin-bottom:10px;
-}
-.sub{
-  color:var(--text-muted);
-  font-size:18px;
-  max-width:540px;
-  margin:0 auto;
-}
-
-.panel{
-  background:linear-gradient(180deg, rgba(15,26,18,0.96) 0%, rgba(11,20,14,0.99) 100%);
-  border:1px solid var(--border-gold);
-  border-top:1px solid rgba(242,202,118,0.75);
-  border-radius:12px;
-  padding:30px 26px;
-  box-shadow:0 22px 55px rgba(0,0,0,0.65);
-}
-label{
-  display:block;
-  font-family:'Cinzel',serif;
-  font-size:11.5px;
-  letter-spacing:0.12em;
-  text-transform:uppercase;
-  color:var(--accent-gold);
-  margin-bottom:8px;
-  font-weight:600;
-}
-.input-row{
-  display:flex;
-  gap:10px;
-  margin-bottom:24px;
-}
-input[type="text"],
-#aiCustomShortLink{
-  flex:1;
-  background:var(--bg-input);
-  border:1px solid var(--border-gold);
-  border-radius:6px;
-  padding:14px 16px;
-  color:#fff;
-  font-family:'JetBrains Mono',monospace;
-  font-size:18px;
-  outline:none;
-}
-input[type="text"]:focus,
-#aiCustomShortLink:focus{
-  border-color:#F2CA76;
-  box-shadow:0 0 0 2px rgba(203,178,121,0.18);
-}
-.ai-shortlink-callout{
-  background:rgba(203,178,121,.06);
-  border:1px solid rgba(203,178,121,.35);
-  border-radius:10px;
-  padding:14px 16px;
-  margin:12px 0 14px;
-}
-.ai-shortlink-head{
-  display:flex;
-  align-items:flex-start;
-  justify-content:space-between;
-  gap:8px 12px;
-  flex-wrap:wrap;
-  margin-bottom:8px;
-}
-.ai-shortlink-callout label{
-  flex:1 1 200px;
-  margin:0;
-  font-family:'Newsreader',Georgia,serif;
-  font-size:17.5px;
-  font-weight:600;
-  letter-spacing:0.01em;
-  text-transform:none;
-  line-height:1.3;
-  color:#F2CA76;
-  background:linear-gradient(180deg,#FFF6D8 0%,#F2CA76 46%,#C9A45C 100%);
-  -webkit-background-clip:text;
-  background-clip:text;
-  -webkit-text-fill-color:transparent;
-}
-.ai-shortlink-badge{
-  flex:0 0 auto;
-  margin-top:2px;
-  padding:3px 9px;
-  border-radius:999px;
-  border:1px solid rgba(203,178,121,.4);
-  background:rgba(203,178,121,.12);
-  color:#F2CA76;
-  font-family:'JetBrains Mono',monospace;
-  font-size:10px;
-  font-weight:600;
-  letter-spacing:0.08em;
-  line-height:1.4;
-}
-.ai-shortlink-help{
-  margin:0 0 12px;
-  font-family:'Plus Jakarta Sans',sans-serif;
-  font-size:14px;
-  line-height:1.5;
-  color:#C7D0C8;
-}
-.ai-shortlink-help strong{font-weight:700;}
-.ai-shortlink-help em{font-style:italic;}
-#aiCustomShortLink{
-  display:block;
-  width:100%;
-  max-width:100%;
-  min-width:0;
-  flex:none;
-  box-sizing:border-box;
-  color-scheme:dark;
-  border:1px solid rgba(203,178,121,.45);
-  font-size:16px;
-}
-#aiCustomShortLink:focus{
-  border-color:#F2CA76;
-  box-shadow:0 0 0 3px rgba(242,202,118,0.28);
-}
-#aiCustomShortLink::placeholder{color:var(--text-dim);opacity:1;}
-.ai-track-tip{
-  background:rgba(203,178,121,.06);
-  border:1px solid rgba(203,178,121,.35);
-  border-radius:10px;
-  padding:14px 16px;
-  margin:14px 0 0;
-  font-family:'Plus Jakarta Sans',sans-serif;
-  font-size:14px;
-  line-height:1.5;
-  color:#C7D0C8;
-}
-.ai-track-tip strong{color:#F2CA76;font-weight:700;}
-.ai-track-tip em{font-style:italic;color:#EFE6CF;}
-.ai-tab-link{
-  display:inline;
-  margin:0;
-  padding:0;
-  border:none;
-  background:none;
-  color:#F2CA76;
-  font:inherit;
-  font-weight:700;
-  text-decoration:underline;
-  text-underline-offset:2px;
-  cursor:pointer;
-}
-.ai-tab-link:hover{color:#FFF3D1;}
-.ai-tab-link:focus-visible{outline:2px solid #F2CA76;outline-offset:2px;border-radius:2px;}
-@media (max-width:720px){
-  .pn-card.ai-writer-card{padding:16px 8px;}
-  .ai-shortlink-callout{padding:12px 8px;}
-  #aiCustomShortLink{font-size:16px;padding:12px 8px;}
-  #aiCustomShortLink::placeholder{
-    font-family:'Plus Jakarta Sans',sans-serif;
-    font-size:12px;
-    letter-spacing:0;
-  }
-}
-
-.output-group{
-  margin-bottom:20px;
-}
-.output-box{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-  background:var(--bg-input);
-  border:1px solid var(--border);
-  border-radius:6px;
-  padding:12px 14px;
-}
-.output-url.is-placeholder{color:var(--text-dim);}
-.output-url{
-  font-family:'JetBrains Mono',monospace;
-  font-size:16px;
-  color:var(--accent-gold-light);
-  word-break:break-all;
-}
-.btn-copy{
-  flex-shrink:0;
-  background:var(--accent-gold);
-  color:#0B140E;
-  border:none;
-  border-radius:4px;
-  padding:9px 15px;
-  font-family:'Plus Jakarta Sans',sans-serif;
-  font-weight:700;
-  font-size:13px;
-  cursor:pointer;
-  transition:background .15s;
-}
-.btn-copy:hover{background:#dfca96}
-.btn-copy.copied{
-  background:var(--green-badge);
-  color:var(--green-text);
-  border:1px solid rgba(82,183,124,0.4);
-}
-.hint{
-  font-size:17.5px;
-  line-height:1.68;
-  color:#E4E8E3;
-  margin-top:16px;
-  margin-top:6px;
-}
-
-.actions{
-  margin-top:24px;
-  padding-top:22px;
-  border-top:1px solid var(--border);
-  display:grid;
-  grid-template-columns:1fr;
-  gap:12px;
-}
-.btn-wa{
-  background:#128C7E;
-  color:#fff;
-  font-weight:700;
-  font-size:15px;
-  padding:14px 18px;
-  border-radius:6px;
-  border:1px solid #1ebea5;
-  text-decoration:none;
-  text-align:center;
-  display:block;
-}
-.btn-wa:hover{background:#14A090}
-
-#partner-notes{
-  margin-top:28px;
-}
-
-footer{
-  border-top:1px solid rgba(203,178,121,0.18);
-  padding:22px 20px;
-  text-align:center;
-  font-size:12.5px;
-  color:var(--text-dim);
-}
-
-#protectedPortalContent[hidden]{display:none !important}
-#partnerGateOverlay{
-  position:fixed;
-  inset:0;
-  z-index:40;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:24px;
-  background:
-    radial-gradient(circle at 50% 18%, rgba(203,178,121,0.14), transparent 42%),
-    #0B140E;
-  color:#E4E8E3;
-}
-#partnerGateOverlay[hidden]{display:none !important}
-.gate-card{
-  width:min(440px, 100%);
-  text-align:center;
-  border:1px solid rgba(203,178,121,0.45);
-  border-radius:14px;
-  background:linear-gradient(180deg, rgba(203,178,121,0.08), rgba(11,20,14,0.2));
-  box-shadow:0 24px 60px rgba(0,0,0,0.45);
-  padding:36px 28px 30px;
-}
-.gate-seal{
-  width:64px;
-  height:64px;
-  margin:0 auto 18px;
-  border-radius:50%;
-  border:1.5px solid #CBB279;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-family:'Cinzel',serif;
-  font-weight:700;
-  letter-spacing:0.06em;
-  color:#CBB279;
-  background:#0B140E;
-}
-#partnerGateTitle{
-  font-family:'Newsreader',Georgia,serif;
-  font-weight:500;
-  font-size:clamp(26px, 4vw, 34px);
-  line-height:1.25;
-  color:#F4EFE2;
-  margin-bottom:22px;
-}
-.gate-label{
-  display:block;
-  margin-bottom:8px;
-  font-family:'Cinzel',serif;
-  font-size:11px;
-  letter-spacing:0.14em;
-  text-transform:uppercase;
-  color:#CBB279;
-}
-#partnerPasscode{
-  width:100%;
-  background:#060A07;
-  border:1px solid rgba(203,178,121,0.55);
-  border-radius:6px;
-  padding:14px 16px;
-  color:#fff;
-  font-family:'JetBrains Mono',monospace;
-  font-size:18px;
-  text-align:center;
-  outline:none;
-}
-#partnerPasscode:focus{
-  border-color:#E8D7A8;
-  box-shadow:0 0 0 2px rgba(203,178,121,0.2);
-}
-.gate-submit{
-  margin-top:16px;
-  width:100%;
-  background:#CBB279;
-  color:#0B140E;
-  border:none;
-  border-radius:6px;
-  padding:13px 16px;
-  font-family:'Plus Jakarta Sans',sans-serif;
-  font-weight:700;
-  font-size:15px;
-  cursor:pointer;
-}
-.gate-submit:disabled{opacity:0.65;cursor:wait}
-#partnerGateError{
-  margin-top:14px;
-  color:#E7C2A0;
-  font-size:14px;
-}
-#partnerGateError[hidden]{display:none}
-
-.partner-notes{width:100%;max-width:660px;margin:28px auto 0;display:flex;flex-direction:column;gap:22px}
-.pn-card{background:linear-gradient(180deg,rgba(15,26,18,.96) 0%,rgba(11,20,14,.99) 100%);border:1px solid var(--border-gold);border-radius:12px;padding:26px 24px;box-shadow:0 18px 46px rgba(0,0,0,.48)}
-.pn-card.addon-card{border:1px solid rgba(242,202,118,.6)}
-.pn-kicker{display:block;font-family:'Cinzel',serif;font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--accent-gold);font-weight:600;margin-bottom:8px}
-.pn-card h2{font-family:'Newsreader',Georgia,serif;font-size:23px;font-weight:500;color:#fff;margin:0 0 12px}
-.pn-card p{font-family:'Newsreader',Georgia,serif;font-size:17px;line-height:1.68;color:var(--text-main);margin:0 0 14px}
-
-.pn-steps{list-style:none;padding:0;margin:14px 0 0;display:flex;flex-direction:column;gap:12px}
-.pn-steps li{display:flex;gap:12px;background:var(--bg-input);border:1px solid var(--border);border-radius:8px;padding:13px 14px;font-size:14.5px;color:var(--text-muted)}
-.pn-num{flex:0 0 26px;height:26px;border-radius:50%;border:1px solid var(--accent-gold);color:var(--accent-gold);font-family:'Cinzel',serif;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center}
-.pn-steps strong{color:#fff}
-.pn-slug-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:14px 0 16px}
-.pn-slug{background:var(--bg-input);border:1px solid var(--border);border-radius:8px;padding:10px 13px;font-size:13.5px;color:var(--text-muted)}
-.pn-slug code{display:block;color:var(--accent-gold-light);font-family:'JetBrains Mono',monospace;font-size:13px;margin-bottom:2px}
-.pn-script-box{background:var(--bg-input);border:1px solid var(--border);border-radius:8px;padding:14px;margin-top:14px}
-.pn-script-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
-.pn-script-label{font-family:'Cinzel',serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-gold);font-weight:600}
-.pn-script-text{font-size:14.5px;line-height:1.6;color:var(--text-main)}
-.pn-mini-btn{background:rgba(203,178,121,.16);border:1px solid rgba(203,178,121,.5);color:#fff;border-radius:5px;padding:5px 11px;font-size:12.5px;font-weight:600;cursor:pointer}
-.pn-receipts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:14px}
-.pn-receipt{background:var(--bg-input);border:1px solid var(--border);border-radius:8px;padding:15px}
-.pn-receipt h3{font-family:'Newsreader',Georgia,serif;font-size:17px;color:var(--accent-gold-light);margin:0 0 6px}
-.pn-pdf-btn{display:inline-block;margin-top:8px;padding:13px 20px;border-radius:6px;background:var(--accent-gold);color:#0B140E;font-weight:700;font-size:14.5px;text-decoration:none}
-.pn-pdf-url{display:block;margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--accent-gold)}
-
-/* Wide Back-Office Layout Override */
-.bo-shell{width:100%;max-width:1220px;margin:0 auto;padding:28px 24px 64px;}
-.bo-topbar{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-bottom:20px;margin-bottom:26px;border-bottom:1px solid var(--border-gold);}
-.bo-brand{display:flex;align-items:center;gap:14px;}
-.bo-seal{width:44px;height:44px;border-radius:50%;border:1px solid var(--accent-gold);background:radial-gradient(circle at 30% 30%,rgba(203,178,121,0.22),rgba(11,20,14,0.95));display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;font-weight:700;font-size:15px;color:var(--accent-gold-light);letter-spacing:0.06em;flex-shrink:0;}
-.bo-title-wrap .kicker{display:inline-block;margin:0 0 12px;font-size:10.5px;}
-.bo-title-wrap h1{margin:0;font-size:29px;font-weight:700;line-height:1.15;text-align:left;letter-spacing:0.03em;background:linear-gradient(180deg,#FFF3D1 0%,#F2CA76 48%,#CBB279 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 2px rgba(0,0,0,0.9)) drop-shadow(0 0 18px rgba(242,202,118,0.25));}
-.bo-status{display:inline-flex;align-items:center;gap:8px;background:rgba(15,26,18,0.9);border:1px solid var(--border-gold);border-radius:999px;padding:7px 14px;font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--accent-gold-light);}
-.bo-dot{width:8px;height:8px;border-radius:50%;background:#52B77C;box-shadow:0 0 8px rgba(82,183,124,0.75);}
-.bo-grid{display:grid;grid-template-columns:360px minmax(0,1fr);gap:26px;align-items:start;}
-@media (max-width:960px){.bo-grid{grid-template-columns:1fr;}}
-.bo-sidebar{position:sticky;top:22px;display:flex;flex-direction:column;gap:16px;}
-@media (max-width:960px){.bo-sidebar{position:static;}}
-.bo-sidebar .panel{width:100%;max-width:none;margin:0;padding:24px 22px;}
-.bo-sidebar-note{background:rgba(15,26,18,0.72);border:1px solid var(--border);border-radius:10px;padding:16px 18px;font-size:13.5px;line-height:1.6;color:var(--text-muted);}
-.bo-sidebar-note strong{color:var(--accent-gold-light);}
-.bo-main,.partner-notes{min-width:0;width:100%;max-width:none;margin:0;}
-.pn-tabs{display:flex;gap:8px;border-bottom:1px solid var(--border-gold);margin:-18px 0 20px;overflow-x:auto;scrollbar-width:none;}
-.pn-tabs::-webkit-scrollbar{display:none;}
-.pn-tab{flex:1 0 auto;background:rgba(11,20,14,0.7);border:1px solid rgba(203,178,121,0.18);border-bottom:2px solid transparent;border-radius:8px 8px 0 0;padding:13px 18px;font-family:'Cinzel',serif;font-size:12px;font-weight:600;letter-spacing:0.11em;text-transform:uppercase;color:var(--text-muted);cursor:pointer;transition:all .18s ease;white-space:nowrap;}
-.pn-tab:hover{color:#fff;background:rgba(18,31,22,0.95);}
-.pn-tab.active{color:var(--accent-gold-light);background:linear-gradient(180deg,rgba(22,38,27,0.98) 0%,rgba(11,20,14,0.98) 100%);border-color:var(--border-gold);border-bottom:2px solid #F2CA76;box-shadow:0 -4px 18px rgba(203,178,121,0.12);}
-.pn-panel{display:none;flex-direction:column;gap:20px;animation:pnFade .2s ease;}
-.pn-panel.active{display:flex;}
-@keyframes pnFade{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:translateY(0);}}
-.pn-card{background:linear-gradient(180deg,rgba(15,26,18,0.96) 0%,rgba(11,20,14,0.99) 100%);border:1px solid var(--border-gold);border-radius:12px;padding:26px 28px;box-shadow:0 18px 46px rgba(0,0,0,0.45);}
-.pn-card.addon-card{border:1px solid rgba(242,202,118,0.6);background:linear-gradient(180deg,rgba(22,38,27,0.98) 0%,rgba(11,20,14,0.99) 100%);}
-.pn-kicker{display:inline-block;font-family:'Cinzel',serif;font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:var(--accent-gold);font-weight:600;margin-bottom:8px;}
-.pn-card h2{font-family:'Newsreader',Georgia,serif;font-size:24px;font-weight:500;color:#fff;margin:0 0 12px;line-height:1.28;}
-.pn-card p{font-family:'Newsreader',Georgia,serif;font-size:17px;line-height:1.66;color:var(--text-main);margin:0 0 14px;}
-.pn-card p:last-child{margin-bottom:0;}
-
-
-
-
-
-.pn-two-col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px;}
-@media (max-width:720px){.pn-two-col{grid-template-columns:1fr;}}
-.pn-steps{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;}@media (max-width:1100px){.pn-steps{grid-template-columns:repeat(2,minmax(0,1fr));}}
-@media (max-width:820px){.pn-steps{grid-template-columns:1fr;}}
-.pn-steps li{display:flex;flex-direction:column;gap:10px;background:var(--bg-input);border:1px solid var(--border);border-radius:8px;padding:16px;font-size:14px;color:var(--text-muted);line-height:1.58;}
-.pn-num{width:28px;height:28px;border-radius:50%;border:1px solid var(--accent-gold);color:var(--accent-gold);font-family:'Cinzel',serif;font-weight:700;font-size:12.5px;display:flex;align-items:center;justify-content:center;}
-.pn-steps strong{color:#fff;display:block;margin-bottom:4px;font-size:15px;}
-.pn-script-box{background:var(--bg-input);border:1px solid var(--border);border-radius:8px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;}
-.pn-script-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;}
-.pn-script-label{font-family:'Cinzel',serif;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent-gold);font-weight:600;}
-.pn-script-text{font-size:14px;line-height:1.6;color:var(--text-main);white-space:pre-line;}
-.pn-mini-btn{background:rgba(203,178,121,0.16);border:1px solid rgba(203,178,121,0.5);color:#fff;border-radius:5px;padding:5px 11px;font-size:12px;font-weight:600;cursor:pointer;transition:background .15s;flex-shrink:0;}
-.pn-mini-btn:hover{background:rgba(203,178,121,0.28);}
-.pn-receipt,.pn-res-item{background:var(--bg-input);border:1px solid var(--border);border-radius:8px;padding:16px 18px;}
-.pn-receipt h3{font-family:'Newsreader',Georgia,serif;font-size:18px;color:var(--accent-gold-light);margin:0 0 8px;}
-.pn-res-item{display:flex;flex-direction:column;justify-content:space-between;gap:12px;}
-.pn-res-info h3{font-family:'Newsreader',Georgia,serif;font-size:18px;color:#fff;margin:0 0 6px;}
-.pn-res-info p{font-family:'Plus Jakarta Sans',sans-serif;font-size:13.5px;color:var(--text-muted);margin:0;line-height:1.52;}
-.pn-res-badge{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--green-text);background:var(--green-badge);border:1px solid rgba(82,183,124,0.3);padding:2px 7px;border-radius:4px;margin-left:6px;vertical-align:middle;}
-.pn-res-link{align-self:flex-start;background:rgba(203,178,121,0.14);border:1px solid var(--border-gold);color:var(--accent-gold-light);text-decoration:none;font-size:12.5px;font-weight:600;padding:7px 13px;border-radius:6px;}
-.pn-res-link:hover{background:rgba(203,178,121,0.26);}
-.pn-tracker-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px;align-items:stretch;}
-.pn-res-item.pn-invite-card{background:rgba(0,0,0,.28);border:1px solid rgba(203,178,121,.28);}
-.pn-invite-badge{display:inline-block;margin-left:6px;padding:2px 7px;border-radius:4px;border:1px solid rgba(203,178,121,.4);background:rgba(203,178,121,.12);color:#F2CA76;font-family:'JetBrains Mono',monospace;font-size:10.5px;font-weight:500;letter-spacing:.02em;vertical-align:middle;}
-.pn-invite-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;}
-.pn-invite-code{font-family:'JetBrains Mono',monospace;color:#F2CA76;font-size:15.5px;font-weight:700;letter-spacing:.01em;}
-.pn-invite-copy{background:#CBB279;color:#0B140E;border:none;border-radius:6px;padding:8px 13px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:12.5px;cursor:pointer;flex-shrink:0;}
-.pn-invite-copy:hover{background:#dfca96;}
-.pn-invite-card .pn-invite-note{margin:0;font-family:'Plus Jakarta Sans',sans-serif;font-size:12.5px;line-height:1.5;color:var(--text-muted);}
-.pn-slug-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0 6px;}
-@media (max-width:760px){.pn-slug-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
-.pn-slug{background:var(--bg-input);border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-size:12.5px;color:var(--text-muted);}
-.pn-slug code{display:block;color:var(--accent-gold-light);font-family:'JetBrains Mono',monospace;font-size:12px;margin-bottom:3px;}
-.pn-pdf-btn{display:inline-block;margin-top:8px;background:var(--accent-gold);color:#0B140E;font-weight:700;font-size:14.5px;padding:12px 18px;border-radius:6px;text-decoration:none;}
-.pn-pdf-btn:hover{background:#dfca96;}
-.pn-pdf-url{display:block;margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--text-dim);word-break:break-all;}
-
-
-.pn-next-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:linear-gradient(90deg,rgba(203,178,121,0.14) 0%,rgba(15,26,18,0.96) 100%);border:1px solid rgba(242,202,118,0.45);border-radius:10px;padding:16px 20px;}
-.pn-next-label{font-family:'Cinzel',serif;font-size:10.5px;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent-gold);display:block;margin-bottom:3px;}
-.pn-next-text{font-family:'Newsreader',Georgia,serif;font-size:16px;color:#fff;}
-.pn-next-btn{background:var(--accent-gold);color:#0B140E;border:none;border-radius:6px;padding:10px 16px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:13px;cursor:pointer;white-space:nowrap;}
-.pn-next-btn:hover{background:#dfca96;}
-
-
-.pn-audio{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;background:linear-gradient(180deg,#132117 0%,#0B140E 100%) !important;border:1px solid #CBB279 !important;border-left:4px solid #F2CA76 !important;border-radius:10px;padding:16px 20px;box-shadow:0 12px 28px rgba(0,0,0,0.45);}
-.pn-audio-info,.pn-audio-head{min-width:210px;}
-.pn-audio-title{display:block;font-family:'Newsreader',Georgia,serif;font-weight:600;color:#FFFFFF !important;font-size:18.5px;letter-spacing:0.01em;}
-.pn-audio-meta{display:block;font-family:'JetBrains Mono',monospace;color:#F2CA76 !important;font-size:12px;font-weight:600;letter-spacing:0.04em;margin-top:2px;}
-.pn-audio audio{flex:1 1 320px;max-width:100%;height:38px;border-radius:8px;}
-
-@media (max-width: 768px){.pn-steps{grid-template-columns:1fr !important;}}
-
-.pn-tabs{align-items:center;}
-.pn-tabs{align-items:center;}.pn-tabs{align-items:center;}.pn-tabs{align-items:center;}.pn-tab-sep{flex:0 0 auto;display:inline-flex;align-items:center;padding:0 3px;pointer-events:none;}
-
-
-.pn-flipbook{margin-top:16px;border-radius:12px;border:1px solid var(--border-gold);background:linear-gradient(165deg,rgba(18,32,23,0.96),rgba(9,16,12,0.98));box-shadow:0 16px 38px rgba(0,0,0,0.52);overflow:hidden;perspective:1400px;}
-.pn-fb-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:12px 16px;background:rgba(13,24,17,0.95);border-bottom:1px solid var(--border);}
-.pn-fb-badge{font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:0.06em;text-transform:uppercase;color:var(--accent-gold);display:flex;align-items:center;gap:8px;}
-.pn-fb-dots{display:flex;align-items:center;gap:6px;}
-.pn-fb-dot{width:26px;height:26px;border-radius:6px;border:1px solid var(--border);background:rgba(255,255,255,0.03);color:var(--text-muted);font-family:'JetBrains Mono',monospace;font-size:11.5px;cursor:pointer;transition:all 0.2s ease;}
-.pn-fb-dot:hover{border-color:var(--border-gold);color:#EFE6CF;}
-.pn-fb-dot.active{background:rgba(201,164,92,0.18);border-color:var(--accent-gold);color:#EFE6CF;font-weight:600;}
-.pn-fb-stage{position:relative;padding:10px 10px 16px;transform-style:preserve-3d;transition:transform 0.32s cubic-bezier(0.22,1,0.36,1),opacity 0.25s ease;}
-.pn-fb-stage.turning-next{transform:rotateY(-8deg) translateX(-10px);opacity:0.35;}
-.pn-fb-stage.turning-prev{transform:rotateY(8deg) translateX(10px);opacity:0.35;}
-.pn-fb-screen{border-radius:8px;overflow:hidden;border:1px solid rgba(201,164,92,0.28);background:#050806;box-shadow:0 10px 26px rgba(0,0,0,0.45);}
-.pn-fb-screen{position:relative;overflow:hidden;cursor:zoom-in;}.pn-fb-screen img{display:block;width:100%;height:auto;max-height:none;margin:0 auto;transition:transform 0.14s ease-out;will-change:transform;}.pn-fb-screen.is-zooming img{transform:scale(1.85);}.pn-fb-zoom-pill{position:absolute;right:10px;bottom:10px;padding:5px 10px;border-radius:6px;background:rgba(7,12,8,0.86);border:1px solid rgba(203,178,121,0.5);color:#F2CA76;font-family:'JetBrains Mono',monospace;font-size:11px;pointer-events:none;box-shadow:0 4px 12px rgba(0,0,0,0.45);}.pn-fb-modal{position:fixed;inset:0;z-index:9999;background:rgba(4,8,6,0.93);display:none;align-items:center;justify-content:center;padding:20px;cursor:zoom-out;}.pn-fb-modal.open{display:flex;}.pn-fb-modal img{max-width:96vw;max-height:92vh;width:auto;height:auto;border-radius:10px;border:1px solid var(--accent-gold);box-shadow:0 24px 60px rgba(0,0,0,0.8);cursor:default;}.pn-fb-modal-close{position:fixed;top:16px;right:20px;padding:8px 14px;border-radius:8px;border:1px solid var(--border-gold);background:#0E1A12;color:#F5EFE0;font-family:'JetBrains Mono',monospace;font-size:13px;cursor:pointer;}
-.pn-fb-copy{margin-top:14px;padding:14px 16px;border-radius:8px;background:rgba(255,255,255,0.025);border:1px solid rgba(255,255,255,0.06);}
-.pn-fb-step-kicker{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--accent-gold);margin-bottom:4px;}
-.pn-fb-title{font-family:'Cormorant Garamond',Georgia,serif;font-size:22px;font-weight:600;color:#F5EFE0;line-height:1.25;margin:0 0 6px;}
-.pn-fb-text{font-size:14.5px;line-height:1.62;color:var(--text-main);margin:0;}
-.pn-fb-tip{margin-top:9px;padding-top:9px;border-top:1px dashed rgba(201,164,92,0.24);font-size:13px;color:var(--text-muted);}
-.pn-fb-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;background:rgba(13,24,17,0.95);border-top:1px solid var(--border);}
-.pn-fb-btn{padding:9px 16px;border-radius:8px;border:1px solid var(--border-gold);background:rgba(201,164,92,0.12);color:#EFE6CF;font-size:13.5px;font-weight:500;cursor:pointer;transition:all 0.18s ease;display:inline-flex;align-items:center;gap:6px;}
-.pn-fb-btn:hover:not(:disabled){background:rgba(201,164,92,0.24);transform:translateY(-1px);}
-.pn-fb-btn:disabled{opacity:0.35;cursor:not-allowed;}
-.pn-fb-btn.primary{background:linear-gradient(135deg,#C9A45C,#A8833E);color:#0B140E;border-color:#DFBE78;font-weight:600;}
-.pn-fb-btn.primary:hover:not(:disabled){filter:brightness(1.06);}
-.pn-fb-counter{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--text-muted);}
-@media (max-width:960px){
-  .bo-grid{display:flex;flex-direction:column;}
-  .bo-main,.partner-notes{display:contents;}
-  #pn-top-audio{order:1;margin-top:0 !important;margin-bottom:16px;}
-  .bo-sidebar{order:2;position:static;margin-bottom:18px;}
-  .pn-tabs{order:3;display:flex !important;justify-content:flex-start !important;flex-wrap:nowrap !important;overflow-x:auto !important;width:100% !important;max-width:100vw !important;box-sizing:border-box !important;padding:0 65vw 4px 14px !important;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;}
-  .pn-tabs .pn-tab{flex:0 0 auto !important;white-space:nowrap !important;}
-  .pn-panel{order:4;}
-}
-
-.pn-tabs{justify-content:center;flex-wrap:nowrap;gap:4px;}.pn-tab{flex:0 1 auto!important;padding:10px 10px!important;font-size:11px!important;letter-spacing:.06em!important;}.pn-tab-sep{padding:0 1px!important;}.pn-tab[data-tab="tab-power3"]{font-weight:800;color:#F2CA76;border-bottom:2px solid rgba(242,202,118,.55);}.pn-tab[data-tab="tab-power3"].active{color:#102217!important;background:#F2CA76!important;border-radius:8px 8px 0 0;}.pn-fb-pages{display:flex;align-items:center;gap:6px;}.pn-fb-num{width:28px;height:28px;border-radius:6px;border:1px solid var(--border);background:rgba(255,255,255,.04);color:var(--text-muted);font-family:monospace;font-size:12px;cursor:pointer;}.pn-fb-num.active{background:#F2CA76;color:#102217;font-weight:700;border-color:#F2CA76;}.pn-fb-count{font-family:monospace;font-size:12px;color:#F2CA76;}.pn-fb-slide{display:none;}.pn-fb-slide.active{display:block;}.pn-fb-imgwrap{border-radius:8px;overflow:hidden;border:1px solid rgba(201,164,92,.32);background:#050806;}.pn-fb-imgwrap img{display:block;width:100%;height:auto;max-width:100%;}.pn-fb-cap{margin-top:14px;padding:14px 16px;border-radius:8px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);}.pn-fb-cap h3{font-family:"Cormorant Garamond",Georgia,serif;font-size:22px;color:#F5EFE0;margin:4px 0 8px;}.pn-kicker,.bo-sidebar label,.output-group label,.pn-fb-step{font-size:12.5px!important;color:#F2CA76!important;letter-spacing:.12em;}.pn-card p,.pn-steps li div,.pn-fb-cap p,.voice-note p{color:#EFE6CF!important;font-size:15.5px;line-height:1.68;}
-
-.gate-sub{font-family:'Newsreader',Georgia,serif;font-size:15.5px;line-height:1.55;color:#A6B0A7;margin:0 0 18px;text-align:center;}
-.gate-field{margin-bottom:13px;text-align:left;}
-.gate-field .gate-label{display:block;margin-bottom:5px;}
-.gate-field input{width:100%;background:#060A07;border:1px solid rgba(203,178,121,0.42);border-radius:6px;padding:11px 13px;color:#fff;font-family:'JetBrains Mono',monospace;font-size:14.5px;outline:none;color-scheme:dark;}
-.gate-field input:focus{border-color:#F2CA76;box-shadow:0 0 0 2px rgba(203,178,121,0.18);}
-.gate-note{font-size:12px;line-height:1.45;color:#7D877E;margin-top:12px;text-align:center;}
-</style>
-<script async defer src='https://app.visitortracking.com/assets/js/tracer.js'></script>
+<link rel="stylesheet" href="/css/partners.css">
+<script async defer src="https://app.visitortracking.com/assets/js/tracer.js"></script>
 <script>
-function init_tracer() { 
-   var tracer = new Tracer({  
-   websiteId : "78cc0d18-372f-40b6-b6fa-889ec3d10d2c",  
-   async : true, 
-   debug : false }); 
- } 
+function init_tracer() {
+  var tracer = new Tracer({
+    websiteId: "78cc0d18-372f-40b6-b6fa-889ec3d10d2c",
+    async: true,
+    debug: false
+  });
+}
 </script>
 </head>
 <body>
@@ -634,517 +42,164 @@ function init_tracer() {
 </div>
 
 <div id="protectedPortalContent" hidden>
-
 <nav class="top-nav">
   <div class="nav-wrap">
     <a class="brand" href="/">
       <span class="seal">KM</span>
       <span class="brand-text">Kalyani Ma</span>
     </a>
-    <a class="back-link" href="/">&larr; Return to Archive</a>
+    <div class="nav-right">
+      <a class="back-link" href="/">&larr; <span class="back-long">Return to </span>Archive</a>
+      <button type="button" class="logout-link" id="partnerLogoutBtn">Log Out</button>
+    </div>
   </div>
 </nav>
+<main>
+  <section class="hero">
+    <h1>Get your link</h1>
+    <p class="hero-lead">Enter your d&#333;TERRA Member ID, copy the link, and you are done.</p>
+    <label for="memberId">Your d&#333;TERRA Member ID</label>
+    <input type="text" id="memberId" inputmode="numeric" pattern="[0-9]*" maxlength="10" placeholder="e.g. 12345" autocomplete="off">
+    <label for="funnelUrl">Your link</label>
+    <div class="output-box">
+      <span class="output-url is-placeholder" id="funnelUrl">https://kalyanima.in/?ref=&lt;your ID#&gt;</span>
+      <button class="btn-copy" type="button" id="copyBtn">Copy Link</button>
+    </div>
+    <p class="done-line">That&rsquo;s it. Share it anywhere.</p>
+    <p class="after-line">When someone opens your link, they can request the free Household Botanical Blueprint. Your Member ID stays attached, so if they join d&#333;TERRA, you receive the credit.</p>
+    <div class="audio-row" id="pn-top-audio">
+      <div class="meta"><strong>A short welcome from Kalyani</strong>About four minutes</div>
+      <audio controls preload="metadata"><source src="https://kalyani-assets.b-cdn.net/partner-welcome-audio-v2.mp3" type="audio/mpeg"></audio>
+    </div>
+  </section>
 
-<div class="bo-shell">
-  <header class="bo-topbar">
-    <div class="bo-brand">
-      <div class="bo-seal">KM</div>
-      <div class="bo-title-wrap">
-        <span class="kicker">Keeper of the Botanical Archive</span>
-        <h1>Partner Operations</h1>
+  <p class="receipts-line">The product label examples live on the <a href="https://www.kalyanima.in/">front page</a>.</p>
+
+  <div class="extras-head"><h2>Optional extras</h2></div>
+  <p class="extras-lead">You only need the link. These are here if you want them.</p>
+
+  <details class="extra">
+    <summary>Ready-to-send invite notes</summary>
+    <div class="extra-body">
+      <p>Copy a note, or change it so it sounds like you. Your Member ID fills in automatically once you enter it above.</p>
+      <div class="script-box">
+        <div class="script-head"><span class="script-label">Note 1 &bull; Text or WhatsApp</span>
+          <button type="button" class="mini-btn" data-copy-target="sc1">Copy Note</button></div>
+        <div class="script-text" id="sc1">Hey&mdash;have you ever turned an essential oil bottle around and checked what&rsquo;s actually inside? I came across this botanical archive that breaks down the lab math and the 10-second bottle check before you buy another drop: https://kalyanima.in/?ref=&lt;your ID#&gt;</div>
+      </div>
+      <div class="script-box">
+        <div class="script-head"><span class="script-label">Note 2 &bull; Community post or group</span>
+          <button type="button" class="mini-btn" data-copy-target="sc2">Copy Note</button></div>
+        <div class="script-text" id="sc2">Most store-bought &ldquo;essential oils&rdquo; are diluted with up to 76% mineral oil or synthetic fragrance&mdash;and almost nobody checks the bottom of the glass. This free 16-page botanical blueprint shows the exact 5-second label audit and batch check our elders used: https://kalyanima.in/?ref=&lt;your ID#&gt;</div>
+      </div>
+      <div class="script-box">
+        <div class="script-head"><span class="script-label">Note 3 &bull; Short profile bio</span>
+          <button type="button" class="mini-btn" data-copy-target="sc3">Copy Note</button></div>
+        <div class="script-text" id="sc3">No hype. No bias. Just facts. Get the free 16-page Household Botanical Blueprint &rarr; https://kalyanima.in/?ref=&lt;your ID#&gt;</div>
       </div>
     </div>
-    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;"><div class="bo-status"><span class="bo-dot"></span>Automated Guest Follow-Up &amp; PDF Stamping Active</div><button type="button" id="partnerLogoutBtn" style="background:rgba(15,26,18,0.9);border:1px solid rgba(203,178,121,0.42);border-radius:999px;padding:7px 14px;font-family:'JetBrains Mono',monospace;font-size:11.5px;color:#CBB279;cursor:pointer;">Log Out</button></div>
-  </header>
-  <div class="bo-grid">
-    <aside class="bo-sidebar">
-      <section class="panel">
-        <span style="display:block;font-family:'Cinzel',serif;font-size:11.5px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:#F2CA76;margin-bottom:6px;">Important</span>
-        <h2 style="font-family:'Cinzel',serif;font-size:16px;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent-gold-light);margin:0 0 16px;padding-bottom:10px;border-bottom:1px solid rgba(203,178,121,0.22);">Start Here</h2>
-        <p style="font-family:'Newsreader',Georgia,serif;font-size:17.5px;font-weight:600;color:#F2CA76;margin:-4px 0 20px;">Listen to My First Message</p>
-        <label for="memberId">Your d&#333;TERRA Member ID</label>
-        <div class="input-row">
-          <input type="text" id="memberId" inputmode="numeric" pattern="[0-9]*" maxlength="10" placeholder="e.g. 12345" autocomplete="off">
-        </div>
-        <div class="output-group" style="margin-bottom:0;">
-          <label>Your All-In-One Link to Share</label>
-          <div class="output-box">
-            <span class="output-url is-placeholder" id="funnelUrl">https://kalyanima.in/?ref=&lt;your ID#&gt;</span>
-            <button class="btn-copy" type="button" id="copyBtn">Copy Link</button>
-          </div>
-          <div class="voice-note" style="font-size:14.5px;line-height:1.65;margin-top:16px;">
-            <p style="margin:0 0 20px;"><strong>This is the only link you ever need to share.</strong> There are other options available for you to use, but link sharing is the core of the system.</p>
-            <p style="margin:0 0 20px;">The Kalyani Ma site quietly remembers your Member ID# in the background, walks your guest through the purity standards, delivers <em>The Household Botanical Blueprint</em> (with your embedded ID#), and attaches your Sponsorship ID when they join d&#333;TERRA to acquire oils at up to 25% off retail (typically 21%&ndash;25% wholesale pricing)&mdash;so you receive the credit once they join.</p>
-            <p style="margin:0;color:#EFE6CF;"><strong>All without you ever pitching or trying to convince anyone&mdash;and it&rsquo;s Free for you to use.</strong></p>
-          </div>
-        </div>
-      </section>
-      <div class="bo-sidebar-note">
-        <span style="display:block;font-family:'Cinzel',serif;font-size:11.5px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:#F2CA76;margin-bottom:6px;">Note</span><strong>Live Sync Active:</strong> Typing your Member ID above automatically updates every invite note, AI starter prompt, and stamped Blueprint PDF link across all five workspace tabs.
+  </details>
+
+  <details class="extra" id="writing-posts">
+    <summary>A helper for writing posts</summary>
+    <div class="extra-body">
+      <p>Paste this prompt into a free helper such as Grok or ChatGPT to draft a week of calm, educational posts. Enter your Member ID above first, so your link is included.</p>
+      <div class="ai-callout">
+        <label id="aiCustomShortLinkLabel" for="aiCustomShortLink">Optional: use a gozhc.com tracking link instead</label>
+        <p class="ai-help" id="aiCustomShortLinkHelp">If you have already made a short link on the <a href="/tracking">tracking page</a>, paste it here and it will replace the Kalyani link in the prompt.</p>
+        <input id="aiCustomShortLink" name="aiCustomShortLink" type="url" inputmode="url" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-describedby="aiCustomShortLinkHelp" placeholder="https://gozhc.com/your-link">
       </div>
-    </aside>
-    <div class="bo-main">
-      <section id="partner-notes" class="partner-notes">
-        
-        <div class="pn-audio" id="pn-top-audio" style="margin-top:24px;">
-          <div class="pn-audio-info"><span class="pn-audio-title">Kalyani&rsquo;s First Message</span><span class="pn-audio-meta">How the Autonomous House Works</span></div>
-          <audio controls preload="metadata"><source src="https://kalyani-assets.b-cdn.net/partner-welcome-audio-v2.mp3" type="audio/mpeg"></audio>
-        </div>
-        <div class="pn-tabs" style="margin:22px 0 20px;" role="tablist" aria-label="Partner Operations Tabs">
-          <button type="button" class="pn-tab active" role="tab" aria-selected="true" data-tab="tab-house">How This House Runs</button>
-          <span class="pn-tab-sep" aria-hidden="true"><svg width="14" height="10" viewBox="0 0 14 10" fill="none"><path d="M1 5H12.5M9 1.8L13 5L9 8.2" stroke="#F2CA76" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          <button type="button" class="pn-tab" role="tab" aria-selected="false" data-tab="tab-sharing">Sharing</button>
-          <span class="pn-tab-sep" aria-hidden="true"><svg width="14" height="10" viewBox="0 0 14 10" fill="none"><path d="M1 5H12.5M9 1.8L13 5L9 8.2" stroke="#F2CA76" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          <button type="button" class="pn-tab" role="tab" aria-selected="false" data-tab="tab-blueprint">Stamped Blueprint</button>
-          <span class="pn-tab-sep" aria-hidden="true"><svg width="14" height="10" viewBox="0 0 14 10" fill="none"><path d="M1 5H12.5M9 1.8L13 5L9 8.2" stroke="#F2CA76" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          <button type="button" class="pn-tab" role="tab" aria-selected="false" data-tab="tab-resources">Link Tracking</button><span class="pn-tab-sep" aria-hidden="true"><svg width="14" height="10" viewBox="0 0 14 10" fill="none"><path d="M1 5H12.5M9 1.8L13 5L9 8.2" stroke="#F2CA76" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><button type="button" class="pn-tab" role="tab" aria-selected="false" data-tab="tab-power3">POWER OF 3</button>
-        </div>
-        <div class="pn-panel active" id="tab-house"  role="tabpanel">
-          
-          <div class="pn-card addon-card">
-            <span class="pn-kicker">What&rsquo;s Next &bull; Your 4-Step Launch</span>
-            <h2>Four Simple Steps to Put Your Link to Work Today</h2>
-            <p>You don&rsquo;t need to learn everything at once. Follow these four steps in order:</p>
-            <ul class="pn-steps">
-              <li><span class="pn-num">1</span><div><strong>Copy Your All-In-One Link</strong>Enter your d&#333;TERRA Member ID under <em>Start Here</em> and click <strong>Copy Link</strong>.</div></li>
-              <li><span class="pn-num">2</span><div><strong>Open the Sharing Tab</strong>Copy a ready-to-send invite note with one click or paste the starter prompt into a free AI helper to write daily posts.</div></li>
-              <li><span class="pn-num">3</span><div><strong>Stamped Blueprint</strong>Open <em>Stamped Blueprint</em> to download your personal ID-stamped 16-page PDF to send directly.</div></li>
-              <li><span class="pn-num">4</span><div><strong>Track Links</strong>Use your free <em>gozhc.com</em> account in <em>Link Tracking</em> to see which posts bring visitors.</div></li>
-            </ul>
-          </div>
-
-          <div class="pn-card">
-            <span class="pn-kicker">Zero-Human Company (ZHC) Architecture</span>
-            <h2>An Enterprise System That Operates 24/7 Without Human Intervention</h2>
-            <p><strong>I want you to succeed, and I am determined to help you do it.</strong> &ldquo;Hot air,&rdquo; you might say&mdash;except it&rsquo;s the truth: I can only succeed if I help you succeed. Most people walk away from referral-based programs because they are handed a blank sheet of paper and told to go convince friends and family. In this back office, you never have to act as a customer service desk, a follow-up reminder, or a salesperson.</p>
-            <p>Kalyani Ma runs as an autonomous <strong>Zero-Human Company (ZHC)</strong> archive. It operates daily on its own&mdash;so the moment someone opens your referral link, the system handles every step automatically crediting you with the referral:</p>
-            <ul class="pn-steps" style="grid-template-columns:repeat(3,minmax(0,1fr));">
-              <li><span class="pn-num">1</span><div><strong>Quiet Attribution</strong>The page captures your Member ID into the visitor&rsquo;s session and scrubs the numbers from their browser bar so the link stays clean.</div></li>
-              <li><span class="pn-num">2</span><div><strong>24/7 Instant Delivery</strong>Whether your guest requests <em>The Household Botanical Blueprint</em> by email or WhatsApp, the system routes them by region and delivers it within 3 minutes.</div></li>
-              <li><span class="pn-num">3</span><div><strong>Page 16 ID Stamping</strong>Before the 16-page PDF reaches them, your d&#333;TERRA Member ID is stamped onto the final page so any wholesale account credits under you.</div></li>
-            </ul>
-          </div>
-          <div class="pn-card">
-            <span class="pn-kicker">Seeing Is Believing</span>
-            <h2>The Real-World Receipts Behind the Archive</h2>
-            <p>You never have to exaggerate or memorize chemistry. Everything out on the front page is backed by actual marketplace labels and verifiable data:</p>
-            <div class="pn-two-col">
-              <div class="pn-receipt" style="grid-column:1 / -1;padding:22px 24px;">
-                <h3 style="font-size:19px;margin-bottom:10px;">The $8.49 &ldquo;Frankincense&rdquo; Exposure (4 Fl Oz / 17,100+ Reviews)</h3>
-                <p style="font-size:15px;line-height:1.65;margin-bottom:14px;">Sold online at <strong>$8.49&ndash;$9.99 for 4 full fluid ounces</strong> ($2.12/oz) stamped <em>&ldquo;100% Pure &amp; Natural &bull; Steam Distilled&rdquo;</em> on the front&mdash;while the back panel reveals only <em>&ldquo;Ingredients: Frankincense Oil&rdquo;</em> with zero <em>Boswellia</em> botanical species, zero country of origin, and no batch code anywhere on the glass.</p>
-                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;margin-bottom:14px;">
-                  <div style="background:rgba(7,12,8,0.65);border:1px solid rgba(203,178,121,0.28);border-radius:8px;padding:12px 14px;"><span style="display:block;font-family:'Cinzel',serif;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#CBB279;margin-bottom:4px;">1. Oil Yield</span><strong style="color:#fff;font-size:15px;">3% to 8% Yield</strong><span style="display:block;font-size:13px;color:#b8c4bc;margin-top:2px;">Raw <em>Boswellia</em> resin yields very little oil by weight.</span></div>
-                  <div style="background:rgba(7,12,8,0.65);border:1px solid rgba(203,178,121,0.28);border-radius:8px;padding:12px 14px;"><span style="display:block;font-family:'Cinzel',serif;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#CBB279;margin-bottom:4px;">2. Resin Needed</span><strong style="color:#fff;font-size:15px;">3 to 8 lbs Resin</strong><span style="display:block;font-size:13px;color:#b8c4bc;margin-top:2px;">Required just to extract 4 fl oz (~0.25 lb) of pure oil.</span></div>
-                  <div style="background:rgba(7,12,8,0.65);border:1px solid rgba(203,178,121,0.28);border-radius:8px;padding:12px 14px;"><span style="display:block;font-family:'Cinzel',serif;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#CBB279;margin-bottom:4px;">3. Raw Resin Cost</span><strong style="color:#fff;font-size:15px;">$90 to $320+</strong><span style="display:block;font-size:13px;color:#b8c4bc;margin-top:2px;">At $30&ndash;$40/lb for raw tears before distillation or glass.</span></div>
-                </div>
-                <p style="font-size:14.5px;line-height:1.6;color:#F2CA76;margin:0;"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:14px;margin:18px 0;align-items:center;"><div style="background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:10px;text-align:center;"><img src="images/receipt-frankincense-front.webp" alt="Front label" style="max-height:220px;width:auto;max-width:100%;border-radius:6px;margin:0 auto 8px;display:block;"><span style="font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#cbb279;font-weight:700;">Front Label Claim</span><p style="font-size:12.5px;margin:4px 0 0;color:#cfc9bc;">4 Fl Oz &bull; &ldquo;100% Pure &amp; Natural&rdquo;</p></div><div style="background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:10px;text-align:center;"><img src="images/receipt-frankincense-back.webp" alt="Back panel" style="max-height:220px;width:auto;max-width:100%;border-radius:6px;margin:0 auto 8px;display:block;"><span style="font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#e07a6b;font-weight:700;">Back Ingredient Panel</span><p style="font-size:12.5px;margin:4px 0 0;color:#cfc9bc;">No <em>Boswellia</em> species &bull; No batch code</p></div><div style="background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:12px;text-align:center;"><img src="images/receipt-frankincense-price.webp" alt="$8.49 price strip" style="width:100%;max-width:260px;border-radius:6px;margin:0 auto 10px;display:block;"><span style="font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#cbb279;font-weight:700;">Marketplace Price Proof</span><p style="font-size:12.5px;margin:4px 0 12px;color:#cfc9bc;">$8.49 ($2.12/oz) &bull; 17,100+ reviews</p><a href="https://www.google.com/search?q=raw+boswellia+sacra+carterii+frankincense+resin+price+per+pound" target="_blank" rel="noopener" style="display:inline-block;padding:8px 13px;background:rgba(203,178,121,.14);border:1px solid rgba(203,178,121,.45);border-radius:8px;color:#f3e9d2;font-size:12px;font-weight:600;text-decoration:none;">Prove It Yourself: Check Raw Resin Prices &rarr;</a></div></div><strong>The Takeaway:</strong> Nobody sells $120+ worth of raw harvested resin for $8.49 unless the bottle is cut with carrier oil or synthetic fragrance&mdash;no matter how many thousands of 5-star reviews say it smells nice.</p>
-              </div><div class="pn-receipt" style="grid-column:1/-1;padding:22px 24px;margin-top:4px;"><h3 style="font-size:19px;margin-bottom:10px;">The $9.99 &ldquo;Rosemary&rdquo; Harvest Math (4 Fl Oz Listings)</h3><p style="font-size:15px;line-height:1.65;margin:0;">Sold online at <strong>$8.99&ndash;$9.99 for 4 Fl Oz</strong> listing only <em>&ldquo;Ingredients: Rosemary Oil&rdquo;</em> with zero Latin binomial (<em>Rosmarinus officinalis</em>) or batch code. <strong>The Math:</strong> Fresh rosemary yields <strong>&lt;1% essential oil</strong>, requiring <strong>15&ndash;25 lbs of harvested plant material</strong> per 4 oz bottle. Independent GC/MS testing found <strong>0 of 15 retail rosemary oils</strong> passed pharmacopoeia purity.</p></div>
-            </div>
-          </div>
-          <div class="pn-next-bar"><div><span class="pn-next-label">Next Step</span><span class="pn-next-text">Grab your 1-tap invite notes and AI post helper inside <strong>Sharing</strong>.</span></div><button type="button" class="pn-next-btn" data-go-tab="tab-sharing">Go to Sharing &rarr;</button></div>
-        </div>
-
-        <div class="pn-panel" id="tab-power3" role="tabpanel"><div class="pn-card"><span class="pn-kicker">Transparent Compensation &bull; USD ($) &amp; INR (&#8377;)</span><h2 style="text-align:center;">Power of 3: How You Earn &amp; How Team Volume Works</h2><p style="text-align:center;max-width:720px;margin:0 auto 20px;">Kalyani Ma never touches your commissions. Every bonus is tracked through your embedded Member ID and paid directly to you by d&#333;TERRA in <strong>US Dollars ($)</strong> or <strong>Indian Rupees (&#8377;)</strong>.</p><div class="pn-flipbook" id="power3ManualBook" tabindex="0"><div class="pn-fb-top"><div class="pn-fb-pages"><button type="button" class="pn-fb-num active" data-p3-idx="0">1</button><button type="button" class="pn-fb-num" data-p3-idx="1">2</button><button type="button" class="pn-fb-num" data-p3-idx="2">3</button><button type="button" class="pn-fb-num" data-p3-idx="3">4</button></div><span class="pn-fb-count" id="p3PageCount">Page 1 / 4</span></div><div class="pn-fb-stage"><div class="pn-fb-slide active" data-p3-slide="0"><div class="pn-fb-imgwrap"><img src="assets/power-of-3/step-1.webp" alt="Stage 1"></div><div class="pn-fb-cap"><span class="pn-fb-step">Stage 1 of 4 &bull; Where You Are Now</span><h3>Start at Your Own Pace &mdash; Zero Mandatory Monthly Spend</h3><p>You do <strong>not</strong> need to buy $100 (~&#8377;8,500&ndash;&#8377;11,000) of product every month just to keep your account active or share your Kalyani link. Acquire only the oils your own home uses while you share your link.</p></div></div><div class="pn-fb-slide" data-p3-slide="1"><div class="pn-fb-imgwrap"><img src="assets/power-of-3/step-2.webp" alt="Stage 2"></div><div class="pn-fb-cap"><span class="pn-fb-step">Stage 2 of 4 &bull; Tier 1 ($50 / ~&#8377;4,200 Monthly Bonus)</span><h3>3 Frontline Households &mdash; Making Your Own Oils a &ldquo;Wash&rdquo;</h3><p>Each month: (1) You place your own <strong>100+ PV LRP order</strong>, (2) <strong>3 personally placed first-level partners</strong> each order at least <strong>100 PV</strong>, and (3) those three together reach <strong>500+ PV</strong> (e.g., 200 + 200 + 100 or 300 + 100 + 100)&mdash;totaling <strong>600 Team Volume</strong> to unlock the <strong>$50/mo (~&#8377;4,200)</strong> bonus.</p></div></div><div class="pn-fb-slide" data-p3-slide="2"><div class="pn-fb-imgwrap"><img src="assets/power-of-3/step-3.webp" alt="Stage 3"></div><div class="pn-fb-cap"><span class="pn-fb-step">Stage 3 of 4 &bull; Tier 2 ($250 / ~&#8377;21,000 Monthly Bonus)</span><h3>9 Second-Level Households &mdash; Your Personal Order Never Increases</h3><p>When <strong>each of your 3 first-level leaders</strong> achieves their own <strong>600 Team Volume</strong> (100 PV LRP + 500+ PV across their 3 frontline partners = 9 second-level members), you unlock the <strong>$250/month (~&#8377;21,000)</strong> bonus. Only your first 100 PV counts toward your 600 Team Volume.</p></div></div><div class="pn-fb-slide" data-p3-slide="3"><div class="pn-fb-imgwrap"><img src="assets/power-of-3/step-4.webp" alt="Stage 4"></div><div class="pn-fb-cap"><span class="pn-fb-step">Stage 4 of 4 &bull; Tier 3 ($1,500 / ~&#8377;1,26,000 Monthly Bonus)</span><h3>27 Third-Level Households &mdash; Paid From Group Volume, Never Your Pocket</h3><p>When all <strong>9 second-level leaders</strong> also achieve their own <strong>600 Team Volume</strong> (27 third-level members), you unlock the <strong>$1,500/month (~&#8377;1,26,000)</strong> bonus plus Unilevel commissions. Even at Tier 3, your qualifying LRP order stays <strong>100 PV/month</strong>.</p></div></div></div><div class="pn-fb-nav"><button type="button" class="pn-fb-btn" id="p3PrevBtn" disabled>&larr; Previous</button><button type="button" class="pn-fb-btn" id="p3NextBtn">Next &rarr;</button></div></div><div style="margin-top:22px;padding:18px 20px;background:rgba(7,12,8,0.65);border:1px solid rgba(203,178,121,0.35);border-radius:10px;"><h3 style="font-size:15px;letter-spacing:0.08em;text-transform:uppercase;color:#F2CA76;margin:0 0 8px;">How Power of 3 Qualifies: Team Volume vs. Organizational Volume</h3><p style="margin:0 0 10px;"><strong>How Power of 3 qualifies (each month):</strong> (1) You place your own <strong>100 PV</strong> order on LRP (the monthly autoship). (2) Three people you personally placed on your <strong>first level</strong> each order at least <strong>100 PV</strong>. (3) Those three together reach <strong>500 PV or more</strong> (for example, 300 + 100 + 100 or 200 + 200 + 100). That&rsquo;s your 100 plus 500 from your first level, for <strong>600 Team Volume</strong>. Anything you order over 100 PV doesn&rsquo;t count toward the 600, and neither does volume from people below your first three&mdash;that deeper volume is <strong>Organizational Volume (OV)</strong>, used for leadership ranks like Elite (3,000 OV) and Premier (5,000 OV). <em>Example:</em> You 100 + first level 200, 200, 100 qualifies; You 300 + first level 100, 100, 100 does not qualify because your first level only reached 300 PV.</p><p style="margin:0 0 10px;"><strong>Why &ldquo;3&rdquo; Is the Minimum, Not the Ceiling:</strong> You need <em>at least</em> three first-level partners ordering 100+ PV each, but <strong>all</strong> orders across your entire first level count toward the 500+ PV total&mdash;and the exact same rule applies on Levels 2 and 3. For example, <strong>5 first-level households ordering 100 PV each</strong> (500 PV), <strong>4 households ordering 125 PV each</strong> (500 PV), or <strong>3 at 100 PV plus a few casual buyers ordering 40&ndash;50 PV</strong> all reach 500+ PV without anyone having to stretch their personal budget.</p><p style="margin:0 0 10px;"><strong>Why 4, 5, or 25+ Households Is Realistic Here (No Chasing, No Pitching):</strong> If you have ever been in another company where you were handed a blank sheet of paper and told to pitch friends and family&mdash;and maybe sponsored one or two people before walking away&mdash;building a frontline of 5 or 25 households can sound daunting. You are not hitting the streets to convince anyone. Kalyani Ma&rsquo;s autonomous archive does the sorting and education for you, delivering self-qualified guests straight through your embedded Member ID without your direct involvement or cold outreach.</p><p style="margin:0;font-size:13px;color:#cfc9bc!important;border-top:1px solid rgba(203,178,121,0.2);padding-top:10px;"><strong>d&#333;TERRA Opportunity &amp; Earnings Disclosure:</strong> Individual results vary; no income is guaranteed. Approximate INR equivalents convert at d&#333;TERRA India&rsquo;s official PV exchange rate. See <a href="https://www.doterra.com" target="_blank" rel="noopener" style="color:#F2CA76;">doterra.com</a>.</p></div></div></div>
-<div class="pn-panel" id="tab-sharing" role="tabpanel">
-          <div class="pn-card">
-            <span class="pn-kicker">1-Tap Invite Notes</span>
-            <h2>Point People to the Archive &mdash; Let the Data Speak</h2>
-            <p>No meetings, no scripts to memorize, and no pestering your friends. Copy any note below&mdash;your Member ID from the &ldquo;Start Here&rdquo; section (very first section) fills it in automatically. The notes are just starting points, customize them to fit you.</p>
-            <div class="pn-two-col">
-              <div class="pn-script-box"><div class="pn-script-head"><span class="pn-script-label">Note 1 &bull; Text or WhatsApp</span><button type="button" class="pn-mini-btn" data-copy-target="sc1">Copy Note</button></div><div class="pn-script-text" id="sc1">Hey&mdash;have you ever turned an essential oil bottle around and checked what&rsquo;s actually inside? I came across this botanical archive that breaks down the lab math and the 10-second bottle check before you buy another drop: https://kalyanima.in/?ref=&lt;your ID#&gt;</div></div>
-              <div class="pn-script-box"><div class="pn-script-head"><span class="pn-script-label">Note 2 &bull; Community Post or Group</span><button type="button" class="pn-mini-btn" data-copy-target="sc2">Copy Note</button></div><div class="pn-script-text" id="sc2">Most store-bought &ldquo;essential oils&rdquo; are diluted with up to 76% mineral oil or synthetic fragrance&mdash;and almost nobody checks the bottom of the glass. This free 16-page botanical blueprint shows the exact 5-second label audit and batch check our elders used: https://kalyanima.in/?ref=&lt;your ID#&gt;</div></div>
-            </div>
-            <div class="pn-script-box" style="margin-top:14px;"><div class="pn-script-head"><span class="pn-script-label">Note 3 &bull; Short Profile Bio</span><button type="button" class="pn-mini-btn" data-copy-target="sc3">Copy Note</button></div><div class="pn-script-text" id="sc3">No hype. No bias. Just facts. Get the free 16-page Household Botanical Blueprint &rarr; https://kalyanima.in/?ref=&lt;your ID#&gt;</div></div>
-          </div>
-          <div class="pn-card ai-writer-card">
-            <span class="pn-kicker">Put Your Own Sharing on Autopilot</span>
-            <h2>Set Up a Free AI Assistant to Write Your Daily Posts</h2>
-            <p>Just as Kalyani Ma runs autonomously on its own, you can use a free AI assistant (like Grok or ChatGPT) to draft calm, educational posts about spotting synthetic fillers and checking oil purity so you stay consistent without spending hours writing. Like the notes, customize these messages and posts to fit your personality. Just starting points.</p>
-            <div style="margin:12px 0 14px;padding:11px 14px;border-radius:8px;background:rgba(203,178,121,0.12);border:1px solid rgba(203,178,121,0.45);color:#EFE6CF;font-size:14px;line-height:1.5;"><strong style="color:#F2CA76;">Must Do:</strong> Be sure to enter your d&#333;TERRA Member ID under <strong>Start Here</strong> first&mdash;otherwise <code>&lt;your ID#&gt;</code> will stay blank instead of filling your link into the prompt below. Verify your ID# is in the link below.</div>
-            <div class="ai-shortlink-callout">
-              <div class="ai-shortlink-head">
-                <label id="aiCustomShortLinkLabel" for="aiCustomShortLink">Optional: Use a gozhc.com Tracking Link Instead</label>
-                <span class="ai-shortlink-badge">TRACK YOUR CLICKS</span>
-              </div>
-              <div class="ai-shortlink-help" id="aiCustomShortLinkHelp">Want to see which posts bring visitors? Create a free short link in <strong>Link Tracking</strong> first and paste it below&mdash;the prompt and AI buttons will automatically switch to your tracking link. <em>(Leave this box blank to keep using your standard kalyanima.in link.)</em></div>
-              <input id="aiCustomShortLink" name="aiCustomShortLink" type="url" inputmode="url" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-describedby="aiCustomShortLinkHelp" placeholder="Paste gozhc.com/yourname-fb here (optional)">
-            </div>
-            <div class="pn-script-box" style="margin-top:12px;"><div class="pn-script-head"><span class="pn-script-label">1-Click Copy Starter Prompt (Pre-Loaded With Your Link)</span><button type="button" class="pn-mini-btn" data-copy-target="aiPrompt">Copy Prompt</button></div><div class="pn-script-text" id="aiPrompt">Act as a calm, grounded household researcher sharing educational tips about essential oil label transparency. Write 7 short, non-pushy social media posts and photo captions teaching readers how to turn an essential oil bottle around, look for the Latin botanical species name, check the bottom of the glass for a lot number and expiration date, and watch out for mineral oil or synthetic fragrance fillers. Never make medical claims, never use hype or sales pressure, and invite curious readers to read the free 16-page Household Botanical Blueprint at:</div>
-            <div id="aiPromptLinkLine" style="display:block;margin-top:16px;padding:12px 15px;border-radius:6px;background:rgba(203,178,121,0.12);border:1px solid rgba(203,178,121,0.45);font-family:'JetBrains Mono',monospace;font-size:16.5px;font-weight:700;color:#F2CA76;letter-spacing:0.01em;word-break:break-all;">https://kalyanima.in/?ref=&lt;your ID#&gt;</div>
-            <div style="display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-top:24px;">
-              <a id="openGrokBtn" href="https://grok.com" target="_blank" rel="noopener" class="pn-mini-btn" style="text-decoration:none;">Open Grok &nearr;</a>
-              <a id="openChatgptBtn" href="https://chatgpt.com" target="_blank" rel="noopener" class="pn-mini-btn" style="text-decoration:none;">Open ChatGPT &nearr;</a>
-            </div>
-          </div>
-          </div>
-          <div class="pn-next-bar"><div style="flex:1 1 auto;"><span class="pn-next-label">Next Step</span><span class="pn-next-text">Prefer sending a personal ID-stamped PDF directly? Open <strong>Stamped Blueprint</strong>.</span></div><button type="button" class="pn-next-btn" style="margin-left:auto;" data-go-tab="tab-blueprint">Go to Stamped Blueprint &rarr;</button></div>
-        </div>
-
-        <div class="pn-panel" id="tab-resources" role="tabpanel">
-          <div class="pn-card">
-            <span class="pn-kicker">100% Free Toolkit &bull; Zero Affiliate Links</span>
-            <h2>See Which Links Pay Off with gozhc.com</h2>
-            <p>Every tool listed in this back office is completely Free to use&mdash;and <strong>not a single link here is an affiliate link</strong>. Nobody in this house earns a side commission off you or the tools you use.</p>
-            <p>With your free partner access to <strong>gozhc.com</strong> (I had it developed specifically for you to use here), you can create up to <strong>30 custom short links</strong>&mdash;all pointing to your exact same Kalyani URL&mdash;so you can see which places actually bring visitors for you:</p>
-            <div class="pn-flipbook" id="gozhcManualBook" tabindex="0" aria-label="gozhc.com Step-by-Step Field Manual">
-  <div class="pn-fb-top">
-    <div class="pn-fb-badge">&#128214; Illustrated Field Manual &bull; gozhc.com</div>
-    <div class="pn-fb-dots" id="pnFbDots" role="tablist" aria-label="Manual pages"></div>
-  </div>
-  <div class="pn-fb-stage" id="pnFbStage">
-    <div class="pn-fb-screen" id="pnFbScreen" title="Click to expand full screen">
-      <img id="pnFbImg" src="assets/gozhc-manual/step-1.webp" alt="Step 1: Copy your Kalyani Partner Invite Code">
-      <span class="pn-fb-zoom-pill">&#128269; Hover to zoom &bull; Click for full screen</span>
+      <div id="aiPrompt">Act as a calm, grounded household researcher sharing educational tips about essential oil label transparency. Write 7 short, non-pushy social media posts and photo captions teaching readers how to turn an essential oil bottle around, look for the Latin botanical species name, check the bottom of the glass for a lot number and expiration date, and watch out for mineral oil or synthetic fragrance fillers. Never make medical claims, never use hype or sales pressure, and invite curious readers to read the free 16-page Household Botanical Blueprint at:</div>
+      <div id="aiPromptLinkLine">https://kalyanima.in/?ref=&lt;your ID#&gt;</div>
+      <div class="ai-actions">
+        <button type="button" class="mini-btn" data-copy-target="aiPrompt">Copy Prompt</button>
+        <a id="openGrokBtn" href="https://grok.com" target="_blank" rel="noopener" class="mini-btn">Open Grok &nearr;</a>
+        <a id="openChatgptBtn" href="https://chatgpt.com" target="_blank" rel="noopener" class="mini-btn">Open ChatGPT &nearr;</a>
+      </div>
     </div>
-    <div class="pn-fb-copy">
-      <div class="pn-fb-step-kicker" id="pnFbKicker">Page 1 of 6 &bull; Getting Started</div>
-      <h4 class="pn-fb-title" id="pnFbTitle">Copy Your Partner Invite Code</h4>
-      <p class="pn-fb-text" id="pnFbText">Right below this manual inside Partner Operations, tap <strong>Copy Code</strong> next to your Kalyani Partner Invite Code—that code unlocks your account for free. Then tap <strong>Open gozhc.com &nearr;</strong> to open the link tracker in a separate browser tab so you can flip back and forth easily.</p>
-      <div class="pn-fb-tip" id="pnFbTip"><strong>Tip:</strong> Leave this manual open in one tab while you work in gozhc.com—no pausing or rewinding needed.</div>
-    </div>
-  </div>
-  <div class="pn-fb-nav">
-    <button type="button" class="pn-fb-btn" id="pnFbPrev" disabled>&larr; Previous Page</button>
-    <span class="pn-fb-counter" id="pnFbCounter">Page 1 / 6</span>
-    <button type="button" class="pn-fb-btn primary" id="pnFbNext">Next Page &rarr;</button>
-  </div>
-</div>
-            <div class="pn-slug-grid">
-              <div class="pn-slug"><code>gozhc.com/name-fb</code>Facebook posts &amp; groups</div>
-              <div class="pn-slug"><code>gozhc.com/name-ig</code>Instagram bio &amp; stories</div>
-              <div class="pn-slug"><code>gozhc.com/name-text</code>Direct texts &amp; WhatsApp</div>
-              <div class="pn-slug"><code>gozhc.com/name-card</code>QR code for cards &amp; flyers</div>
-            </div>
-            <div class="pn-tracker-pair">
-              <div class="pn-res-item"><div class="pn-res-info"><h3>gozhc.com Tracker <span class="pn-res-badge" style=\"display:inline-block;margin-top:8px;margin-bottom:4px;\">Free Partner Access</span></h3><p>Create up to 30 short links + QR codes for your Kalyani URL and track daily clicks, referrers, and devices. (If you ever outgrow 30 links as your sharing expands, just reach out—we can raise your limit for you at no cost.)</p></div><a href="https://gozhc.com" target="_blank" rel="noopener" class="pn-res-link">Open gozhc.com &rarr;</a></div>
-              <div class="pn-res-item pn-invite-card">
-                <div class="pn-res-info">
-                  <h3>Kalyani Partner Invite Code <span class="pn-invite-badge">Required at Signup</span></h3>
-                  <p>On gozhc.com, click Join with a code and paste this private house invite code to unlock your free 30-link partner account:</p>
-                </div>
-                <div class="pn-invite-row">
-                  <span class="pn-invite-code" id="gozhcInviteCode">KALYANI-JGHW-G7GF</span>
-                  <button type="button" class="pn-invite-copy" id="copyGozhcCodeBtn">Copy Code</button>
-                </div>
-                <p class="pn-invite-note">Exclusive to Kalyani Ma partners &bull; Unlocks custom short links, daily click stats, and instant QR codes at $0 cost.</p>
-              </div>
-            </div>
-            <div class="ai-track-tip"><strong>Using the AI Post Writer?</strong> Once you create a short link on gozhc.com, paste it into the <em>Use a gozhc.com Tracking Link</em> box on the <button type="button" class="ai-tab-link" data-go-tab="tab-sharing"><strong>Sharing</strong></button> tab so Grok or ChatGPT builds all 7 posts around your tracked link automatically.</div>
-          </div>
-          <div class="pn-next-bar"><div><span class="pn-next-label">Next Step</span><span class="pn-next-text">Your Member ID is locked into your link&mdash;share it wherever conversations happen.</span></div><button type="button" class="pn-next-btn" data-go-tab="tab-sharing">Back to Sharing &rarr;</button></div>
-        </div>
+  </details>
 
-        <div class="pn-panel" id="tab-blueprint" role="tabpanel">
-          <div class="pn-card addon-card">
-            <span class="pn-kicker">Optional Partner Add-On</span>
-            <h2>Download Your Own ID-Stamped 16-Page Blueprint PDF</h2>
-            <div class="pn-two-col" style="align-items:start;">
-              <div>
-                <p>Prefer sending the 16-page <em>Household Botanical Blueprint</em> directly to those you know are receptive and would appreciate receiving it as a PDF attachment? Download your personal stamped copy below&mdash;it is the exact same guide with your d&#333;TERRA Member ID stamped onto Page 16 so you still receive 100% of the wholesale sponsorship credit.</p>
-                <a href="https://kalyanima.in/api/blueprint" target="_blank" rel="noopener" class="pn-pdf-btn" id="stampedPdfBtn">Open / Download My Stamped Blueprint PDF &rarr;</a>
-                <div style="margin-top:16px;padding:11px 14px;border-radius:8px;background:rgba(203,178,121,0.10);border:1px solid rgba(203,178,121,0.38);color:#EFE6CF;font-size:13.5px;line-height:1.5;"><strong style="color:#F2CA76;">Verify Your ID#:</strong> Confirm your d&#333;TERRA Member ID appears at the end of the link below (and in the Page 16 footer preview) before downloading&mdash;otherwise enter it under <strong>Start Here</strong> first.</div><div class="pn-pdf-url" id="stampedPdfUrl" style="display:block;margin-top:12px;padding:12px 15px;border-radius:6px;background:rgba(203,178,121,0.12);border:1px solid rgba(203,178,121,0.45);font-family:'JetBrains Mono',monospace;font-size:16.5px;font-weight:700;color:#F2CA76;letter-spacing:0.01em;word-break:break-all;">https://kalyanima.in/api/blueprint?ref=&lt;your ID#&gt;</div>
-              </div>
-              <div style="padding:16px;border-radius:10px;background:rgba(7,12,8,0.55);border:1px solid rgba(203,178,121,0.25);">
-                <div style="font-size:0.75rem;letter-spacing:0.08em;text-transform:uppercase;color:#CBB279;margin-bottom:8px;font-weight:600;">Page 16 Footer Proof Preview</div>
-                <div style="background:#F4EFE4;border-radius:6px;padding:14px 16px 12px;box-shadow:inset 0 1px 3px rgba(0,0,0,0.18);font-family:Helvetica,Arial,sans-serif;">
-                  <div style="height:1px;background:#C8BFA8;margin-bottom:9px;"></div>
-                  <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.74rem;letter-spacing:0.04em;color:#687068;">
-                    <div style="line-height:1.45;"><div>KALYANI BOTANICAL ARCHIVE &bull; KALYANIMA.IN</div><div style="margin-top:2px;"><span id="pdfFooterPreviewId" style="color:#8A6B2F;font-weight:700;background:rgba(203,178,121,0.24);padding:1px 6px;border-radius:3px;">DOCUMENT #: &lt;your ID#&gt;</span></div></div><span style="opacity:0.85;align-self:flex-start;">PAGE 16</span>
-                  </div>
-                </div>
-                <p style="margin:10px 0 0;font-size:0.84rem;line-height:1.52;color:rgba(247,242,231,0.76);">Look at the bottom-left corner of Page 16&mdash;right underneath <strong>KALYANI BOTANICAL ARCHIVE &bull; KALYANIMA.IN</strong>, you will see <strong>DOCUMENT #: &lt;your ID#&gt;</strong> printed in matching muted archival grey so it looks like a catalog code to guests while proving your ID is locked in.</p>
-              </div>
-            </div>
-          </div>
-          <div class="pn-next-bar"><div><span class="pn-next-label">Next Step</span><span class="pn-next-text">Unlock your free <strong>gozhc.com</strong> click tracker in <strong>Link Tracking</strong> (zero affiliate links).</span></div><button type="button" class="pn-next-btn" data-go-tab="tab-resources">Go to Link Tracking &rarr;</button></div>
+  <details class="extra">
+    <summary>Your ID-stamped Blueprint PDF</summary>
+    <div class="extra-body">
+      <p>If you would rather send the 16-page Household Botanical Blueprint as a file, download your copy. Your Member ID is stamped on page 16, so you still receive the credit.</p>
+      <a href="https://kalyanima.in/api/blueprint" target="_blank" rel="noopener" class="pdf-btn" id="stampedPdfBtn">Open / Download My Stamped Blueprint PDF &rarr;</a>
+      <span class="pdf-url" id="stampedPdfUrl">https://kalyanima.in/api/blueprint?ref=&lt;your ID#&gt;</span>
+      <div class="pdf-preview">
+        <div class="doc">KALYANI BOTANICAL ARCHIVE &bull; KALYANIMA.IN</div>
+        <div style="margin-top:6px;display:flex;justify-content:space-between;gap:8px;">
+          <span id="pdfFooterPreviewId">DOCUMENT #: &lt;your ID#&gt;</span>
+          <span style="opacity:.75;">PAGE 16</span>
         </div>
-      </section>
+      </div>
+      <p style="margin-top:12px;font-size:15px;color:var(--text-muted);">On the bottom left of page 16, under the archive line, you will see your ID printed as a document number.</p>
     </div>
+  </details>
+
+  <div class="more-links">
+    <p>Want to see which posts bring visitors? There is a short guide on the <a href="/tracking">tracking page</a>.</p>
+    <p>How Power of 3 works, and how you earn, is on <a href="/how-you-earn">its own page</a>.</p>
+    <p class="disclosure-note">d&#333;TERRA Opportunity &amp; Earnings Disclosure: Individual results vary; no income is guaranteed. See <a href="https://www.doterra.com" target="_blank" rel="noopener">doterra.com</a>.</p>
   </div>
+</main>
+<footer>&copy; 2026 Kalyani Ma &bull; Field Formulary &amp; Botanical Archive</footer>
 </div>
 
-<footer>
-  &copy; 2026 Kalyani Ma &bull; Field Formulary &amp; Botanical Archive
-</footer>
-
-</div>
-
+<script src="/js/partner-gate.js"></script>
 <script>
-(function() {
-  const UNLOCK_KEY = "km_partner_unlocked";
-  const VERIFIED_ID_KEY = "km_verified_member_id";
-  const overlay = document.getElementById("partnerGateOverlay");
-  const content = document.getElementById("protectedPortalContent");
-  const form = document.getElementById("partnerGateForm");
-  const idInput = document.getElementById("gateMemberId");
-  const emailInput = document.getElementById("gateEmail");
-    const errorEl = document.getElementById("partnerGateError");
-  const submit = form.querySelector("button[type='submit']");
-
-  const DUMMY_IDS = new Set([
-    "12345","123456","1234567","12345678","54321","654321","7654321","87654321"
-  ]);
-
-  function showError(message) {
-    errorEl.textContent = message;
-    errorEl.hidden = !message;
-  }
-
-  function applyVerifiedMemberId(mid) {
-    if (!mid) return;
-    const portalIdInput = document.getElementById("memberId");
-    if (portalIdInput) {
-      portalIdInput.value = mid;
-      portalIdInput.dispatchEvent(new Event("input", { bubbles: true }));
-    }
-  }
-
-  function unlock(mid) {
-    try {
-      localStorage.setItem(UNLOCK_KEY, "1");
-      if (mid) localStorage.setItem(VERIFIED_ID_KEY, mid);
-    } catch (e) {}
-    overlay.hidden = true;
-    content.hidden = false;
-    showError("");
-    const savedId = mid || (function() { try { return localStorage.getItem(VERIFIED_ID_KEY) || ""; } catch (e) { return ""; } })();
-    if (savedId) {
-      setTimeout(function() { applyVerifiedMemberId(savedId); }, 0);
-    }
-  }
-
-  try {
-    if (localStorage.getItem(UNLOCK_KEY) === "1") unlock("");
-  } catch (e) {}
-
-  form.addEventListener("submit", async function(event) {
-    event.preventDefault();
-    showError("");
-
-    const rawId = idInput.value.trim();
-    const email = emailInput.value.trim();
-        const isCodeAttempt = /^[A-Za-z]/.test(rawId);
-
-    if (!isCodeAttempt) {
-      if (!/^[0-9]{5,9}$/.test(rawId) || /^(\d)\1+$/.test(rawId) || DUMMY_IDS.has(rawId)) {
-        showError("Verification failed: Please enter a valid 5–9 digit dōTERRA Wellness Advocate ID.");
-        idInput.focus();
-        return;
-      }
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
-        showError("Verification failed: Please enter the exact email address on file with dōTERRA.");
-        emailInput.focus();
-        return;
-      }
-    }
-
-    let sponsorRef = "";
-    try { sponsorRef = localStorage.getItem("km_ref") || ""; } catch (e) {}
-
-    submit.disabled = true;
-    const origText = submit.textContent;
-    submit.textContent = "Verifying Advocate Record...";
-
-    try {
-      const response = await fetch("/api/partner-auth", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({
-          memberId: rawId,
-          passcode: rawId,
-          email: email,
-          sponsorRef: sponsorRef
-        }),
-      });
-      const data = await response.json().catch(function() { return {}; });
-      if (response.ok && data.ok === true) {
-        const confirmedId = data.memberId || (!isCodeAttempt ? rawId : "");
-        idInput.value = "";
-        emailInput.value = "";
-        unlock(confirmedId);
-        return;
-      }
-      showError(data.error || "Unable to verify Member ID against active advocate records.");
-    } catch (e) {
-      showError("Could not reach the verification server. Please try again.");
-    } finally {
-      submit.disabled = false;
-      submit.textContent = origText;
-    }
-  });
-})();
-</script>
-
-<script>
-(function() {
+(function(){
   const input = document.getElementById("memberId");
   const funnelEl = document.getElementById("funnelUrl");
   const copyBtn = document.getElementById("copyBtn");
-
-  localStorage.removeItem("km_partner_id");
-
-  function updateLink() {
-    const clean = input.value.replace(/[^0-9]/g, "").slice(0, 10);
-    if (input.value !== clean) input.value = clean;
-    if (clean) {
-      funnelEl.textContent = "https://kalyanima.in/?ref=" + clean;
-      const bpPrevEl = document.getElementById("stampedPdfUrl"); if (bpPrevEl) bpPrevEl.textContent = "https://kalyanima.in/api/blueprint?ref=" + clean;
-      funnelEl.classList.remove("is-placeholder");
-    } else {
-      funnelEl.textContent = "https://kalyanima.in/?ref=<your ID#>";
-      const bpPrevEl = document.getElementById("stampedPdfUrl"); if (bpPrevEl) bpPrevEl.textContent = "https://kalyanima.in/api/blueprint?ref=<your ID#>";
-      funnelEl.classList.add("is-placeholder");
-    }
-  }
-
-  function showCopied() {
-    const orig = copyBtn.textContent;
-    copyBtn.textContent = "Copied!";
-    copyBtn.classList.add("copied");
-    setTimeout(function() {
-      copyBtn.textContent = orig;
-      copyBtn.classList.remove("copied");
-    }, 1800);
-  }
-
-  function fallbackCopy(text) {
-    const ta = document.createElement("textarea");
-    ta.value = text;
-    ta.style.position = "fixed";
-    ta.style.opacity = "0";
-    document.body.appendChild(ta);
-    ta.select();
-    try { document.execCommand("copy"); showCopied(); } catch (e) {}
-    document.body.removeChild(ta);
-  }
-
-  input.addEventListener("input", updateLink);
-  updateLink();
-
-  copyBtn.addEventListener("click", function() {
-    const text = funnelEl.textContent.trim();
-    if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(text).then(showCopied).catch(function() {
-        fallbackCopy(text);
-      });
-    } else {
-      fallbackCopy(text);
-    }
-  });
-})();
-</script>
-<script>
-(function(){
-  const inp = document.getElementById("memberId"), btn = document.getElementById("stampedPdfBtn");
-  function fixPdf() {
-    const id = inp ? inp.value.replace(/[^0-9]/g, "").slice(0, 10) : "";
-    if (btn) btn.href = id ? ("https://kalyanima.in/api/blueprint?ref=" + id) : "https://kalyanima.in/api/blueprint";
-  }
-  if (inp) { inp.addEventListener("input", fixPdf); fixPdf(); }
-  if (btn) { btn.addEventListener("click", fixPdf); }
-})();
-</script>
-<script>
-(function(){
-  
-  const tabAudioMap = {
-    "tab-house": { meta: "How the Autonomous House Works", src: "https://kalyani-assets.b-cdn.net/partner-welcome-audio-v2.mp3" },
-    "tab-power3": { meta: "Power of 3: How You Earn (USD & INR)", src: "https://kalyani-assets.b-cdn.net/partner-power-of-3-v3.mp3" },
-    "tab-sharing": { meta: "Sharing Without Selling", src: "https://kalyani-assets.b-cdn.net/partner-sharing-audio.mp3" },
-    "tab-resources": { meta: "Free Tools, Zero Catches", src: "https://kalyani-assets.b-cdn.net/tracking-audio.mp3" },
-    "tab-blueprint": { meta: "Your Personal Stamped Blueprint", src: "https://kalyani-assets.b-cdn.net/partner-pdf-audio.mp3" }
-  };
-  const topBox = document.getElementById("pn-top-audio");
-  const topMeta = topBox ? topBox.querySelector(".pn-audio-meta") : null;
-  const topAudio = topBox ? topBox.querySelector("audio") : null;
-  function syncTabAudio(tabId) {
-    if (!topAudio || !tabAudioMap[tabId]) return;
-    topAudio.pause();
-    if (topMeta) topMeta.textContent = tabAudioMap[tabId].meta;
-    const sourceEl = topAudio.querySelector("source");
-    if (sourceEl && sourceEl.getAttribute("src") !== tabAudioMap[tabId].src) {
-      sourceEl.setAttribute("src", tabAudioMap[tabId].src);
-      topAudio.load();
-    }
-  }
-
-  const tabs=document.querySelectorAll(".pn-tab"),panels=document.querySelectorAll(".pn-panel");
-  tabs.forEach(tab=>{tab.addEventListener("click",()=>{document.querySelectorAll("audio").forEach(a=>{try{a.pause();}catch(e){}});tabs.forEach(t=>{t.classList.remove("active");t.setAttribute("aria-selected","false");});panels.forEach(p=>p.classList.remove("active"));tab.classList.add("active");tab.setAttribute("aria-selected","true");const tid=tab.getAttribute("data-tab");const target=document.getElementById(tid);if(target)target.classList.add("active");});});
-const inp=document.getElementById("memberId"),pBtn=document.getElementById("stampedPdfBtn"),bpPrevEl=document.getElementById("blueprintPreviewUrl"),footerPrevEl=document.getElementById("pdfFooterPreviewId");
-  const list=[
-    {el:document.getElementById("sc1"),t:"Hey—have you ever turned an essential oil bottle around and checked what’s actually inside? I came across this botanical archive that breaks down the lab math and the 10-second bottle check before you buy another drop: "},
-    {el:document.getElementById("sc2"),t:"Most store-bought “essential oils” are diluted with up to 76% mineral oil or synthetic fragrance—and almost nobody checks the bottom of the glass. This free 16-page botanical blueprint shows the exact 5-second label audit and batch check our elders used: "},
-    {el:document.getElementById("sc3"),t:"No hype. No bias. Just facts. Get the free 16-page Household Botanical Blueprint → "}
+  const pBtn = document.getElementById("stampedPdfBtn");
+  const bpPrevEl = document.getElementById("stampedPdfUrl");
+  const footerPrevEl = document.getElementById("pdfFooterPreviewId");
+  const notes = [
+    {el:document.getElementById("sc1"), t:"Hey—have you ever turned an essential oil bottle around and checked what’s actually inside? I came across this botanical archive that breaks down the lab math and the 10-second bottle check before you buy another drop: "},
+    {el:document.getElementById("sc2"), t:"Most store-bought “essential oils” are diluted with up to 76% mineral oil or synthetic fragrance—and almost nobody checks the bottom of the glass. This free 16-page botanical blueprint shows the exact 5-second label audit and batch check our elders used: "},
+    {el:document.getElementById("sc3"), t:"No hype. No bias. Just facts. Get the free 16-page Household Botanical Blueprint → "}
   ];
-  function syncAll(){
-    const id=inp?inp.value.replace(/[^0-9]/g,"").slice(0,10):"";
-    const u=id?"https://kalyanima.in/?ref="+id:"https://kalyanima.in/?ref=<your ID#>";
-    const pdf=id?"https://kalyanima.in/api/blueprint?ref="+id:"https://kalyanima.in/api/blueprint";
-    list.forEach(x=>{if(x.el)x.el.textContent=x.t+u;});
-    if(pBtn)pBtn.href=pdf;
-    if(bpPrevEl)bpPrevEl.textContent=id?pdf:"https://kalyanima.in/api/blueprint?ref=<your ID#>";
-    if(footerPrevEl)footerPrevEl.textContent=id?"• "+id:"DOCUMENT #: <your ID#>";
+  const VERIFIED_ID_KEY = "km_verified_member_id";
+  try { localStorage.removeItem("km_partner_id"); } catch (e) {}
+
+  function readSavedId(){
+    try { return (localStorage.getItem(VERIFIED_ID_KEY) || "").replace(/[^0-9]/g, "").slice(0, 10); }
+    catch (e) { return ""; }
   }
-  if(inp){inp.addEventListener("input",syncAll);syncAll();}
-  if(pBtn){pBtn.addEventListener("click",function(){const id=inp?inp.value.replace(/[^0-9]/g,"").slice(0,10):"";this.href=id?"https://kalyanima.in/api/blueprint?ref="+id:"https://kalyanima.in/api/blueprint";});}
-  document.querySelectorAll("[data-go-tab]").forEach(b=>{b.addEventListener("click",()=>{const t=document.querySelector('.pn-tab[data-tab="'+b.getAttribute("data-go-tab")+'"]');if(t){t.click();t.scrollIntoView({behavior:"smooth",block:"nearest"});}});});
-  document.querySelectorAll("[data-copy-target]").forEach(btn=>{btn.addEventListener("click",()=>{const el=document.getElementById(btn.getAttribute("data-copy-target"));if(!el)return;navigator.clipboard.writeText(el.textContent).then(()=>{const o=btn.textContent;btn.textContent="Copied!";setTimeout(()=>btn.textContent=o,1800);});});});
-})();
-</script><script>
-(function(){
-  const inp=document.getElementById("memberId"),shortEl=document.getElementById("aiCustomShortLink"),linkEl=document.getElementById("aiPromptLinkLine"),promptEl=document.getElementById("aiPrompt"),grokBtn=document.getElementById("openGrokBtn"),gptBtn=document.getElementById("openChatgptBtn");
-  const PROMPT_PREFIX="Act as a calm, grounded household researcher sharing educational tips about essential oil label transparency. Write 7 short, non-pushy social media posts and photo captions teaching readers how to turn an essential oil bottle around, look for the Latin botanical species name, check the bottom of the glass for a lot number and expiration date, and watch out for mineral oil or synthetic fragrance fillers. Never make medical claims, never use hype or sales pressure, and invite curious readers to read the free 16-page Household Botanical Blueprint at: ";
-  function customShareUrl(raw){
-    const trimmed=String(raw||"").trim();
-    if(!trimmed)return "";
-    let candidate=trimmed;
-    if(/^gozhc\.com\/\S+$/i.test(candidate))candidate="https://"+candidate;
-    if(!/^https:\/\/\S+$/i.test(candidate))return "";
-    try{
-      const url=new URL(candidate);
-      if(url.protocol!=="https:"||!url.hostname)return "";
-      return url.href;
-    }catch(e){
-      return "";
+  function writeSavedId(id){
+    try {
+      if (id) localStorage.setItem(VERIFIED_ID_KEY, id);
+      else localStorage.removeItem(VERIFIED_ID_KEY);
+    } catch (e) {}
+  }
+  const savedId = readSavedId();
+  if (input && savedId && !input.value) input.value = savedId;
+
+  function shareUrl(id){ return id ? "https://kalyanima.in/?ref=" + id : "https://kalyanima.in/?ref=<your ID#>"; }
+  function pdfUrl(id){ return id ? "https://kalyanima.in/api/blueprint?ref=" + id : "https://kalyanima.in/api/blueprint"; }
+  function cleanId(){ return input ? input.value.replace(/[^0-9]/g, "").slice(0, 10) : ""; }
+
+  function updateLink(){
+    const clean = cleanId();
+    if (input && input.value !== clean) input.value = clean;
+    writeSavedId(clean);
+    if (funnelEl) {
+      funnelEl.textContent = shareUrl(clean);
+      funnelEl.classList.toggle("is-placeholder", !clean);
     }
+    notes.forEach(function(x){ if (x.el) x.el.textContent = x.t + shareUrl(clean); });
+    if (pBtn) pBtn.href = pdfUrl(clean);
+    if (bpPrevEl) bpPrevEl.textContent = clean ? pdfUrl(clean) : "https://kalyanima.in/api/blueprint?ref=<your ID#>";
+    if (footerPrevEl) footerPrevEl.textContent = clean ? "DOCUMENT #: " + clean : "DOCUMENT #: <your ID#>";
   }
-  function kalyaniShareUrl(){
-    const id=inp?inp.value.replace(/[^0-9]/g,""):"";
-    return id?"https://kalyanima.in/?ref="+id:"https://kalyanima.in/?ref=<your ID#>";
-  }
-  function syncAi(){
-    const share=customShareUrl(shortEl?shortEl.value:"")||kalyaniShareUrl();
-    if(promptEl)promptEl.textContent=PROMPT_PREFIX+share;
-    if(linkEl)linkEl.textContent=share;
-    const txt=(promptEl?promptEl.textContent.trim():"")+"\n\n"+(linkEl?linkEl.textContent.trim():"");
-    const q=encodeURIComponent(txt);
-    if(grokBtn)grokBtn.href="https://grok.com/?q="+q;
-    if(gptBtn)gptBtn.href="https://chatgpt.com/?q="+q;
-  }
-  function watch(el){
-    if(!el)return;
-    el.addEventListener("input",syncAi);
-    el.addEventListener("change",syncAi);
-  }
-  watch(inp);
-  watch(shortEl);
-  syncAi();
-})();
-</script>
-<script>
-(function(){
-  var btn = document.getElementById("copyGozhcCodeBtn");
-  if (!btn) return;
-  var CODE = "KALYANI-JGHW-G7GF";
-  var label = "Copy Code";
-  var timer = null;
-  function showCopied() {
+
+  function showCopied(btn, orig){
     btn.textContent = "Copied!";
-    if (timer) clearTimeout(timer);
-    timer = setTimeout(function() { btn.textContent = label; }, 1800);
+    btn.classList.add("copied");
+    setTimeout(function(){ btn.textContent = orig; btn.classList.remove("copied"); }, 1800);
   }
-  function fallbackCopy(text) {
-    var ta = document.createElement("textarea");
+  function fallbackCopy(text){
+    const ta = document.createElement("textarea");
     ta.value = text;
     ta.setAttribute("readonly", "");
     ta.style.position = "fixed";
@@ -1156,172 +211,92 @@ const inp=document.getElementById("memberId"),pBtn=document.getElementById("stam
     document.body.removeChild(ta);
     return ok;
   }
-  btn.addEventListener("click", function() {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(CODE).then(showCopied).catch(function() {
-        if (fallbackCopy(CODE)) showCopied();
+  function copyText(text, btn, orig){
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function(){ showCopied(btn, orig); }).catch(function(){
+        if (fallbackCopy(text)) showCopied(btn, orig);
       });
-    } else if (fallbackCopy(CODE)) {
-      showCopied();
-    }
+    } else if (fallbackCopy(text)) showCopied(btn, orig);
+  }
+
+  if (input) input.addEventListener("input", updateLink);
+  updateLink();
+  if (copyBtn) copyBtn.addEventListener("click", function(){
+    copyText(funnelEl.textContent.trim(), copyBtn, "Copy Link");
   });
+  if (pBtn) pBtn.addEventListener("click", function(){ this.href = pdfUrl(cleanId()); });
+
+  document.querySelectorAll("[data-copy-target]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      const el = document.getElementById(btn.getAttribute("data-copy-target"));
+      if (!el) return;
+      const orig = btn.getAttribute("data-copy-label") || btn.textContent;
+      btn.setAttribute("data-copy-label", orig);
+      copyText(el.textContent.trim(), btn, orig);
+    });
+  });
+
+  const shortEl = document.getElementById("aiCustomShortLink");
+  const linkEl = document.getElementById("aiPromptLinkLine");
+  const promptEl = document.getElementById("aiPrompt");
+  const grokBtn = document.getElementById("openGrokBtn");
+  const gptBtn = document.getElementById("openChatgptBtn");
+  const PROMPT_PREFIX = "Act as a calm, grounded household researcher sharing educational tips about essential oil label transparency. Write 7 short, non-pushy social media posts and photo captions teaching readers how to turn an essential oil bottle around, look for the Latin botanical species name, check the bottom of the glass for a lot number and expiration date, and watch out for mineral oil or synthetic fragrance fillers. Never make medical claims, never use hype or sales pressure, and invite curious readers to read the free 16-page Household Botanical Blueprint at: ";
+  function customShareUrl(raw){
+    const trimmed = String(raw || "").trim();
+    if (!trimmed) return "";
+    let candidate = trimmed;
+    if (/^gozhc\.com\/\S+$/i.test(candidate)) candidate = "https://" + candidate;
+    if (!/^https:\/\/\S+$/i.test(candidate)) return "";
+    try {
+      const url = new URL(candidate);
+      if (url.protocol !== "https:" || !url.hostname) return "";
+      return url.href;
+    } catch (e) { return ""; }
+  }
+  function syncAi(){
+    const share = customShareUrl(shortEl ? shortEl.value : "") || shareUrl(cleanId());
+    if (promptEl) promptEl.textContent = PROMPT_PREFIX + share;
+    if (linkEl) linkEl.textContent = share;
+    const txt = (promptEl ? promptEl.textContent.trim() : "") + "\n\n" + (linkEl ? linkEl.textContent.trim() : "");
+    const q = encodeURIComponent(txt);
+    if (grokBtn) grokBtn.href = "https://grok.com/?q=" + q;
+    if (gptBtn) gptBtn.href = "https://chatgpt.com/?q=" + q;
+  }
+  function watch(el){
+    if (!el) return;
+    el.addEventListener("input", syncAi);
+    el.addEventListener("change", syncAi);
+  }
+  watch(input);
+  watch(shortEl);
+  syncAi();
+
+  if (location.hash === "#writing-posts") {
+    const box = document.getElementById("writing-posts");
+    if (box) box.open = true;
+  }
 })();
 </script>
 <script>
-document.addEventListener("click",function(e){const b=e.target.closest(".pn-tab,[data-go-tab]");if(!b)return;const id=b.getAttribute("data-tab")||b.getAttribute("data-go-tab");const m={"tab-house":["Kalyani’s First Message","How the Autonomous House Works","partner-welcome-audio-v2.mp3"],"tab-power3":["Power of 3","How You Earn (USD & INR)","partner-power-of-3-v3.mp3"],"tab-sharing":["Sharing","Sharing Without Selling","partner-sharing-audio.mp3"],"tab-blueprint":["Stamped Blueprint","Your Personal Stamped Blueprint","partner-pdf-audio.mp3"],"tab-resources":["Link Tracking","How They Found You","tracking-audio.mp3"]};const x=document.getElementById("pn-top-audio");if(!x||!m[id])return;const a=x.querySelector("audio"),t=x.querySelector(".pn-audio-title"),d=x.querySelector(".pn-audio-meta"),s=a&&a.querySelector("source"),u="https://kalyani-assets.b-cdn.net/"+m[id][2];if(a)a.pause();if(t)t.textContent=m[id][0];if(d)d.textContent=m[id][1];if(s&&s.getAttribute("src")!==u){s.setAttribute("src",u);a.src=u;a.load();}},true);
+document.getElementById("partnerLogoutBtn").addEventListener("click", function(){
+  try {
+    localStorage.removeItem("km_partner_unlocked");
+    localStorage.removeItem("km_verified_member_id");
+  } catch (e) {}
+  var m = document.getElementById("memberId");
+  if (m) {
+    m.value = "";
+    m.dispatchEvent(new Event("input", { bubbles: true }));
+  }
+  var shortEl = document.getElementById("aiCustomShortLink");
+  if (shortEl) {
+    shortEl.value = "";
+    shortEl.dispatchEvent(new Event("input", { bubbles: true }));
+  }
+  document.getElementById("protectedPortalContent").hidden = true;
+  document.getElementById("partnerGateOverlay").hidden = false;
+});
 </script>
-
-<script>
-(function(){
-  const pages = [
-    {
-      kicker: "Page 1 of 6 • Getting Started",
-      title: "Copy Your Kalyani Partner Invite Code",
-      img: "assets/gozhc-manual/step-1.webp",
-      alt: "Step 1: Copy Code and Open gozhc.com",
-      text: "Scroll just below the quick-link examples in the Kalyani Partner Invite Code box in the <strong>Link Tracking</strong> tab and tap <strong>Copy Code</strong> next to your Kalyani Partner Invite Code—this unlocks your gozhc.com account completely free. Next, tap <strong>Open gozhc.com ↗</strong> to open the tracker in a second tab beside this guide.",
-      tip: "<strong>Calm pace:</strong> Keep this manual open in one tab and gozhc.com in the next so you can flip pages at your own speed."
-    },
-    {
-      kicker: "Page 2 of 6 • Free Account Registration",
-      title: "Join With Your Partner Code",
-      img: "assets/gozhc-manual/step-2.webp",
-      alt: "Step 2: Fill out the Join gozhc.com registration form",
-      text: "On gozhc.com, tap <strong>Join with your partner code</strong> (your partner code is below). Paste your invite code into the top box, fill in your name, your email address, and a password (at least 10 characters), then tap <strong>Create my account</strong>.",
-      tip: "<strong>Note:</strong> Capital letters do not matter for the partner invite code."
-    },
-    {
-      kicker: "Page 3 of 6 • Email Confirmation",
-      title: "Verify Your Email Address Within 24 Hours",
-      img: "assets/gozhc-manual/step-3.webp",
-      alt: "Step 3: Check your email confirmation screen",
-      text: "As soon as you submit the sign-up form, you will see the <strong>Check your email</strong> screen. Open your inbox—and check your spam or promotions folder just in case—open the confirmation message from gozhc.com, and click the verification link inside within 24 hours. Once verified, sign in to open your dashboard.",
-      tip: "<strong>Didn’t see it?</strong> You can tap <em>Send it again</em> right on that confirmation screen."
-    },
-    {
-      kicker: "Page 4 of 6 • Creating Tracked Links",
-      title: "Enter Your Member ID & Create Your Short Link",
-      img: "assets/gozhc-manual/step-4.webp",
-      alt: "Step 4: Make a new short/tracking link in My links",
-      text: "Inside your <strong>My links</strong> dashboard, enter your dōTERRA Member ID in the top box (so your link routes to <code>kalyanima.in/?ref=yourID</code>). Add an optional custom ending—such as <strong>fb5</strong> or <strong>tk1</strong>—give the link a clear name like <strong>Facebook Profile</strong>, and tap <strong>Make my short link</strong>.",
-      tip: "<strong>Locked attribution:</strong> Once created, where a link goes is locked so your Member ID stays protected."
-    },
-    {
-      kicker: "Page 5 of 6 • Live Link & Click Analytics",
-      title: "Copy Your Link & View Real-Time Click Stats",
-      img: "assets/gozhc-manual/step-5.webp",
-      alt: "Step 5: Live short link, Copy link button, and click analytics",
-      text: "Your live short link (such as <strong>gozhc.com/fb5</strong>) opens immediately with a one-tap <strong>Copy link</strong> button. Filter clicks by <strong>Today, 7 days, 30 days, or All time</strong>, and see daily charts alongside where people clicked from, their countries, and their devices.",
-      tip: "<strong>Clean numbers:</strong> gozhc.com counts real human visits only—never link previews, bots, or visitor IP addresses."
-    },
-    {
-      kicker: "Page 6 of 6 • Link Notes & Printable QR Codes",
-      title: "Save Post Notes & Download Your QR Code",
-      img: "assets/gozhc-manual/step-6.webp",
-      alt: "Step 6: Link notes, Save changes, and PNG/SVG QR code download",
-      text: "Scroll down on your link page to jot down where and when you posted inside <strong>Link notes</strong> and tap <strong>Save changes</strong>. On the right, download your instant <strong>QR code</strong> as a <strong>PNG</strong> or <strong>SVG</strong> for printed cards, flyers, or table displays—every scan counts as a tracked click.",
-      tip: "<strong>Kalyani’s Folder Habit:</strong> Keep a dedicated <em>Kalyani Ma Asset Folder</em> on your computer or phone with your short links, QR codes, and stamped Blueprint PDF in one calm home base."
-    }
-  ];
-
-  (function(){const b=document.getElementById("power3ManualBook");if(!b)return;const s=b.querySelectorAll("[data-p3-slide]"),n=b.querySelectorAll("[data-p3-idx]"),c=document.getElementById("p3PageCount"),p=document.getElementById("p3PrevBtn"),x=document.getElementById("p3NextBtn");let u=0;function g(i){u=Math.max(0,Math.min(s.length-1,i));s.forEach((e,k)=>e.classList.toggle("active",k===u));n.forEach((e,k)=>e.classList.toggle("active",k===u));if(c)c.textContent="Page "+(u+1)+" / "+s.length;if(p)p.disabled=u===0;if(x)x.disabled=u===s.length-1;}n.forEach(e=>e.addEventListener("click",()=>g(+e.getAttribute("data-p3-idx"))));if(p)p.addEventListener("click",()=>g(u-1));if(x)x.addEventListener("click",()=>g(u+1));})();
-const book = document.getElementById("gozhcManualBook");
-  if (!book) return;
-  const stage = document.getElementById("pnFbStage");
-  const imgEl = document.getElementById("pnFbImg");
-  const kickerEl = document.getElementById("pnFbKicker");
-  const titleEl = document.getElementById("pnFbTitle");
-  const textEl = document.getElementById("pnFbText");
-  const tipEl = document.getElementById("pnFbTip");
-  const prevBtn = document.getElementById("pnFbPrev");
-  const nextBtn = document.getElementById("pnFbNext");
-  const counterEl = document.getElementById("pnFbCounter");
-  const dotsWrap = document.getElementById("pnFbDots");
-  const screenEl = document.getElementById("pnFbScreen");
-  const modalEl = document.getElementById("pnFbModal");
-  const modalImg = document.getElementById("pnFbModalImg");
-  const modalClose = document.getElementById("pnFbModalClose");
-  if (screenEl && imgEl) {
-    screenEl.addEventListener("mousemove", (e) => {
-      const r = screenEl.getBoundingClientRect();
-      const x = ((e.clientX - r.left) / r.width) * 100;
-      const y = ((e.clientY - r.top) / r.height) * 100;
-      imgEl.style.transformOrigin = x + "% " + y + "%";
-      screenEl.classList.add("is-zooming");
-    });
-    screenEl.addEventListener("mouseleave", () => {
-      screenEl.classList.remove("is-zooming");
-      imgEl.style.transformOrigin = "center center";
-    });
-  }
-  if (screenEl && modalEl && modalImg) {
-    screenEl.addEventListener("click", (e) => {
-      e.stopPropagation();
-      modalImg.src = imgEl.currentSrc || imgEl.src;
-      modalImg.alt = imgEl.alt;
-      modalEl.classList.add("open");
-    });
-    modalEl.addEventListener("click", (e) => { if (e.target === modalEl || e.target === modalClose) modalEl.classList.remove("open"); });
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape") modalEl.classList.remove("open"); });
-  }
-
-  let idx = 0;
-
-  pages.forEach((_, i) => {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = "pn-fb-dot" + (i === 0 ? " active" : "");
-    b.textContent = String(i + 1);
-    b.setAttribute("aria-label", "Go to page " + (i + 1));
-    b.addEventListener("click", () => goTo(i));
-    dotsWrap.appendChild(b);
-  });
-
-  function goTo(nextIdx) {
-    if (nextIdx < 0 || nextIdx >= pages.length || nextIdx === idx) return;
-    const dir = nextIdx > idx ? "turning-next" : "turning-prev";
-    stage.classList.add(dir);
-    setTimeout(() => {
-      idx = nextIdx;
-      const p = pages[idx];
-      imgEl.src = p.img;
-      imgEl.alt = p.alt;
-      kickerEl.textContent = p.kicker;
-      titleEl.textContent = p.title;
-      textEl.innerHTML = p.text;
-      tipEl.innerHTML = p.tip;
-      counterEl.textContent = "Page " + (idx + 1) + " / " + pages.length;
-      prevBtn.disabled = idx === 0;
-      nextBtn.disabled = idx === pages.length - 1;
-      nextBtn.textContent = idx === pages.length - 1 ? "Manual Complete ✓" : "Next Page →";
-      Array.from(dotsWrap.children).forEach((d, i) => d.classList.toggle("active", i === idx));
-      stage.classList.remove(dir);
-    }, 170);
-  }
-
-  prevBtn.addEventListener("click", () => goTo(idx - 1));
-  nextBtn.addEventListener("click", () => goTo(idx + 1));
-
-  book.addEventListener("keydown", (e) => {
-    if (e.key === "ArrowRight") { e.preventDefault(); goTo(idx + 1); }
-    if (e.key === "ArrowLeft") { e.preventDefault(); goTo(idx - 1); }
-  });
-
-  let touchX = null;
-  stage.addEventListener("touchstart", (e) => { touchX = e.changedTouches[0].clientX; }, { passive: true });
-  stage.addEventListener("touchend", (e) => {
-    if (touchX === null) return;
-    const dx = e.changedTouches[0].clientX - touchX;
-    touchX = null;
-    if (Math.abs(dx) > 42) goTo(dx < 0 ? idx + 1 : idx - 1);
-  }, { passive: true });
-})();
-</script>
-
-<div class="pn-fb-modal" id="pnFbModal" role="dialog" aria-modal="true" aria-label="Expanded manual slide">
-  <button type="button" class="pn-fb-modal-close" id="pnFbModalClose">&times; Close</button>
-  <img id="pnFbModalImg" src="" alt="Expanded manual screenshot">
-</div>
-<script>document.addEventListener("DOMContentLoaded",()=>{const sc=document.getElementById("pnFbScreen"),im=document.getElementById("pnFbImg"),mo=document.getElementById("pnFbModal"),mi=document.getElementById("pnFbModalImg"),cl=document.getElementById("pnFbModalClose");if(!sc||!im)return;sc.addEventListener("mousemove",e=>{const r=sc.getBoundingClientRect();im.style.transformOrigin=`${((e.clientX-r.left)/r.width)*100}% ${((e.clientY-r.top)/r.height)*100}%`;sc.classList.add("is-zooming");});sc.addEventListener("mouseleave",()=>{sc.classList.remove("is-zooming");im.style.transformOrigin="center center";});if(mo&&mi){sc.addEventListener("click",()=>{mi.src=im.currentSrc||im.src;mi.alt=im.alt;mo.classList.add("open");});mo.addEventListener("click",e=>{if(e.target===mo||e.target===cl)mo.classList.remove("open");});document.addEventListener("keydown",e=>{if(e.key==="Escape")mo.classList.remove("open");});}});</script>
-<script>document.getElementById("partnerLogoutBtn").onclick=function(){try{localStorage.removeItem("km_partner_unlocked");localStorage.removeItem("km_verified_member_id");}catch(e){}var m=document.getElementById("memberId");if(m){m.value="";m.dispatchEvent(new Event("input",{bubbles:true}));}document.getElementById("protectedPortalContent").hidden=true;document.getElementById("partnerGateOverlay").hidden=false;};</script></body>
+</body>
 </html>

@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Tracking | Kalyani Ma</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/partners.css">
+<script async defer src="https://app.visitortracking.com/assets/js/tracer.js"></script>
+<script>
+function init_tracer() {
+  var tracer = new Tracer({
+    websiteId: "78cc0d18-372f-40b6-b6fa-889ec3d10d2c",
+    async: true,
+    debug: false
+  });
+}
+</script>
+</head>
+<body>
+
+<div id="partnerGateOverlay" role="dialog" aria-modal="true" aria-labelledby="partnerGateTitle">
+  <form class="gate-card" id="partnerGateForm" novalidate>
+    <div class="gate-seal" aria-hidden="true">KM</div>
+    <h2 id="partnerGateTitle">Keeper's Private Room — Partner Verification &amp; Sign-In</h2>
+    <p class="gate-sub">Enter your d&#333;TERRA advocate details below to verify downline status and unlock the Partner Operations workspace.</p>
+    <div class="gate-field">
+      <label class="gate-label" for="gateMemberId">d&#333;TERRA Member ID</label>
+      <input id="gateMemberId" name="memberId" type="text" placeholder="e.g. 44405" autocomplete="off" required>
+    </div>
+    <div class="gate-field">
+      <label class="gate-label" for="gateEmail">d&#333;TERRA Enrollment Email</label>
+      <input id="gateEmail" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+    </div>
+    <button class="gate-submit" type="submit">Verify &amp; Enter Portal</button>
+    <p id="partnerGateError" role="alert" hidden></p>
+    <p class="gate-note">All entries are audited against active organization genealogy records.</p>
+  </form>
+</div>
+
+<div id="protectedPortalContent" hidden>
+<nav class="top-nav">
+  <div class="nav-wrap">
+    <a class="brand" href="/partners">
+      <span class="seal">KM</span>
+      <span class="brand-text">Kalyani Ma</span>
+    </a>
+    <div class="nav-right">
+      <a class="back-link" href="/partners">&larr; Your link</a>
+    </div>
+  </div>
+</nav>
+<main>
+  <article class="track-page">
+    <h1 class="subpage-title">See which posts bring visitors</h1>
+    <p class="subpage-lead">This is optional. If you want to see which places actually bring visitors, you can create up to 30 free short links at gozhc.com, all pointing to your same Kalyani URL. Nobody here earns a side commission from this tool.</p>
+    <p class="your-link-chip is-placeholder" id="yourKalyaniLink">Your Kalyani link will appear here once you enter your Member ID on the main page.</p>
+    <p>On gozhc.com, choose <strong>Join with a code</strong> and paste this invite code to open your free account:</p>
+    <div class="invite-row">
+      <span class="invite-code" id="gozhcInviteCode">KALYANI-JGHW-G7GF</span>
+      <button type="button" class="mini-btn" id="copyGozhcCodeBtn">Copy Code</button>
+      <a href="https://gozhc.com" target="_blank" rel="noopener" class="mini-btn">Open gozhc.com &rarr;</a>
+    </div>
+    <p class="ai-help">Once you have a short link, go back to <a href="/partners#writing-posts">your link</a> and paste it into the tracking-link box under <em>A helper for writing posts</em>.</p>
+
+    <div class="manual" id="gozhcManualBook" tabindex="0" aria-label="gozhc.com step-by-step guide">
+      <div class="manual-top">
+        <span class="manual-kicker" id="pnFbKicker">Page 1 of 6 &bull; Getting started</span>
+        <span class="manual-kicker" id="pnFbCounter">Page 1 / 6</span>
+      </div>
+      <div id="pnFbStage">
+        <div class="manual-imgwrap" id="pnFbScreen"><img id="pnFbImg" src="/assets/gozhc-manual/step-1.webp" alt="Step 1: Copy Code and Open gozhc.com"></div>
+        <h2 id="pnFbTitle" style="margin:12px 0 6px;font-family:'Newsreader',Georgia,serif;font-size:22px;font-weight:500;color:#fff;">Copy your partner invite code</h2>
+        <p id="pnFbText">Tap <strong>Copy Code</strong> next to your Kalyani Partner Invite Code above&mdash;this unlocks your gozhc.com account for free. Then tap <strong>Open gozhc.com</strong> to open the tracker in a second tab beside this guide.</p>
+        <p id="pnFbTip" class="ai-help"><strong>Calm pace:</strong> Keep this guide open in one tab and gozhc.com in the next so you can move through the steps at your own speed.</p>
+      </div>
+      <div class="manual-nav">
+        <button type="button" class="mini-btn" id="pnFbPrev" disabled>&larr; Previous</button>
+        <div class="manual-dots" id="pnFbDots"></div>
+        <button type="button" class="mini-btn" id="pnFbNext">Next page &rarr;</button>
+      </div>
+    </div>
+  </article>
+  <p class="receipts-line" style="margin-top:22px;"><a href="/partners">&larr; Back to your link</a></p>
+</main>
+<footer>&copy; 2026 Kalyani Ma &bull; Field Formulary &amp; Botanical Archive</footer>
+</div>
+
+<div class="pn-fb-modal" id="pnFbModal" role="dialog" aria-modal="true" aria-label="Expanded manual slide" hidden>
+  <button type="button" class="pn-fb-modal-close" id="pnFbModalClose">&times; Close</button>
+  <img id="pnFbModalImg" src="" alt="">
+</div>
+
+<script src="/js/partner-gate.js"></script>
+<script>
+(function(){
+  const VERIFIED_ID_KEY = "km_verified_member_id";
+  let id = "";
+  try { id = (localStorage.getItem(VERIFIED_ID_KEY) || "").replace(/[^0-9]/g, "").slice(0, 10); } catch (e) {}
+  const chip = document.getElementById("yourKalyaniLink");
+  if (chip) {
+    if (id) {
+      chip.textContent = "Your Kalyani link is https://kalyanima.in/?ref=" + id + " — point your short links there.";
+      chip.classList.remove("is-placeholder");
+    } else {
+      chip.textContent = "Your Kalyani link will appear here once you enter your Member ID on the main page.";
+      chip.classList.add("is-placeholder");
+    }
+  }
+
+  function showCopied(btn, orig){
+    btn.textContent = "Copied!";
+    setTimeout(function(){ btn.textContent = orig; }, 1800);
+  }
+  function fallbackCopy(text){
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.left = "-9999px";
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function copyText(text, btn, orig){
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function(){ showCopied(btn, orig); }).catch(function(){
+        if (fallbackCopy(text)) showCopied(btn, orig);
+      });
+    } else if (fallbackCopy(text)) showCopied(btn, orig);
+  }
+  var codeBtn = document.getElementById("copyGozhcCodeBtn");
+  if (codeBtn) {
+    codeBtn.addEventListener("click", function(){ copyText("KALYANI-JGHW-G7GF", codeBtn, "Copy Code"); });
+  }
+
+  const pages = [
+    { kicker:"Page 1 of 6 • Getting started", title:"Copy your partner invite code",
+      img:"/assets/gozhc-manual/step-1.webp", alt:"Step 1: Copy Code and Open gozhc.com",
+      text:"Tap <strong>Copy Code</strong> next to your Kalyani Partner Invite Code above—this unlocks your gozhc.com account for free. Then tap <strong>Open gozhc.com</strong> to open the tracker in a second tab beside this guide.",
+      tip:"<strong>Calm pace:</strong> Keep this guide open in one tab and gozhc.com in the next so you can move through the steps at your own speed." },
+    { kicker:"Page 2 of 6 • Free account", title:"Join with your partner code",
+      img:"/assets/gozhc-manual/step-2.webp", alt:"Step 2: Fill out the Join gozhc.com registration form",
+      text:"On gozhc.com, tap <strong>Join with your partner code</strong>. Paste your invite code into the top box, fill in your name, email, and a password (at least 10 characters), then tap <strong>Create my account</strong>.",
+      tip:"<strong>Note:</strong> Capital letters do not matter for the partner invite code." },
+    { kicker:"Page 3 of 6 • Email confirmation", title:"Verify your email within 24 hours",
+      img:"/assets/gozhc-manual/step-3.webp", alt:"Step 3: Check your email confirmation screen",
+      text:"After you submit the form, you will see the <strong>Check your email</strong> screen. Open the confirmation message from gozhc.com (check spam if needed) and click the verification link within 24 hours. Then sign in to open your dashboard.",
+      tip:"<strong>Didn’t see it?</strong> You can tap <em>Send it again</em> on that confirmation screen." },
+    { kicker:"Page 4 of 6 • Creating tracked links", title:"Enter your Member ID and create a short link",
+      img:"/assets/gozhc-manual/step-4.webp", alt:"Step 4: Make a new short link in My links",
+      text:"Inside <strong>My links</strong>, enter your dōTERRA Member ID in the top box (so the link goes to <code>kalyanima.in/?ref=yourID</code>). Add an optional ending such as <strong>fb5</strong>, give it a clear name, and tap <strong>Make my short link</strong>.",
+      tip:"<strong>Locked attribution:</strong> Once created, where a link goes is locked so your Member ID stays protected." },
+    { kicker:"Page 5 of 6 • Click stats", title:"Copy your link and view click stats",
+      img:"/assets/gozhc-manual/step-5.webp", alt:"Step 5: Live short link and click analytics",
+      text:"Your live short link (such as <strong>gozhc.com/fb5</strong>) opens with a one-tap <strong>Copy link</strong> button. You can filter clicks by today, 7 days, 30 days, or all time, and see where people clicked from.",
+      tip:"<strong>Clean numbers:</strong> gozhc.com counts real human visits only—never link previews, bots, or visitor IP addresses." },
+    { kicker:"Page 6 of 6 • Notes and QR codes", title:"Save notes and download a QR code",
+      img:"/assets/gozhc-manual/step-6.webp", alt:"Step 6: Link notes and QR code download",
+      text:"Add a note about where and when you posted, then tap <strong>Save changes</strong>. You can also download a <strong>QR code</strong> as a PNG or SVG for cards or flyers—every scan counts as a tracked click.",
+      tip:"<strong>A simple habit:</strong> Keep your short links, QR codes, and stamped Blueprint PDF in one folder on your phone or computer." }
+  ];
+  const imgEl = document.getElementById("pnFbImg");
+  const kickerEl = document.getElementById("pnFbKicker");
+  const titleEl = document.getElementById("pnFbTitle");
+  const textEl = document.getElementById("pnFbText");
+  const tipEl = document.getElementById("pnFbTip");
+  const prevBtn = document.getElementById("pnFbPrev");
+  const nextBtn = document.getElementById("pnFbNext");
+  const counterEl = document.getElementById("pnFbCounter");
+  const dotsWrap = document.getElementById("pnFbDots");
+  const screenEl = document.getElementById("pnFbScreen");
+  const modalEl = document.getElementById("pnFbModal");
+  const modalImg = document.getElementById("pnFbModalImg");
+  const modalClose = document.getElementById("pnFbModalClose");
+  let idx = 0;
+  if (dotsWrap) {
+    pages.forEach(function(_, i){
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "mini-btn";
+      b.style.padding = "4px 8px";
+      b.textContent = String(i + 1);
+      b.addEventListener("click", function(){ goTo(i); });
+      dotsWrap.appendChild(b);
+    });
+  }
+  function goTo(nextIdx){
+    if (nextIdx < 0 || nextIdx >= pages.length) return;
+    idx = nextIdx;
+    const p = pages[idx];
+    if (imgEl) { imgEl.src = p.img; imgEl.alt = p.alt; }
+    if (kickerEl) kickerEl.textContent = p.kicker;
+    if (titleEl) titleEl.textContent = p.title;
+    if (textEl) textEl.innerHTML = p.text;
+    if (tipEl) tipEl.innerHTML = p.tip;
+    if (counterEl) counterEl.textContent = "Page " + (idx + 1) + " / " + pages.length;
+    if (prevBtn) prevBtn.disabled = idx === 0;
+    if (nextBtn) nextBtn.textContent = idx === pages.length - 1 ? "Done" : "Next page →";
+    if (dotsWrap) Array.from(dotsWrap.children).forEach(function(d, i){ d.classList.toggle("is-current", i === idx); });
+  }
+  if (prevBtn) prevBtn.addEventListener("click", function(){ goTo(idx - 1); });
+  if (nextBtn) nextBtn.addEventListener("click", function(){ goTo(idx + 1); });
+  if (screenEl && modalEl && modalImg) {
+    screenEl.addEventListener("click", function(){
+      modalImg.src = imgEl.currentSrc || imgEl.src;
+      modalImg.alt = imgEl.alt;
+      modalEl.hidden = false;
+      modalEl.classList.add("open");
+    });
+    function closeModal(){ modalEl.classList.remove("open"); modalEl.hidden = true; }
+    modalEl.addEventListener("click", function(e){ if (e.target === modalEl || e.target === modalClose) closeModal(); });
+    document.addEventListener("keydown", function(e){ if (e.key === "Escape") closeModal(); });
+  }
+  goTo(0);
+})();
+</script>
+</body>
+</html>
