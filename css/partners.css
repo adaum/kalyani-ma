@@ -195,6 +195,7 @@ details.extra .extra-body > p:first-child{margin-top:14px;}
 }
 .step-card p{margin:0 0 14px;font-family:'Plus Jakarta Sans',sans-serif;font-size:16px;line-height:1.55;color:#E4E8E3;}
 .step-card p.step-kicker{margin:0 0 6px;font-family:'Cinzel',serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#F2CA76;line-height:1.4;}
+.step-card p.code-fallback{margin:10px 0 0;font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:500;letter-spacing:.03em;color:var(--text-dim);line-height:1.4;}
 .invite-code{display:block;font-family:'JetBrains Mono',monospace;font-size:22px;font-weight:700;color:#F2CA76;letter-spacing:.04em;margin:0 0 14px;word-break:break-all;}
 .step-btn{
   display:inline-flex;flex-direction:column;align-items:flex-start;gap:3px;
