@@ -1,6 +1,13 @@
 (function() {
   const UNLOCK_KEY = "km_partner_unlocked";
   const VERIFIED_ID_KEY = "km_verified_member_id";
+  const GATE_COPY = {
+    title: "Partner sign-in",
+    subtitle: "Enter your dōTERRA Member ID and the email you used with dōTERRA.",
+    button: "Enter",
+    note: "Your details are only used to check you are a partner.",
+    placeholder: "e.g. 1234567"
+  };
   const overlay = document.getElementById("partnerGateOverlay");
   const content = document.getElementById("protectedPortalContent");
   const form = document.getElementById("partnerGateForm");
@@ -9,6 +16,15 @@
   const emailInput = document.getElementById("gateEmail");
   const errorEl = document.getElementById("partnerGateError");
   const submit = form.querySelector("button[type='submit']");
+
+  const titleEl = document.getElementById("partnerGateTitle");
+  const subEl = form.querySelector(".gate-sub");
+  const noteEl = form.querySelector(".gate-note");
+  if (titleEl) titleEl.textContent = GATE_COPY.title;
+  if (subEl) subEl.textContent = GATE_COPY.subtitle;
+  if (noteEl) noteEl.textContent = GATE_COPY.note;
+  if (idInput) idInput.placeholder = GATE_COPY.placeholder;
+  if (submit) submit.textContent = GATE_COPY.button;
 
   const DUMMY_IDS = new Set([
     "12345","123456","1234567","12345678","54321","654321","7654321","87654321"
@@ -28,18 +44,32 @@
     }
   }
 
-  function unlock(mid) {
+  function clearPortalMemberId() {
+    const portalIdInput = document.getElementById("memberId");
+    if (!portalIdInput) return;
+    portalIdInput.value = "";
+    portalIdInput.dispatchEvent(new Event("input", { bubbles: true }));
+  }
+
+  function unlock(mid, options) {
+    const clearId = options && options.clearId;
     try {
       localStorage.setItem(UNLOCK_KEY, "1");
       if (mid) localStorage.setItem(VERIFIED_ID_KEY, mid);
+      else if (clearId) localStorage.removeItem(VERIFIED_ID_KEY);
     } catch (e) {}
+    if (clearId) clearPortalMemberId();
     overlay.hidden = true;
     content.hidden = false;
     showError("");
-    const savedId = mid || (function() { try { return localStorage.getItem(VERIFIED_ID_KEY) || ""; } catch (e) { return ""; } })();
-    if (savedId) {
-      setTimeout(function() { applyVerifiedMemberId(savedId); }, 0);
+    if (mid) {
+      setTimeout(function() { applyVerifiedMemberId(mid); }, 0);
+    } else if (!clearId) {
+      let savedId = "";
+      try { savedId = localStorage.getItem(VERIFIED_ID_KEY) || ""; } catch (e) { savedId = ""; }
+      if (savedId) setTimeout(function() { applyVerifiedMemberId(savedId); }, 0);
     }
+    document.dispatchEvent(new CustomEvent("km-partner-unlocked"));
   }
 
   try {
@@ -72,7 +102,7 @@
 
     submit.disabled = true;
     const origText = submit.textContent;
-    submit.textContent = "Verifying Advocate Record...";
+    submit.textContent = "Checking...";
 
     try {
       const response = await fetch("/api/partner-auth", {
@@ -90,7 +120,7 @@
         const confirmedId = data.memberId || (!isCodeAttempt ? rawId : "");
         idInput.value = "";
         emailInput.value = "";
-        unlock(confirmedId);
+        unlock(confirmedId, { clearId: !confirmedId });
         return;
       }
       showError(data.error || "Unable to verify Member ID against active advocate records.");

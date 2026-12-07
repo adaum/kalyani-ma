@@ -63,8 +63,20 @@ describe('POST /api/partner-auth', () => {
   });
 });
 
+function partnerFacingText(html) {
+  const withoutScripts = html.replace(/<script[\s\S]*?<\/script>/gi, '');
+  const attrValues = [];
+  const attrRe = /\s(?:placeholder|alt|aria-label|title|aria-describedby)="([^"]*)"/gi;
+  let match;
+  while ((match = attrRe.exec(withoutScripts))) attrValues.push(match[1]);
+  const text = withoutScripts
+    .replace(/\s(?:href|src|action)="[^"]*"/gi, '')
+    .replace(/<[^>]+>/g, ' ');
+  return (text + ' ' + attrValues.join(' ')).toLowerCase();
+}
+
 describe('partners page gate', () => {
-  const pages = ['partners.html', 'how-you-earn.html', 'tracking.html'].map((name) =>
+  const pages = ['partners.html', 'how-you-earn.html'].map((name) =>
     fs.readFileSync(path.join(__dirname, '..', name), 'utf8')
   );
   const gate = fs.readFileSync(path.join(__dirname, '../js/partner-gate.js'), 'utf8');
@@ -74,20 +86,37 @@ describe('partners page gate', () => {
     for (const html of pages) {
       assert.match(html, /id="partnerGateOverlay"/);
       assert.match(html, /id="protectedPortalContent" hidden/);
-      assert.match(html, /Keeper's Private Room — Partner Verification &amp; Sign-In/);
+      assert.match(html, /Partner sign-in/);
+      assert.match(html, /Enter your d&#333;TERRA Member ID and the email you used with d&#333;TERRA\./);
+      assert.match(html, /Your details are only used to check you are a partner\./);
+      assert.match(html, /placeholder="e\.g\. 1234567"/);
+      assert.match(html, />Enter<\/button>/);
+      assert.doesNotMatch(html, /genealogy/);
+      assert.doesNotMatch(html, /Keeper's Private Room/);
       assert.match(html, />KM</);
       assert.match(html, /src="\/js\/partner-gate\.js"/);
       assert.doesNotMatch(html, /name="username"|id="username"|for="username"/);
       assert.doesNotMatch(html, /passcode\s*[:=]\s*['"][^'"]+['"]/);
       assert.equal(html.includes(PASSCODE), false);
+      assert.equal(partnerFacingText(html).includes('gozhc'), false);
     }
     assert.match(css, /#0B140E/);
     assert.match(css, /#CBB279/);
+    assert.match(gate, /Partner sign-in/);
     assert.match(gate, /\/api\/partner-auth/);
     assert.match(gate, /km_partner_unlocked/);
     assert.match(gate, /km_verified_member_id/);
     assert.doesNotMatch(gate, /passcode\s*[:=]\s*['"][^'"]+['"]/);
     assert.equal(gate.includes(PASSCODE), false);
+  });
+
+  it('sends /tracking to the posts accordion', () => {
+    const vercel = JSON.parse(fs.readFileSync(path.join(__dirname, '../vercel.json'), 'utf8'));
+    const tracking = (vercel.redirects || []).find((rule) => rule.source === '/tracking');
+    assert.ok(tracking);
+    assert.equal(tracking.destination, '/partners#see-which-posts');
+    assert.equal(tracking.permanent, false);
+    assert.equal(fs.existsSync(path.join(__dirname, '../tracking.html')), false);
   });
 
   it('does not let middleware block /api/partner-auth', () => {

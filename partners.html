@@ -25,19 +25,19 @@ function init_tracer() {
 <div id="partnerGateOverlay" role="dialog" aria-modal="true" aria-labelledby="partnerGateTitle">
   <form class="gate-card" id="partnerGateForm" novalidate>
     <div class="gate-seal" aria-hidden="true">KM</div>
-    <h2 id="partnerGateTitle">Keeper's Private Room — Partner Verification &amp; Sign-In</h2>
-    <p class="gate-sub">Enter your d&#333;TERRA advocate details below to verify downline status and unlock the Partner Operations workspace.</p>
+    <h2 id="partnerGateTitle">Partner sign-in</h2>
+    <p class="gate-sub">Enter your d&#333;TERRA Member ID and the email you used with d&#333;TERRA.</p>
     <div class="gate-field">
       <label class="gate-label" for="gateMemberId">d&#333;TERRA Member ID</label>
-      <input id="gateMemberId" name="memberId" type="text" placeholder="e.g. 44405" autocomplete="off" required>
+      <input id="gateMemberId" name="memberId" type="text" placeholder="e.g. 1234567" autocomplete="off" required>
     </div>
     <div class="gate-field">
       <label class="gate-label" for="gateEmail">d&#333;TERRA Enrollment Email</label>
       <input id="gateEmail" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
     </div>
-    <button class="gate-submit" type="submit">Verify &amp; Enter Portal</button>
+    <button class="gate-submit" type="submit">Enter</button>
     <p id="partnerGateError" role="alert" hidden></p>
-    <p class="gate-note">All entries are audited against active organization genealogy records.</p>
+    <p class="gate-note">Your details are only used to check you are a partner.</p>
   </form>
 </div>
 
@@ -57,8 +57,9 @@ function init_tracer() {
   <section class="hero">
     <h1>Get your link</h1>
     <p class="hero-lead">Enter your d&#333;TERRA Member ID, copy the link, and you are done.</p>
-    <label for="memberId">Your d&#333;TERRA Member ID</label>
+    <label for="memberId" id="memberIdLabel">Your d&#333;TERRA Member ID</label>
     <input type="text" id="memberId" inputmode="numeric" pattern="[0-9]*" maxlength="10" placeholder="e.g. 12345" autocomplete="off">
+    <p id="memberIdHint" class="need-id-note" role="status"></p>
     <label for="funnelUrl">Your link</label>
     <div class="output-box">
       <span class="output-url is-placeholder" id="funnelUrl">https://kalyanima.in/?ref=&lt;your ID#&gt;</span>
@@ -100,45 +101,45 @@ function init_tracer() {
   </details>
 
   <details class="extra" id="writing-posts">
-    <summary>A helper for writing posts</summary>
+    <summary>AI helper for writing posts</summary>
     <div class="extra-body">
-      <p>Copy the message below into Grok or ChatGPT. It writes a week of calm posts for you. Enter your Member ID at the top first, so your link is in the message.</p>
-      <div id="aiPrompt">Act as a calm, grounded household researcher sharing educational tips about essential oil label transparency. Write 7 short, non-pushy social media posts and photo captions teaching readers how to turn an essential oil bottle around, look for the Latin botanical species name, check the bottom of the glass for a lot number and expiration date, and watch out for mineral oil or synthetic fragrance fillers. Never make medical claims, never use hype or sales pressure, and invite curious readers to read the free 16-page Household Botanical Blueprint at:</div>
-      <div id="aiPromptLinkLine">https://kalyanima.in/?ref=&lt;your ID#&gt;</div>
-      <div class="ai-actions">
-        <button type="button" class="mini-btn" data-copy-target="aiPrompt">Copy Prompt</button>
-        <a id="openGrokBtn" href="https://grok.com" target="_blank" rel="noopener" class="mini-btn">Open Grok &nearr;</a>
-        <a id="openChatgptBtn" href="https://chatgpt.com" target="_blank" rel="noopener" class="mini-btn">Open ChatGPT &nearr;</a>
-      </div>
-      <details class="shortlink">
-        <summary>Made tracking links on the Tracking page? Paste one here.</summary>
-        <div class="shortlink-body">
-          <label id="aiCustomShortLinkLabel" for="aiCustomShortLink">Paste it here. The posts will use that short link instead of your main Kalyani link.</label>
-          <input id="aiCustomShortLink" name="aiCustomShortLink" type="url" inputmode="url" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="https://gozhc.com/your-link">
-        </div>
-      </details>
+      <p>Copy this message, paste it into Grok or ChatGPT, and it will write a week of posts for you.</p>
+      <div id="aiPrompt">Act as a calm, grounded household researcher sharing educational tips about essential oil label transparency. Write 7 short, non-pushy social media posts and photo captions teaching readers how to turn an essential oil bottle around, look for the Latin botanical species name, check the bottom of the glass for a lot number and expiration date, and watch out for mineral oil or synthetic fragrance fillers. Never make medical claims, never use hype or sales pressure, and invite curious readers to read the free 16-page Household Botanical Blueprint at:
+https://kalyanima.in/?ref=&lt;your ID#&gt;</div>
+      <button type="button" class="btn-primary" id="copyAiMessageBtn">Copy message</button>
+      <p class="ai-open-line"><a id="openGrokBtn" href="https://grok.com" target="_blank" rel="noopener">Open Grok</a> <span aria-hidden="true">&middot;</span> <a id="openChatgptBtn" href="https://chatgpt.com" target="_blank" rel="noopener">Open ChatGPT</a></p>
     </div>
   </details>
 
   <details class="extra">
     <summary>The Blueprint as a PDF</summary>
     <div class="extra-body">
-      <p>If you would rather send the 16-page guide as a file, download your copy. Your Member ID is printed on page 16, so you still get the credit.</p>
-      <a href="https://kalyanima.in/api/blueprint" target="_blank" rel="noopener" class="pdf-btn" id="stampedPdfBtn">Download my Blueprint PDF &rarr;</a>
-      <span class="pdf-url" id="stampedPdfUrl">https://kalyanima.in/api/blueprint?ref=&lt;your ID#&gt;</span>
-      <div class="pdf-preview">
-        <div class="doc">KALYANI BOTANICAL ARCHIVE &bull; KALYANIMA.IN</div>
-        <div style="margin-top:6px;display:flex;justify-content:space-between;gap:8px;">
-          <span id="pdfFooterPreviewId">DOCUMENT #: &lt;your ID#&gt;</span>
-          <span style="opacity:.75;">PAGE 16</span>
-        </div>
+      <p>Your Member ID is printed on the last page, so you still get the credit.</p>
+      <a href="#memberId" target="_blank" rel="noopener" class="pdf-btn" id="stampedPdfBtn">Download my Blueprint PDF</a>
+    </div>
+  </details>
+
+  <details class="extra" id="see-which-posts">
+    <summary>See Which Posts Bring Visitors</summary>
+    <div class="extra-body">
+      <p>Optional. This counts how many times someone clicks the link in a post, so you can see which posts bring visitors. It does not count how many people opened the post itself.</p>
+      <ol class="see-steps">
+        <li class="see-step">Tap <strong>Join with your partner code</strong> and sign up with your name, email, and a password. Your code is filled in for you.
+          <a class="step-btn" href="https://gozhc.com/signup?code=KALYANI-JGHW-G7GF" target="_blank" rel="noopener">Join with your partner code</a>
+        </li>
+        <li class="see-step">Make a short link, and point it at your Kalyani link from the top of this page.
+          <button type="button" class="step-btn" id="copyKalyaniLinkBtn">Copy your Kalyani link</button>
+        </li>
+        <li class="see-step">Use that short link in your posts. Later, check how many clicks each short link got.</li>
+      </ol>
+      <div class="shortlink-field">
+        <label id="aiCustomShortLinkLabel" for="aiCustomShortLink">Got a short link? Paste it here and your AI helper message will use it.</label>
+        <input id="aiCustomShortLink" name="aiCustomShortLink" type="url" inputmode="url" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="Paste your short link here">
       </div>
-      <p style="margin-top:12px;font-size:15px;color:var(--text-muted);">On page 16, your ID is printed at the bottom left, under the line that says Kalyani Botanical Archive.</p>
     </div>
   </details>
 
   <div class="more-links">
-    <p>Want to see which posts people actually open? Use the <a href="/tracking">tracking page</a>.</p>
     <p>How you get paid is on <a href="/how-you-earn">its own page</a>.</p>
     <p class="disclosure-note">d&#333;TERRA Opportunity &amp; Earnings Disclosure: Individual results vary; no income is guaranteed. See <a href="https://www.doterra.com" target="_blank" rel="noopener">doterra.com</a>.</p>
   </div>
@@ -153,8 +154,8 @@ function init_tracer() {
   const funnelEl = document.getElementById("funnelUrl");
   const copyBtn = document.getElementById("copyBtn");
   const pBtn = document.getElementById("stampedPdfBtn");
-  const bpPrevEl = document.getElementById("stampedPdfUrl");
-  const footerPrevEl = document.getElementById("pdfFooterPreviewId");
+  const idLabel = document.getElementById("memberIdLabel");
+  const idHint = document.getElementById("memberIdHint");
   const notes = [
     {el:document.getElementById("sc1"), t:"Hey—have you ever turned an essential oil bottle around and checked what’s actually inside? I came across this botanical archive that breaks down the lab math and the 10-second bottle check before you buy another drop: "},
     {el:document.getElementById("sc2"), t:"Most store-bought “essential oils” are diluted with up to 76% mineral oil or synthetic fragrance—and almost nobody checks the bottom of the glass. This free 16-page botanical blueprint shows the exact 5-second label audit and batch check our elders used: "},
@@ -177,24 +178,56 @@ function init_tracer() {
   if (input && savedId && !input.value) input.value = savedId;
 
   function shareUrl(id){ return id ? "https://kalyanima.in/?ref=" + id : "https://kalyanima.in/?ref=<your ID#>"; }
-  function pdfUrl(id){ return id ? "https://kalyanima.in/api/blueprint?ref=" + id : "https://kalyanima.in/api/blueprint"; }
+  function pdfHref(id){ return id ? "https://kalyanima.in/api/blueprint?ref=" + id : "#memberId"; }
   function cleanId(){ return input ? input.value.replace(/[^0-9]/g, "").slice(0, 10) : ""; }
+  const NEED_ID = "Enter your Member ID first";
+  const needTimers = new WeakMap();
+
+  function showNeedId(trigger){
+    if (input) input.focus();
+    if (idHint) {
+      idHint.textContent = "";
+      requestAnimationFrame(function(){ idHint.textContent = NEED_ID; });
+    }
+    if (trigger && (trigger.id === "copyBtn" || trigger.id === "copyKalyaniLinkBtn" || trigger.id === "copyAiMessageBtn" || trigger.id === "stampedPdfBtn")) {
+      if (!trigger.getAttribute("data-idle-label") || trigger.getAttribute("data-idle-label") === NEED_ID) {
+        const current = trigger.textContent.trim();
+        if (current && current !== NEED_ID) trigger.setAttribute("data-idle-label", current);
+      }
+      trigger.classList.remove("copied");
+      trigger.textContent = NEED_ID;
+      trigger.classList.add("need-id");
+      clearTimeout(needTimers.get(trigger));
+      needTimers.set(trigger, setTimeout(function(){
+        var idle = trigger.getAttribute("data-idle-label");
+        if (idle) trigger.textContent = idle;
+        trigger.classList.remove("need-id");
+      }, 2400));
+    }
+    const hintKey = idHint || input;
+    if (hintKey) {
+      clearTimeout(needTimers.get(hintKey));
+      needTimers.set(hintKey, setTimeout(function(){ if (idHint) idHint.textContent = ""; }, 2400));
+    }
+  }
 
   function updateLink(){
     const clean = cleanId();
     if (input && input.value !== clean) input.value = clean;
     writeSavedId(clean);
+    if (idLabel) idLabel.textContent = clean ? "Your Member ID" : "Your dōTERRA Member ID";
+    if (clean && idHint) idHint.textContent = "";
     if (funnelEl) {
       funnelEl.textContent = shareUrl(clean);
       funnelEl.classList.toggle("is-placeholder", !clean);
     }
     notes.forEach(function(x){ if (x.el) x.el.textContent = x.t + shareUrl(clean); });
-    if (pBtn) pBtn.href = pdfUrl(clean);
-    if (bpPrevEl) bpPrevEl.textContent = clean ? pdfUrl(clean) : "https://kalyanima.in/api/blueprint?ref=<your ID#>";
-    if (footerPrevEl) footerPrevEl.textContent = clean ? "DOCUMENT #: " + clean : "DOCUMENT #: <your ID#>";
+    if (pBtn) pBtn.href = pdfHref(clean);
   }
 
   function showCopied(btn, orig){
+    btn.setAttribute("data-idle-label", orig);
+    btn.classList.remove("need-id");
     btn.textContent = "Copied!";
     btn.classList.add("copied");
     setTimeout(function(){ btn.textContent = orig; btn.classList.remove("copied"); }, 1800);
@@ -223,25 +256,46 @@ function init_tracer() {
   if (input) input.addEventListener("input", updateLink);
   updateLink();
   if (copyBtn) copyBtn.addEventListener("click", function(){
-    copyText(funnelEl.textContent.trim(), copyBtn, "Copy Link");
+    const linkText = funnelEl ? funnelEl.textContent.trim() : "";
+    if (!cleanId() || linkText.indexOf("<your ID#>") !== -1) { showNeedId(copyBtn); return; }
+    copyText(linkText, copyBtn, "Copy Link");
   });
-  if (pBtn) pBtn.addEventListener("click", function(){ this.href = pdfUrl(cleanId()); });
+  if (pBtn) pBtn.addEventListener("click", function(event){
+    const id = cleanId();
+    if (!id) {
+      event.preventDefault();
+      showNeedId(pBtn);
+      return;
+    }
+    pBtn.href = pdfHref(id);
+  });
+
+  const copyKalyaniBtn = document.getElementById("copyKalyaniLinkBtn");
+  if (copyKalyaniBtn) copyKalyaniBtn.addEventListener("click", function(){
+    const id = cleanId();
+    if (!id) { showNeedId(copyKalyaniBtn); return; }
+    copyText(shareUrl(id), copyKalyaniBtn, "Copy your Kalyani link");
+  });
 
   document.querySelectorAll("[data-copy-target]").forEach(function(btn){
     btn.addEventListener("click", function(){
       const el = document.getElementById(btn.getAttribute("data-copy-target"));
       if (!el) return;
-      const orig = btn.getAttribute("data-copy-label") || btn.textContent;
+      const orig = btn.getAttribute("data-copy-label") || "Copy Note";
       btn.setAttribute("data-copy-label", orig);
+      if (!cleanId() || el.textContent.indexOf("<your ID#>") !== -1) {
+        showNeedId(btn);
+        return;
+      }
       copyText(el.textContent.trim(), btn, orig);
     });
   });
 
   const shortEl = document.getElementById("aiCustomShortLink");
-  const linkEl = document.getElementById("aiPromptLinkLine");
   const promptEl = document.getElementById("aiPrompt");
   const grokBtn = document.getElementById("openGrokBtn");
   const gptBtn = document.getElementById("openChatgptBtn");
+  const copyAiBtn = document.getElementById("copyAiMessageBtn");
   const PROMPT_PREFIX = "Act as a calm, grounded household researcher sharing educational tips about essential oil label transparency. Write 7 short, non-pushy social media posts and photo captions teaching readers how to turn an essential oil bottle around, look for the Latin botanical species name, check the bottom of the glass for a lot number and expiration date, and watch out for mineral oil or synthetic fragrance fillers. Never make medical claims, never use hype or sales pressure, and invite curious readers to read the free 16-page Household Botanical Blueprint at: ";
   function customShareUrl(raw){
     const trimmed = String(raw || "").trim();
@@ -255,14 +309,26 @@ function init_tracer() {
       return url.href;
     } catch (e) { return ""; }
   }
+  function currentShare(){
+    return customShareUrl(shortEl ? shortEl.value : "") || shareUrl(cleanId());
+  }
+  function messageText(){
+    return PROMPT_PREFIX.trimEnd() + "\n" + currentShare();
+  }
+  function aiReady(){
+    return !!(cleanId() || customShareUrl(shortEl ? shortEl.value : ""));
+  }
   function syncAi(){
-    const share = customShareUrl(shortEl ? shortEl.value : "") || shareUrl(cleanId());
-    if (promptEl) promptEl.textContent = PROMPT_PREFIX + share;
-    if (linkEl) linkEl.textContent = share;
-    const txt = (promptEl ? promptEl.textContent.trim() : "") + "\n\n" + (linkEl ? linkEl.textContent.trim() : "");
-    const q = encodeURIComponent(txt);
-    if (grokBtn) grokBtn.href = "https://grok.com/?q=" + q;
-    if (gptBtn) gptBtn.href = "https://chatgpt.com/?q=" + q;
+    const text = messageText();
+    if (promptEl) promptEl.textContent = text;
+    const q = encodeURIComponent(text);
+    if (grokBtn) grokBtn.href = aiReady() ? ("https://grok.com/?q=" + q) : "#memberId";
+    if (gptBtn) gptBtn.href = aiReady() ? ("https://chatgpt.com/?q=" + q) : "#memberId";
+    [grokBtn, gptBtn].forEach(function(link){
+      if (!link) return;
+      if (aiReady()) link.target = "_blank";
+      else link.removeAttribute("target");
+    });
   }
   function watch(el){
     if (!el) return;
@@ -273,10 +339,30 @@ function init_tracer() {
   watch(shortEl);
   syncAi();
 
-  if (location.hash === "#writing-posts") {
-    const box = document.getElementById("writing-posts");
-    if (box) box.open = true;
+  if (copyAiBtn) copyAiBtn.addEventListener("click", function(){
+    if (!aiReady()) { showNeedId(copyAiBtn); return; }
+    copyText(promptEl ? promptEl.textContent.trim() : messageText(), copyAiBtn, "Copy message");
+  });
+  function guardOpen(event, link){
+    if (aiReady()) return;
+    event.preventDefault();
+    showNeedId(link);
   }
+  if (grokBtn) grokBtn.addEventListener("click", function(event){ guardOpen(event, grokBtn); });
+  if (gptBtn) gptBtn.addEventListener("click", function(event){ guardOpen(event, gptBtn); });
+
+  function openHashedExtra(andScroll){
+    const id = (location.hash || "").replace(/^#/, "");
+    if (!id) return;
+    const box = document.getElementById(id);
+    if (!box || box.tagName !== "DETAILS") return;
+    box.open = true;
+    const portal = document.getElementById("protectedPortalContent");
+    if (andScroll && portal && !portal.hidden) box.scrollIntoView({ block: "start" });
+  }
+  openHashedExtra(true);
+  document.addEventListener("km-partner-unlocked", function(){ openHashedExtra(true); });
+  window.addEventListener("hashchange", function(){ openHashedExtra(true); });
 })();
 </script>
 <script>
