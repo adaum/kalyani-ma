@@ -171,6 +171,23 @@ details.extra .extra-body > p:first-child{margin-top:14px;}
 }
 #aiPromptLinkLine{margin-top:8px;font-family:'JetBrains Mono',monospace;font-size:15px;font-weight:700;color:#F2CA76;}
 .ai-actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-top:16px;}
+details.shortlink{margin-top:18px;border:1px solid rgba(203,178,121,.35);border-radius:10px;background:rgba(203,178,121,.06);}
+details.shortlink summary{
+  list-style:none;cursor:pointer;padding:12px 14px;font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:15px;line-height:1.45;color:#EFE6CF;display:flex;align-items:center;justify-content:space-between;gap:12px;
+}
+details.shortlink summary::-webkit-details-marker{display:none;}
+details.shortlink summary::after{
+  content:"";width:8px;height:8px;border-right:2px solid var(--accent-gold);border-bottom:2px solid var(--accent-gold);
+  transform:rotate(45deg);flex-shrink:0;margin-top:-3px;
+}
+details.shortlink[open] summary::after{transform:rotate(225deg);margin-top:3px;}
+details.shortlink summary:focus-visible{outline:2px solid #F2CA76;outline-offset:-3px;border-radius:10px;}
+details.shortlink .shortlink-body{padding:0 14px 14px;}
+details.shortlink label{
+  display:block;margin:0;font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:400;
+  letter-spacing:0;text-transform:none;line-height:1.5;color:#C7D0C8;
+}
 .pdf-btn{
   display:inline-block;margin-top:8px;padding:13px 20px;border-radius:6px;
   background:var(--accent-gold);color:#0B140E;font-weight:700;font-size:14.5px;text-decoration:none;
