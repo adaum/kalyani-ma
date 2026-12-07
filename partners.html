@@ -75,7 +75,6 @@ function init_tracer() {
   <p class="receipts-line">The bottle photos and label checks are on the <a href="https://www.kalyanima.in/">front page</a>.</p>
 
   <div class="extras-head"><h2>Optional extras</h2></div>
-  <p class="extras-lead">You only need the link. These are here if you want them.</p>
   <p class="extras-lead">Got the hang of sharing your link? When you&rsquo;re ready, try these optional extras.</p>
 
   <details class="extra">
@@ -104,11 +103,6 @@ function init_tracer() {
     <summary>A helper for writing posts</summary>
     <div class="extra-body">
       <p>Copy the message below into Grok or ChatGPT. It writes a week of calm posts for you. Enter your Member ID at the top first, so your link is in the message.</p>
-      <div class="ai-callout">
-        <label id="aiCustomShortLinkLabel" for="aiCustomShortLink">Have a gozhc.com short link?</label>
-        <p class="ai-help" id="aiCustomShortLinkHelp">Paste it here. The posts will use that short link instead of your main Kalyani link. You can make one on the <a href="/tracking">tracking page</a>.</p>
-        <input id="aiCustomShortLink" name="aiCustomShortLink" type="url" inputmode="url" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-describedby="aiCustomShortLinkHelp" placeholder="https://gozhc.com/your-link">
-      </div>
       <div id="aiPrompt">Act as a calm, grounded household researcher sharing educational tips about essential oil label transparency. Write 7 short, non-pushy social media posts and photo captions teaching readers how to turn an essential oil bottle around, look for the Latin botanical species name, check the bottom of the glass for a lot number and expiration date, and watch out for mineral oil or synthetic fragrance fillers. Never make medical claims, never use hype or sales pressure, and invite curious readers to read the free 16-page Household Botanical Blueprint at:</div>
       <div id="aiPromptLinkLine">https://kalyanima.in/?ref=&lt;your ID#&gt;</div>
       <div class="ai-actions">
@@ -116,6 +110,13 @@ function init_tracer() {
         <a id="openGrokBtn" href="https://grok.com" target="_blank" rel="noopener" class="mini-btn">Open Grok &nearr;</a>
         <a id="openChatgptBtn" href="https://chatgpt.com" target="_blank" rel="noopener" class="mini-btn">Open ChatGPT &nearr;</a>
       </div>
+      <details class="shortlink">
+        <summary>Made tracking links on the Tracking page? Paste one here.</summary>
+        <div class="shortlink-body">
+          <label id="aiCustomShortLinkLabel" for="aiCustomShortLink">Paste it here. The posts will use that short link instead of your main Kalyani link.</label>
+          <input id="aiCustomShortLink" name="aiCustomShortLink" type="url" inputmode="url" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="https://gozhc.com/your-link">
+        </div>
+      </details>
     </div>
   </details>
 
