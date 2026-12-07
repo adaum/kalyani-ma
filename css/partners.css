@@ -345,7 +345,7 @@ details.extra .extra-body > p:first-child{margin-top:14px;}
 .see-steps li{
   margin:0 0 16px;font-family:'Newsreader',Georgia,serif;font-size:17px;line-height:1.68;color:var(--accent-gold-light);
 }
-.see-steps .step-btn{margin-top:10px;max-width:100%;}
+.see-steps .step-btn{display:flex;width:fit-content;margin-top:10px;max-width:100%;}
 .shortlink-field{margin-top:6px;min-width:0;}
 .shortlink-field label{
   display:block;margin:0 0 8px;font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;font-weight:400;
