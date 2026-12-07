@@ -1,5 +1,17 @@
 {
   "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/tracking",
+      "destination": "/partners#see-which-posts",
+      "permanent": false
+    },
+    {
+      "source": "/tracking.html",
+      "destination": "/partners#see-which-posts",
+      "permanent": false
+    }
+  ],
   "rewrites": [
     {
       "source": "/privacy",

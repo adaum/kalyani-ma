@@ -25,19 +25,19 @@ function init_tracer() {
 <div id="partnerGateOverlay" role="dialog" aria-modal="true" aria-labelledby="partnerGateTitle">
   <form class="gate-card" id="partnerGateForm" novalidate>
     <div class="gate-seal" aria-hidden="true">KM</div>
-    <h2 id="partnerGateTitle">Keeper's Private Room — Partner Verification &amp; Sign-In</h2>
-    <p class="gate-sub">Enter your d&#333;TERRA advocate details below to verify downline status and unlock the Partner Operations workspace.</p>
+    <h2 id="partnerGateTitle">Partner sign-in</h2>
+    <p class="gate-sub">Enter your d&#333;TERRA Member ID and the email you used with d&#333;TERRA.</p>
     <div class="gate-field">
       <label class="gate-label" for="gateMemberId">d&#333;TERRA Member ID</label>
-      <input id="gateMemberId" name="memberId" type="text" placeholder="e.g. 44405" autocomplete="off" required>
+      <input id="gateMemberId" name="memberId" type="text" placeholder="e.g. 1234567" autocomplete="off" required>
     </div>
     <div class="gate-field">
       <label class="gate-label" for="gateEmail">d&#333;TERRA Enrollment Email</label>
       <input id="gateEmail" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
     </div>
-    <button class="gate-submit" type="submit">Verify &amp; Enter Portal</button>
+    <button class="gate-submit" type="submit">Enter</button>
     <p id="partnerGateError" role="alert" hidden></p>
-    <p class="gate-note">All entries are audited against active organization genealogy records.</p>
+    <p class="gate-note">Your details are only used to check you are a partner.</p>
   </form>
 </div>
 
@@ -56,25 +56,7 @@ function init_tracer() {
 <main>
   <article class="earn-page earn">
     <h1 class="subpage-title">How you earn: Power of 3</h1>
-    <p class="disclosure-note" style="margin:0 0 18px;">d&#333;TERRA Opportunity &amp; Earnings Disclosure: Individual results vary; no income is guaranteed. See <a href="https://www.doterra.com" target="_blank" rel="noopener">doterra.com</a>.</p>
-    <p>Kalyani Ma does not pay you. d&#333;TERRA pays you directly, in US dollars ($) or Indian rupees (&#8377;), using the Member ID in your link.</p>
-    <p>You can share your link without buying anything each month. Buy only the oils your own home uses.</p>
-    <div class="audio-row" style="margin:8px 0 22px;">
-      <div class="meta"><strong>A short walk through Power of 3</strong>Listen if you prefer audio</div>
-      <audio controls preload="metadata"><source src="https://kalyani-assets.b-cdn.net/partner-power-of-3-v3.mp3" type="audio/mpeg"></audio>
-    </div>
-
-    <h3>How it qualifies each month</h3>
-    <p>PV is the point value d&#333;TERRA uses to measure an order. LRP is their monthly order that ships on its own.</p>
-    <ol>
-      <li>You place a 100 PV order on LRP.</li>
-      <li>Three people you personally invited each order at least 100 PV.</li>
-      <li>Those three together order 500 PV or more (for example, 200 + 200 + 100).</li>
-    </ol>
-    <p>That is your 100 PV plus 500 PV from those three people. d&#333;TERRA calls this 600 Team Volume.</p>
-    <p>Anything you order over 100 PV does not count toward the 600. Orders from people further down your group do not count toward it either. d&#333;TERRA calls that deeper total Organizational Volume, and uses it later for ranks such as Elite (3,000) and Premier (5,000).</p>
-    <p>Example: You 100 + first level 200, 200, 100 qualifies. You 300 + first level 100, 100, 100 does not, because your first level only reached 300 PV.</p>
-    <p>You need at least three first-level partners at 100+ PV, but every first-level order counts toward the 500+ PV total. The same rule applies on the next two levels.</p>
+    <p>d&#333;TERRA pays you directly, in US dollars or Indian rupees. Kalyani Ma does not pay you or touch those commissions, and you do not have to buy anything every month to share your link.</p>
 
     <h3>The bonuses</h3>
     <ul class="bonus-list">
@@ -84,6 +66,27 @@ function init_tracer() {
     </ul>
 
     <p class="disclosure">d&#333;TERRA Opportunity &amp; Earnings Disclosure: Individual results vary; no income is guaranteed. Approximate INR equivalents convert at d&#333;TERRA India&rsquo;s official PV exchange rate. See <a href="https://www.doterra.com" target="_blank" rel="noopener">doterra.com</a>.</p>
+
+    <div class="audio-row" style="margin:8px 0 18px;">
+      <div class="meta"><strong>A short walk through Power of 3</strong>Listen if you prefer audio</div>
+      <audio controls preload="metadata"><source src="https://kalyani-assets.b-cdn.net/partner-power-of-3-v3.mp3" type="audio/mpeg"></audio>
+    </div>
+
+    <details class="earn-count">
+      <summary>How the bonus is counted</summary>
+      <div class="earn-count-body">
+        <p>PV is the point value d&#333;TERRA uses to measure an order. LRP is their monthly order that ships on its own.</p>
+        <ol>
+          <li>You place a 100 PV order on LRP.</li>
+          <li>Three people you personally invited each order at least 100 PV.</li>
+          <li>Those three together order 500 PV or more (for example, 200 + 200 + 100).</li>
+        </ol>
+        <p>That is your 100 PV plus 500 PV from those three people. d&#333;TERRA calls this 600 Team Volume.</p>
+        <p>Anything you order over 100 PV does not count toward the 600. Orders from people further down your group do not count toward it either. d&#333;TERRA calls that deeper total Organizational Volume, and uses it later for ranks such as Elite (3,000) and Premier (5,000).</p>
+        <p>Example: You 100 + first level 200, 200, 100 qualifies. You 300 + first level 100, 100, 100 does not, because your first level only reached 300 PV.</p>
+        <p>You need at least three first-level partners at 100+ PV, but every first-level order counts toward the 500+ PV total. The same rule applies on the next two levels.</p>
+      </div>
+    </details>
   </article>
   <p class="receipts-line" style="margin-top:22px;"><a href="/partners">&larr; Back to your link</a></p>
 </main>
