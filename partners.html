@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/partners.css">
+<link rel="stylesheet" href="/css/partners-hero.css">
 <script async defer src="https://app.visitortracking.com/assets/js/tracer.js"></script>
 <script>
 function init_tracer() {
@@ -53,42 +54,80 @@ function init_tracer() {
     </div>
   </div>
 </nav>
+<div id="opsBriefing">
+  <div class="border-b border-goldAntique/20 bg-emeraldDeep/90 backdrop-blur-sm">
+    <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+      <div class="flex items-center gap-3">
+        <div class="flex h-10 w-10 items-center justify-center rounded-full border border-goldAntique/70 bg-emeraldCard font-display text-sm font-bold tracking-wider text-goldLuminous shadow-inner">KM</div>
+        <div>
+          <p class="font-display text-[11px] font-semibold uppercase tracking-[0.18em] text-goldAntique">Kalyani Botanical Archive &bull; Private Briefing</p>
+          <p class="font-sans text-xs text-inkMuted">Autonomous Attribution &amp; Sharing Walkthrough</p>
+        </div>
+      </div>
+      <div class="inline-flex items-center gap-2 rounded-full border border-goldAntique/35 bg-emeraldElevated px-3.5 py-1.5 font-sans text-xs font-medium text-goldLuminous">
+        <span class="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.8)]"></span>
+        <span>Unlisted Briefing &bull; Friction-Free Attribution</span>
+      </div>
+    </div>
+  </div>
+  <div class="mx-auto max-w-5xl px-4 pb-8 pt-10 sm:px-6 sm:pt-12">
+    <header class="mx-auto max-w-3xl text-center">
+      <div class="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full border border-goldAntique/80 bg-emeraldCard font-display text-xl font-bold tracking-widest text-goldLuminous shadow-[0_0_30px_rgba(203,178,121,0.16)]">KM</div>
+      <p class="font-display text-xs font-semibold uppercase tracking-[0.22em] text-goldAntique">Kalyani Botanical Archive &bull; Private Briefing</p>
+      <h1 class="mt-3 font-display text-3xl font-semibold leading-tight tracking-wide text-parchment sm:text-4xl md:text-[42px]">How This Autonomous Sponsoring System Works</h1>
+      <p class="mx-auto mt-4 max-w-2xl font-serif text-lg leading-relaxed text-inkMuted sm:text-xl">Listen to the audio below and follow the four numbered stations down the page&mdash;you are about to see the friction-free way for you to Sponsor new Team members into your organization, and where those new members also utilize the very same  duplicatable friction-free system to build your and their organization.</p>
+    </header>
+    <section aria-label="Kalyani Audio Walkthrough" class="mx-auto mt-8 max-w-3xl">
+      <div class="archival-card rounded-2xl p-5 sm:p-6">
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div class="flex items-center gap-3.5">
+            <button id="audioPlayBtn" type="button" aria-label="Play Kalyani audio briefing" class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-goldLuminous to-goldAntique text-emeraldDeep shadow-lg transition hover:brightness-105 active:scale-95">
+              <svg id="iconPlay" class="ml-0.5 h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              <svg id="iconPause" class="hidden h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+            </button>
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-display text-xs font-bold uppercase tracking-[0.14em] text-goldLuminous">A Message from Kalyani</span>
+                <span id="audioDurationChip" class="rounded bg-goldAntique/15 px-2 py-0.5 font-mono text-[11px] text-goldAntique">Voice Briefing</span>
+              </div>
+              <p class="mt-0.5 font-serif text-base text-parchment sm:text-lg">How This Autonomous System Works &amp; How It Will Benefit You</p>
+            </div>
+          </div>
+          <button id="transcriptToggleBtn" type="button" aria-expanded="false" aria-controls="transcriptPanel" class="inline-flex items-center justify-center gap-1.5 self-start rounded-lg border border-goldAntique/40 bg-emeraldDeep/70 px-3 py-2 font-sans text-xs font-semibold text-goldAntique transition hover:border-goldLuminous hover:text-goldLuminous sm:self-center">
+            <span id="transcriptToggleLabel">Read Transcript</span>
+            <svg id="transcriptChevron" class="h-3.5 w-3.5 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+          </button>
+        </div>
+        <div class="mt-4 flex items-center gap-3">
+          <span id="audioCurrentTime" class="w-10 font-mono text-xs">0:00</span>
+          <input id="audioScrub" type="range" min="0" max="0" value="0" aria-label="Audio progress" class="kalyani-scrub w-full">
+          <span id="audioDuration" class="w-10 text-right font-mono text-xs">0:00</span>
+          <audio id="briefingAudio" preload="metadata" src="https://kalyani-assets.b-cdn.net/partner-welcome-audio-v2.mp3"></audio>
+        </div>
+        <div class="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-goldAntique/15 pt-3.5">
+          <span class="jump-kicker font-sans text-[11px] uppercase tracking-wider">Jump to Station:</span>
+          <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Jump to journey step">
+            <button type="button" data-ops-jump="get-your-link" class="step-pill is-current rounded-full border border-goldLuminous bg-emeraldDeep px-2.5 py-1 font-mono text-xs font-semibold text-goldLuminous transition hover:border-goldLuminous">01 &bull; Your link</button>
+            <button type="button" data-ops-jump="share-blueprint" class="step-pill rounded-full border border-goldAntique/30 bg-emeraldDeep px-2.5 py-1 font-mono text-xs text-inkMuted transition hover:border-goldLuminous hover:text-goldLuminous">02 &bull; Blueprint</button>
+            <button type="button" data-ops-jump="invite-notes" class="step-pill rounded-full border border-goldAntique/30 bg-emeraldDeep px-2.5 py-1 font-mono text-xs text-inkMuted transition hover:border-goldLuminous hover:text-goldLuminous">03 &bull; Notes</button>
+            <button type="button" data-ops-jump="writing-posts" class="step-pill rounded-full border border-goldAntique/30 bg-emeraldDeep px-2.5 py-1 font-mono text-xs text-inkMuted transition hover:border-goldLuminous hover:text-goldLuminous">04 &bull; Posts</button>
+            <button type="button" data-ops-jump="see-which-posts" class="step-pill rounded-full border border-goldAntique/30 bg-emeraldDeep px-2.5 py-1 font-mono text-xs text-inkMuted transition hover:border-goldLuminous hover:text-goldLuminous">05 &bull; Visitors</button>
+          </div>
+        </div>
+        <div id="transcriptPanel" class="mt-4 hidden rounded-xl border border-goldAntique/20 bg-emeraldDeep/85 p-4 text-base leading-relaxed text-parchment/95">
+          <p class="mb-2 font-display text-[11px] font-semibold uppercase tracking-[0.16em] text-goldAntique">Spoken Briefing Transcript</p>
+          <p class="italic text-parchment/90">&ldquo;Namaste, my friend. Before I explain how our sharing system works, let me be completely honest with you: <strong>I built this house because I needed it.</strong> At my age, I have no desire to spend hours sitting at a computer&mdash;and like most good people, I had zero interest in becoming a pushy salesperson, hosting living-room parties, harassing friends, or trying to conquer the world with a single sheet of paper.</p>
+          <p class="mt-3 italic text-parchment/90">In fact, look at what just happened to you. You began at <strong>Step 01</strong>&mdash;YouTube, Facebook, TikTok, Instagram, Pinterest, a direct message, or a link inside the Blueprint&mdash;and clicked an Archive Partner&rsquo;s link. At <strong>Step 02</strong>, the house quietly remembered their Member ID in the background with zero popups. At <strong>Step 03</strong>, when you requested The Household Botanical Blueprint, their ID was stamped automatically onto Page 16. And at <strong>Step 04</strong>, if you ever open a wholesale account, d&#333;TERRA credits them automatically, pays commissions when purchases are made, and places you in their organization&mdash;and if you ever share your own link, the loop repeats for you.&rdquo;</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
 <main>
   <header class="ops-header">
     <h1>Partner Ops</h1>
     <p class="ops-sub">This is how you work it.</p>
   </header>
-
-  <div class="kalyani-audio-box" id="partnerWelcomeAudio">
-    <div class="kalyani-audio-header">
-      <span class="kalyani-audio-title">A message from Kalyani</span>
-      <span class="kalyani-audio-meta">Partner welcome</span>
-    </div>
-    <audio controls preload="metadata">
-      <source src="https://kalyani-assets.b-cdn.net/partner-welcome-audio-v2.mp3" type="audio/mpeg">
-    </audio>
-  </div>
-  <script>
-  (function(){
-    var box = document.getElementById("partnerWelcomeAudio");
-    if (!box) return;
-    var audio = box.querySelector("audio");
-    var meta = box.querySelector(".kalyani-audio-meta");
-    var FALLBACK = "4:32";
-    function show(clock){ meta.textContent = "Partner welcome \u2022 " + clock; }
-    function fromFile(){
-      if (!audio || !isFinite(audio.duration) || audio.duration <= 0) return false;
-      var mins = Math.floor(audio.duration / 60);
-      var secs = String(Math.floor(audio.duration % 60)).padStart(2, "0");
-      show(mins + ":" + secs);
-      return true;
-    }
-    if (fromFile()) return;
-    audio.addEventListener("loadedmetadata", fromFile);
-    audio.addEventListener("durationchange", fromFile);
-    audio.addEventListener("error", function(){ show(FALLBACK); });
-  })();
-  </script>
 
   <section class="hero" id="get-your-link">
     <p class="step-label">Step 01</p>
@@ -419,6 +458,101 @@ document.getElementById("partnerLogoutBtn").addEventListener("click", function()
   document.getElementById("protectedPortalContent").hidden = true;
   document.getElementById("partnerGateOverlay").hidden = false;
 });
+</script>
+<script>
+(function(){
+  var audio = document.getElementById("briefingAudio");
+  var playBtn = document.getElementById("audioPlayBtn");
+  var iconPlay = document.getElementById("iconPlay");
+  var iconPause = document.getElementById("iconPause");
+  var scrub = document.getElementById("audioScrub");
+  var timeLabel = document.getElementById("audioCurrentTime");
+  var durLabel = document.getElementById("audioDuration");
+  var chip = document.getElementById("audioDurationChip");
+  var transcriptBtn = document.getElementById("transcriptToggleBtn");
+  var transcriptLabel = document.getElementById("transcriptToggleLabel");
+  var transcriptChevron = document.getElementById("transcriptChevron");
+  var transcriptPanel = document.getElementById("transcriptPanel");
+  var FALLBACK = "4:32";
+  function clock(seconds){
+    var mins = Math.floor(seconds / 60);
+    var secs = String(Math.floor(seconds % 60)).padStart(2, "0");
+    return mins + ":" + secs;
+  }
+  function applyDuration(){
+    if (!audio || !isFinite(audio.duration) || audio.duration <= 0) return false;
+    var label = clock(audio.duration);
+    if (durLabel) durLabel.textContent = label;
+    if (chip) chip.textContent = label + " \u2022 Voice Briefing";
+    if (scrub) scrub.max = String(Math.floor(audio.duration));
+    return true;
+  }
+  if (audio) {
+    if (!applyDuration()) {
+      audio.addEventListener("loadedmetadata", applyDuration);
+      audio.addEventListener("durationchange", applyDuration);
+      audio.addEventListener("error", function(){
+        if (durLabel) durLabel.textContent = FALLBACK;
+        if (chip) chip.textContent = FALLBACK + " \u2022 Voice Briefing";
+      });
+    }
+    audio.addEventListener("timeupdate", function(){
+      if (timeLabel) timeLabel.textContent = clock(audio.currentTime || 0);
+      if (scrub && document.activeElement !== scrub) scrub.value = String(Math.floor(audio.currentTime || 0));
+    });
+    audio.addEventListener("play", function(){
+      iconPlay.classList.add("hidden");
+      iconPause.classList.remove("hidden");
+    });
+    audio.addEventListener("pause", function(){
+      iconPlay.classList.remove("hidden");
+      iconPause.classList.add("hidden");
+    });
+    audio.addEventListener("ended", function(){
+      if (scrub) scrub.value = "0";
+      if (timeLabel) timeLabel.textContent = "0:00";
+    });
+  }
+  if (playBtn && audio) {
+    playBtn.addEventListener("click", function(){
+      if (audio.paused) audio.play();
+      else audio.pause();
+    });
+  }
+  if (scrub && audio) {
+    scrub.addEventListener("input", function(){
+      var next = Number(scrub.value) || 0;
+      audio.currentTime = next;
+      if (timeLabel) timeLabel.textContent = clock(next);
+    });
+  }
+  if (transcriptBtn && transcriptPanel) {
+    transcriptBtn.addEventListener("click", function(){
+      var isHidden = transcriptPanel.classList.toggle("hidden");
+      transcriptBtn.setAttribute("aria-expanded", String(!isHidden));
+      if (transcriptLabel) transcriptLabel.textContent = isHidden ? "Read Transcript" : "Hide Transcript";
+      if (transcriptChevron) transcriptChevron.style.transform = isHidden ? "rotate(0deg)" : "rotate(180deg)";
+    });
+  }
+  document.querySelectorAll("[data-ops-jump]").forEach(function(pill){
+    pill.addEventListener("click", function(){
+      var id = pill.getAttribute("data-ops-jump");
+      var target = document.getElementById(id);
+      document.querySelectorAll("[data-ops-jump]").forEach(function(other){
+        var on = other === pill;
+        other.classList.toggle("is-current", on);
+        other.classList.toggle("border-goldLuminous", on);
+        other.classList.toggle("text-goldLuminous", on);
+        other.classList.toggle("font-semibold", on);
+        other.classList.toggle("text-inkMuted", !on);
+        other.classList.toggle("border-goldAntique/30", !on);
+      });
+      if (!target) return;
+      if (target.tagName === "DETAILS") target.open = true;
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
+})();
 </script>
 </body>
 </html>

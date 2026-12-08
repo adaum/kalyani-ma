@@ -91,42 +91,41 @@ main{flex:1;width:100%;max-width:720px;min-width:0;margin:0 auto;padding:28px 20
   line-height:1.65;
   color:#B8C4BC;
 }
-.kalyani-audio-box{
-  margin:0 0 28px;
-  padding:16px 18px;
-  background:var(--bg-card-subtle);
-  border:1px solid var(--border-gold);
-  border-left:3px solid var(--accent-gold);
-  border-radius:6px;
+#opsBriefing{
+  max-width:100%;
+  overflow-x:clip;
+  color:#E8E6DF;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(203,178,121,0.08) 0%, rgba(7,12,8,0) 52%),
+    radial-gradient(circle at 15% 45%, rgba(24,48,32,0.28) 0%, rgba(7,12,8,0) 45%),
+    #070C08;
 }
-.kalyani-audio-header{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-  margin-bottom:10px;
-  flex-wrap:wrap;
+#opsBriefing button{font:inherit;border:0;background:none;color:inherit;padding:0;cursor:pointer;}
+#opsBriefing .archival-card{
+  background:linear-gradient(180deg, rgba(15,26,18,0.94) 0%, rgba(11,20,14,0.98) 100%);
+  border:1px solid rgba(203,178,121,0.32);
+  box-shadow:0 22px 54px rgba(0,0,0,0.65), inset 0 1px 0 rgba(242,202,118,0.14);
 }
-.kalyani-audio-title{
-  font-family:'Newsreader',Georgia,serif;
-  font-size:18px;
-  font-weight:600;
-  color:#fff;
+#opsBriefing .kalyani-scrub{
+  -webkit-appearance:none;appearance:none;
+  background:rgba(203,178,121,0.22);
+  height:5px;border-radius:999px;cursor:pointer;
 }
-.kalyani-audio-meta{
-  font-family:'JetBrains Mono',monospace;
-  font-size:11.5px;
-  color:var(--accent-gold);
-  letter-spacing:0.04em;
-  text-transform:uppercase;
+#opsBriefing .kalyani-scrub::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;
+  width:14px;height:14px;border-radius:50%;
+  background:#F2CA76;border:2px solid #070C08;
+  box-shadow:0 0 8px rgba(242,202,118,0.6);
 }
-.kalyani-audio-box audio{
-  width:100%;
-  height:38px;
-  border-radius:4px;
-  outline:none;
-  display:block;
+#opsBriefing .kalyani-scrub::-moz-range-thumb{
+  width:14px;height:14px;border-radius:50%;
+  background:#F2CA76;border:2px solid #070C08;
+  box-shadow:0 0 8px rgba(242,202,118,0.6);
 }
+#opsBriefing .jump-kicker,
+#opsBriefing #audioCurrentTime,
+#opsBriefing #audioDuration,
+#opsBriefing .step-pill.text-inkMuted{color:#C9C6BC;}
 .step-label{
   display:flex;
   align-items:center;
@@ -520,8 +519,6 @@ footer{
   .hero{padding:22px 18px 20px;}
   .ops-header{margin-bottom:22px;}
   .ops-sub,.step-copy,.hero-lead{font-size:17px;}
-  .kalyani-audio-header{align-items:flex-start;}
-  .kalyani-audio-box{padding:14px 14px 12px;}
   section.station{padding:20px 18px 18px;}
   details.station summary{padding:18px 46px 16px 18px;}
   details.station summary::after{right:18px;top:28px;}
