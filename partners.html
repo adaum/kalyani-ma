@@ -21,7 +21,7 @@ function init_tracer() {
 }
 </script>
 </head>
-<body>
+<body class="ops-page">
 
 <div id="partnerGateOverlay" role="dialog" aria-modal="true" aria-labelledby="partnerGateTitle">
   <form class="gate-card" id="partnerGateForm" novalidate>
@@ -43,17 +43,6 @@ function init_tracer() {
 </div>
 
 <div id="protectedPortalContent" hidden>
-<nav class="top-nav">
-  <div class="nav-wrap">
-    <a class="brand" href="/">
-      <span class="seal">KM</span>
-      <span class="brand-text">Kalyani Ma</span>
-    </a>
-    <div class="nav-right">
-      <button type="button" class="logout-link" id="partnerLogoutBtn">Log Out</button>
-    </div>
-  </div>
-</nav>
 <div id="opsBriefing">
   <div class="border-b border-goldAntique/20 bg-emeraldDeep/90 backdrop-blur-sm">
     <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
@@ -70,14 +59,14 @@ function init_tracer() {
       </div>
     </div>
   </div>
-  <div class="mx-auto max-w-5xl px-4 pb-8 pt-10 sm:px-6 sm:pt-12">
+  <div class="mx-auto max-w-5xl px-4 pb-0 pt-10 sm:px-6 sm:pt-12">
     <header class="mx-auto max-w-3xl text-center">
       <div class="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full border border-goldAntique/80 bg-emeraldCard font-display text-xl font-bold tracking-widest text-goldLuminous shadow-[0_0_30px_rgba(203,178,121,0.16)]">KM</div>
       <p class="font-display text-xs font-semibold uppercase tracking-[0.22em] text-goldAntique">Kalyani Botanical Archive &bull; Private Briefing</p>
       <h1 class="mt-3 font-display text-3xl font-semibold leading-tight tracking-wide text-parchment sm:text-4xl md:text-[42px]">How This Autonomous Sponsoring System Works</h1>
       <p class="mx-auto mt-4 max-w-2xl font-serif text-lg leading-relaxed text-inkMuted sm:text-xl">Listen to the audio below and follow the four numbered stations down the page&mdash;you are about to see the friction-free way for you to Sponsor new Team members into your organization, and where those new members also utilize the very same  duplicatable friction-free system to build your and their organization.</p>
     </header>
-    <section aria-label="Kalyani Audio Walkthrough" class="mx-auto mt-8 max-w-3xl">
+    <section aria-label="Kalyani Audio Walkthrough" class="ops-rail mx-auto mt-8">
       <div class="archival-card rounded-2xl p-5 sm:p-6">
         <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div class="flex items-center gap-3.5">
@@ -123,12 +112,8 @@ function init_tracer() {
     </section>
   </div>
 </div>
-<main>
-  <header class="ops-header">
-    <h1>Partner Ops</h1>
-    <p class="ops-sub">This is how you work it.</p>
-  </header>
-
+<div class="station-connector" aria-hidden="true"></div>
+<main class="ops-column">
   <section class="hero" id="get-your-link">
     <p class="step-label">Step 01</p>
     <h2 class="station-title">Get your link</h2>
@@ -142,6 +127,7 @@ function init_tracer() {
       <button class="btn-copy" type="button" id="copyBtn">Copy Link</button>
     </div>
   </section>
+  <div class="station-connector" aria-hidden="true"></div>
 
   <section class="station" id="share-blueprint">
     <p class="step-label">Step 02</p>
@@ -149,6 +135,7 @@ function init_tracer() {
     <p class="step-copy">Your Member ID is printed on the last page, so you still get the credit.</p>
     <a href="#memberId" target="_blank" rel="noopener" class="pdf-btn" id="stampedPdfBtn">Download my Blueprint PDF</a>
   </section>
+  <div class="station-connector" aria-hidden="true"></div>
 
   <details class="station" id="invite-notes">
     <summary>
@@ -174,6 +161,7 @@ function init_tracer() {
       </div>
     </div>
   </details>
+  <div class="station-connector" aria-hidden="true"></div>
 
   <details class="station" id="writing-posts">
     <summary>
@@ -188,6 +176,7 @@ https://kalyanima.in/?ref=&lt;your ID#&gt;</div>
       <p class="ai-open-line"><a id="openGrokBtn" href="https://grok.com" target="_blank" rel="noopener">Open Grok</a> <span aria-hidden="true">&middot;</span> <a id="openChatgptBtn" href="https://chatgpt.com" target="_blank" rel="noopener">Open ChatGPT</a></p>
     </div>
   </details>
+  <div class="station-connector" aria-hidden="true"></div>
 
   <details class="station" id="see-which-posts">
     <summary>
@@ -440,7 +429,8 @@ https://kalyanima.in/?ref=&lt;your ID#&gt;</div>
 })();
 </script>
 <script>
-document.getElementById("partnerLogoutBtn").addEventListener("click", function(){
+var partnerLogoutBtn = document.getElementById("partnerLogoutBtn");
+if (partnerLogoutBtn) partnerLogoutBtn.addEventListener("click", function(){
   try {
     localStorage.removeItem("km_partner_unlocked");
     localStorage.removeItem("km_verified_member_id");
