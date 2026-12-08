@@ -129,6 +129,23 @@
       border: 1px solid #CBB279;
       box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55);
     }
+
+    /* Quiet mono labels stay readable without matching body copy */
+    #audioCurrentTime,
+    #audioDuration,
+    .jump-kicker,
+    .step-pill.text-inkMuted {
+      color: #C9C6BC;
+    }
+
+    .member-note {
+      margin-top: 16px;
+      border: 1px solid rgba(212, 175, 95, 0.6);
+      background: #1A2820;
+      border-radius: 8px;
+      padding: 16px 18px;
+      color: #F3F1EA;
+    }
   
   .is-active-step { border-color: #F2CA76 !important; box-shadow: 0 0 0 1px rgba(242,202,118,0.45), 0 0 36px rgba(242,202,118,0.18) !important; opacity: 1 !important; transition: all 0.35s ease; }
   [data-step-card]:not(.is-active-step) { opacity: 0.72; transition: all 0.35s ease; }
@@ -236,7 +253,7 @@
 
         <!-- Scrub Bar & Simulated Sync Indicator -->
         <div class="mt-4 flex items-center gap-3">
-          <span id="audioCurrentTime" class="w-10 font-mono text-xs text-inkMuted">0:00</span>
+          <span id="audioCurrentTime" class="w-10 font-mono text-xs">0:00</span>
           <input
             id="audioScrub"
             type="range"
@@ -246,13 +263,13 @@
             aria-label="Audio progress"
             class="kalyani-scrub w-full"
           />
-          <span id="audioDuration" class="w-10 text-right font-mono text-xs text-inkMuted">2:56</span>
+          <span id="audioDuration" class="w-10 text-right font-mono text-xs">2:56</span>
           <audio id="briefingAudio" preload="metadata" src="https://kalyani-assets.b-cdn.net/info-page.mp3"></audio>
         </div>
 
         <!-- Quick Step Anchor Strip (Lets listener or reviewer test jumping/highlighting) -->
         <div class="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-goldAntique/15 pt-3.5">
-          <span class="font-sans text-[11px] uppercase tracking-wider text-inkMuted">
+          <span class="jump-kicker font-sans text-[11px] uppercase tracking-wider">
             Jump to Station:
           </span>
           <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Jump to journey step">
@@ -634,14 +651,14 @@
           <div class="space-y-2.5">
             <div class="flex items-center gap-3 rounded-xl border border-goldAntique/25 bg-emeraldDeep/90 px-3.5 py-2.5">
               <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-goldAntique/20 font-mono text-xs font-bold text-goldLuminous">1</span>
-              <p class="font-sans text-xs text-parchment sm:text-sm">
+              <p class="font-sans text-xs text-inkMuted sm:text-sm">
                 <strong>Referral Credited:</strong> Enroller &amp; sponsor ID attached automatically.
               </p>
             </div>
 
             <div class="flex items-center gap-3 rounded-xl border border-goldAntique/25 bg-emeraldDeep/90 px-3.5 py-2.5">
               <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-goldAntique/20 font-mono text-xs font-bold text-goldLuminous">2</span>
-              <p class="font-sans text-xs text-parchment sm:text-sm">
+              <p class="font-sans text-xs text-inkMuted sm:text-sm">
                 <strong>Commission &amp; Placement:</strong> Partner earns when orders are placed and welcomes you to their organization.
               </p>
             </div>
@@ -670,7 +687,7 @@
         <h2 class="mt-2 font-display text-2xl font-semibold text-parchment">
           No selling. no pressure. no hassles
         </h2>
-        <div class="mx-auto mt-4 max-w-2xl text-left font-serif text-lg leading-relaxed text-inkMuted"><p>The process is simple&mdash;and that&rsquo;s the beauty of it. No selling, no hassling your friends or family, no parties, and no cold outreach required. You basically follow the exact flow that brought you here. Like I mentioned in the audio, you are here so you know it works. It&rsquo;s all explained and clearly laid out in the Partner Ops area.</p><p class="mt-4"><span class="font-bold text-goldLuminous" style="color:#D9A84E;">*</span>Please note that you must already be a d&#333;TERRA member to enter the Partner Ops area, as we use your d&#333;TERRA Member ID and enrollment email to confirm that you have joined.</p><p class="mt-4 italic text-goldLuminous" style="color:#F2CA76;">Hope to see you soon, &mdash; Kalyani Ma</p></div>
+        <div class="mx-auto mt-4 max-w-2xl text-left font-serif text-lg leading-relaxed text-inkMuted"><p>The process is simple&mdash;and that&rsquo;s the beauty of it. No selling, no hassling your friends or family, no parties, and no cold outreach required. You basically follow the exact flow that brought you here. Like I mentioned in the audio, you are here so you know it works. It&rsquo;s all explained and clearly laid out in the Partner Ops area.</p><p class="member-note"><span class="font-bold text-goldLuminous" style="color:#D9A84E;">*</span>Please note that you must already be a d&#333;TERRA member to enter the Partner Ops area, as we use your d&#333;TERRA Member ID and enrollment email to confirm that you have joined.</p><p class="mt-4 italic text-goldLuminous" style="color:#F2CA76;">Hope to see you soon, &mdash; Kalyani Ma</p></div>
 
         <div class="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <a

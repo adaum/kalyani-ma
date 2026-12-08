@@ -12,7 +12,7 @@ module.exports = {
         parchmentWarm: '#F3ECE0',
         goldAntique: '#CBB279',
         goldLuminous: '#F2CA76',
-        inkMuted: '#B8C4BC',
+        inkMuted: '#E8E6DF',
       },
       fontFamily: {
         display: ['Cinzel', 'Georgia', 'serif'],
