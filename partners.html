@@ -43,17 +43,6 @@ function init_tracer() {
 </div>
 
 <div id="protectedPortalContent" hidden>
-<nav class="top-nav">
-  <div class="nav-wrap">
-    <a class="brand" href="/">
-      <span class="seal">KM</span>
-      <span class="brand-text">Kalyani Ma</span>
-    </a>
-    <div class="nav-right">
-      <button type="button" class="logout-link" id="partnerLogoutBtn">Log Out</button>
-    </div>
-  </div>
-</nav>
 <div id="opsBriefing">
   <div class="border-b border-goldAntique/20 bg-emeraldDeep/90 backdrop-blur-sm">
     <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
@@ -77,7 +66,7 @@ function init_tracer() {
       <h1 class="mt-3 font-display text-3xl font-semibold leading-tight tracking-wide text-parchment sm:text-4xl md:text-[42px]">How This Autonomous Sponsoring System Works</h1>
       <p class="mx-auto mt-4 max-w-2xl font-serif text-lg leading-relaxed text-inkMuted sm:text-xl">Listen to the audio below and follow the four numbered stations down the page&mdash;you are about to see the friction-free way for you to Sponsor new Team members into your organization, and where those new members also utilize the very same  duplicatable friction-free system to build your and their organization.</p>
     </header>
-    <section aria-label="Kalyani Audio Walkthrough" class="mx-auto mt-8 max-w-3xl">
+    <section aria-label="Kalyani Audio Walkthrough" class="ops-rail mx-auto mt-8">
       <div class="archival-card rounded-2xl p-5 sm:p-6">
         <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div class="flex items-center gap-3.5">
@@ -123,7 +112,8 @@ function init_tracer() {
     </section>
   </div>
 </div>
-<main>
+<div class="hero-fade" aria-hidden="true"></div>
+<main class="ops-column">
   <header class="ops-header">
     <h1>Partner Ops</h1>
     <p class="ops-sub">This is how you work it.</p>
@@ -440,7 +430,8 @@ https://kalyanima.in/?ref=&lt;your ID#&gt;</div>
 })();
 </script>
 <script>
-document.getElementById("partnerLogoutBtn").addEventListener("click", function(){
+var partnerLogoutBtn = document.getElementById("partnerLogoutBtn");
+if (partnerLogoutBtn) partnerLogoutBtn.addEventListener("click", function(){
   try {
     localStorage.removeItem("km_partner_unlocked");
     localStorage.removeItem("km_verified_member_id");

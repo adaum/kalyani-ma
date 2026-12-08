@@ -12,6 +12,8 @@
   --border-gold:rgba(203,178,121,0.32);
   --green-badge:#152B1E;
   --green-text:#52B77C;
+  --ops-rail:48rem;
+  --ops-gutter:16px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{overflow-x:clip;}
@@ -126,6 +128,19 @@ main{flex:1;width:100%;max-width:720px;min-width:0;margin:0 auto;padding:28px 20
 #opsBriefing #audioCurrentTime,
 #opsBriefing #audioDuration,
 #opsBriefing .step-pill.text-inkMuted{color:#C9C6BC;}
+#opsBriefing .ops-rail{width:100%;max-width:var(--ops-rail);margin-left:auto;margin-right:auto;}
+.hero-fade{
+  height:180px;
+  margin-top:-1px;
+  background:linear-gradient(to bottom,#070C08 0%,rgba(7,12,8,0) 100%);
+  pointer-events:none;
+}
+main.ops-column{
+  width:min(var(--ops-rail),calc(100% - (var(--ops-gutter) * 2)));
+  max-width:var(--ops-rail);
+  padding-left:0;
+  padding-right:0;
+}
 .step-label{
   display:flex;
   align-items:center;
