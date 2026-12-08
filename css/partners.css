@@ -28,6 +28,12 @@ body{
   display:flex;
   flex-direction:column;
 }
+body.ops-page{
+  background:
+    radial-gradient(circle at 50% 0%, rgba(203,178,121,0.08) 0%, rgba(7,12,8,0) 52%),
+    radial-gradient(circle at 15% 45%, rgba(24,48,32,0.28) 0%, rgba(7,12,8,0) 45%),
+    #070C08;
+}
 .top-nav{
   border-bottom:1px solid rgba(203,178,121,0.22);
   padding:14px 24px;
@@ -97,10 +103,7 @@ main{flex:1;width:100%;max-width:720px;min-width:0;margin:0 auto;padding:28px 20
   max-width:100%;
   overflow-x:clip;
   color:#E8E6DF;
-  background:
-    radial-gradient(circle at 50% 0%, rgba(203,178,121,0.08) 0%, rgba(7,12,8,0) 52%),
-    radial-gradient(circle at 15% 45%, rgba(24,48,32,0.28) 0%, rgba(7,12,8,0) 45%),
-    #070C08;
+  background:transparent;
 }
 #opsBriefing button{font:inherit;border:0;background:none;color:inherit;padding:0;cursor:pointer;}
 #opsBriefing .archival-card{
@@ -129,15 +132,18 @@ main{flex:1;width:100%;max-width:720px;min-width:0;margin:0 auto;padding:28px 20
 #opsBriefing #audioDuration,
 #opsBriefing .step-pill.text-inkMuted{color:#C9C6BC;}
 #opsBriefing .ops-rail{width:100%;max-width:var(--ops-rail);margin-left:auto;margin-right:auto;}
-.hero-fade{
-  height:180px;
-  margin-top:-1px;
-  background:linear-gradient(to bottom,#070C08 0%,rgba(7,12,8,0) 100%);
-  pointer-events:none;
+.station-connector{
+  width:1px;
+  height:40px;
+  margin:0 auto;
+  background:linear-gradient(to bottom, rgba(203,178,121,0.6), #F2CA76);
 }
+main.ops-column .hero,
+main.ops-column .station{margin-bottom:0;}
 main.ops-column{
   width:min(var(--ops-rail),calc(100% - (var(--ops-gutter) * 2)));
   max-width:var(--ops-rail);
+  padding-top:0;
   padding-left:0;
   padding-right:0;
 }
@@ -183,14 +189,14 @@ main.ops-column{
   font-family:'Newsreader',Georgia,serif;
   font-size:18px;
   line-height:1.65;
-  color:#B8C4BC;
+  color:#E8E6DF;
   margin:0 0 16px;
 }
 .hero-lead{
   font-family:'Newsreader',Georgia,serif;
   font-size:18px;
   line-height:1.65;
-  color:#B8C4BC;
+  color:#E8E6DF;
   margin:0 0 22px;
 }
 .station{
