@@ -91,7 +91,15 @@ main{flex:1;width:100%;max-width:720px;min-width:0;margin:0 auto;padding:28px 20
   line-height:1.65;
   color:#B8C4BC;
 }
-#opsBriefing{max-width:100%;overflow-x:clip;color:#E8E6DF;}
+#opsBriefing{
+  max-width:100%;
+  overflow-x:clip;
+  color:#E8E6DF;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(203,178,121,0.08) 0%, rgba(7,12,8,0) 52%),
+    radial-gradient(circle at 15% 45%, rgba(24,48,32,0.28) 0%, rgba(7,12,8,0) 45%),
+    #070C08;
+}
 #opsBriefing button{font:inherit;border:0;background:none;color:inherit;padding:0;cursor:pointer;}
 #opsBriefing .archival-card{
   background:linear-gradient(180deg, rgba(15,26,18,0.94) 0%, rgba(11,20,14,0.98) 100%);
