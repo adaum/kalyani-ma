@@ -1,6 +1,6 @@
 const fs = require('fs');
 const path = require('path');
-const { PDFDocument, rgb, StandardFonts } = require('pdf-lib');
+const { PDFDocument, PDFName, PDFFont, rgb } = require('pdf-lib');
 
 const DEFAULT_REF = '44405';
 
@@ -25,6 +25,18 @@ module.exports = async function handler(req, res) {
     const lastPage = pages[pages.length - 1];
     const { width } = lastPage.getSize();
 
+    const resources = lastPage.node.Resources();
+    const fontDict = resources.lookup(PDFName.of('Font'));
+    let inheritedFont = null;
+    for (const [key, ref] of fontDict.entries()) {
+      const fObj = pdfDoc.context.lookup(ref);
+      const baseFont = fObj?.get(PDFName.of('BaseFont'))?.toString() || '';
+      if (baseFont.includes('Inter')) {
+        inheritedFont = PDFFont.of(ref, pdfDoc);
+        break;
+      }
+    }
+
     const uriAction = pdfDoc.context.obj({
       Type: 'Action',
       S: 'URI',
@@ -44,14 +56,30 @@ module.exports = async function handler(req, res) {
       lastPage.node.set(pdfDoc.context.obj('Annots'), pdfDoc.context.obj([linkAnnot]));
     }
 
-    const fontFooter = await pdfDoc.embedFont(StandardFonts.Helvetica);
-    lastPage.drawText(`-${cleanRef}`, {
-      x: 244,
-      y: 38.0,
-      size: 7.5,
-      font: fontFooter,
-      color: rgb(0.41, 0.44, 0.41),
-    });
+    const fontSize = 5.75;
+    const tracking = 0.85;
+    let cursorX = 55.0;
+    for (const ch of 'DOC #:') {
+      lastPage.drawText(ch, {
+        x: cursorX,
+        y: 40.5,
+        size: fontSize,
+        ...(inheritedFont ? { font: inheritedFont } : {}),
+        color: rgb(0.361, 0.400, 0.369),
+      });
+      cursorX += (inheritedFont ? inheritedFont.widthOfTextAtSize(ch, fontSize) : 4.0) + tracking;
+    }
+    cursorX -= 0.8;
+    for (const ch of `${cleanRef}`) {
+      lastPage.drawText(ch, {
+        x: cursorX,
+        y: 40.5,
+        size: fontSize,
+        ...(inheritedFont ? { font: inheritedFont } : {}),
+        color: rgb(0.361, 0.400, 0.369),
+      });
+      cursorX += (inheritedFont ? inheritedFont.widthOfTextAtSize(ch, fontSize) : 4.0) + tracking;
+    }
 
     const pdfBytes = await pdfDoc.save();
 
