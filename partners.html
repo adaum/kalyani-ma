@@ -96,11 +96,11 @@ function init_tracer() {
         <div class="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-goldAntique/15 pt-3.5">
           <span class="jump-kicker font-sans text-[11px] uppercase tracking-wider">Jump to Station:</span>
           <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Jump to journey step">
-            <button type="button" data-ops-jump="get-your-link" class="step-pill is-current rounded-full border border-goldLuminous bg-emeraldDeep px-2.5 py-1 font-mono text-xs font-semibold text-goldLuminous transition hover:border-goldLuminous">01 &bull; Your link</button>
-            <button type="button" data-ops-jump="share-blueprint" class="step-pill rounded-full border border-goldAntique/30 bg-emeraldDeep px-2.5 py-1 font-mono text-xs text-inkMuted transition hover:border-goldLuminous hover:text-goldLuminous">02 &bull; Blueprint</button>
-            <button type="button" data-ops-jump="invite-notes" class="step-pill rounded-full border border-goldAntique/30 bg-emeraldDeep px-2.5 py-1 font-mono text-xs text-inkMuted transition hover:border-goldLuminous hover:text-goldLuminous">03 &bull; Notes</button>
-            <button type="button" data-ops-jump="writing-posts" class="step-pill rounded-full border border-goldAntique/30 bg-emeraldDeep px-2.5 py-1 font-mono text-xs text-inkMuted transition hover:border-goldLuminous hover:text-goldLuminous">04 &bull; Posts</button>
-            <button type="button" data-ops-jump="see-which-posts" class="step-pill rounded-full border border-goldAntique/30 bg-emeraldDeep px-2.5 py-1 font-mono text-xs text-inkMuted transition hover:border-goldLuminous hover:text-goldLuminous">05 &bull; Visitors</button>
+            <button type="button" data-ops-jump="get-your-link" class="step-pill is-current rounded-full border border-goldLuminous bg-emeraldDeep px-2.5 py-1 font-mono text-xs font-semibold text-goldLuminous transition hover:border-goldLuminous">01. Your Link</button>
+            <button type="button" data-ops-jump="share-blueprint" class="step-pill rounded-full border border-goldAntique/30 bg-emeraldDeep px-2.5 py-1 font-mono text-xs text-inkMuted transition hover:border-goldLuminous hover:text-goldLuminous">02. Blueprint</button>
+            <button type="button" data-ops-jump="see-which-posts" class="step-pill rounded-full border border-goldAntique/30 bg-emeraldDeep px-2.5 py-1 font-mono text-xs text-inkMuted transition hover:border-goldLuminous hover:text-goldLuminous">03. Trackers</button>
+            <button type="button" data-ops-jump="invite-notes" class="step-pill rounded-full border border-goldAntique/30 bg-emeraldDeep px-2.5 py-1 font-mono text-xs text-inkMuted transition hover:border-goldLuminous hover:text-goldLuminous">04. Notes</button>
+            <button type="button" data-ops-jump="writing-posts" class="step-pill rounded-full border border-goldAntique/30 bg-emeraldDeep px-2.5 py-1 font-mono text-xs text-inkMuted transition hover:border-goldLuminous hover:text-goldLuminous">05. Posts</button>
           </div>
         </div>
         <div id="transcriptPanel" class="mt-4 hidden rounded-xl border border-goldAntique/20 bg-emeraldDeep/85 p-4 text-base leading-relaxed text-parchment/95">
@@ -130,18 +130,42 @@ function init_tracer() {
   <div class="station-connector" aria-hidden="true"></div>
 
   <section class="station" id="share-blueprint">
-    <p class="step-label">Step 02</p>
+    <p class="step-label">Step 02 <span class="opt-tag">Optional</span></p>
     <h2 class="station-title">Share the Blueprint PDF</h2>
     <p class="step-copy">Your Member ID is printed on the last page, so you still get the credit.</p>
     <a href="#memberId" target="_blank" rel="noopener" class="pdf-btn" id="stampedPdfBtn">Download my Blueprint PDF</a>
   </section>
   <div class="station-connector" aria-hidden="true"></div>
 
-  <details class="station" id="invite-notes">
+  <details class="station" id="see-which-posts">
     <summary>
       <span class="step-label">Step 03 <span class="opt-tag">Optional</span></span>
+      <h2 class="station-title">See which posts bring visitors</h2>
+      <span class="step-copy">This counts how many times someone clicks the link in a post. It does not count how many people opened the post itself.</span>
+    </summary>
+    <div class="station-body">
+      <ol class="see-steps">
+        <li class="see-step">Copy your Kalyani link.
+          <button type="button" class="step-btn" id="copyKalyaniLinkBtn">Copy your Kalyani link</button>
+        </li>
+        <li class="see-step">Open the short link and tracking site and sign up with your name, email, and a password. Your partner code is filled in for you.
+          <a class="step-btn" href="https://gozhc.com/signup?code=KALYANI-JGHW-G7GF" target="_blank" rel="noopener">Join Shortlink/Tracking Site</a>
+        </li>
+        <li class="see-step">Make a short link there and paste your Kalyani link into it.</li>
+        <li class="see-step">Use that short link in your posts. Check back anytime to see how many clicks each one got.</li>
+      </ol>
+      <div class="shortlink-field">
+        <label id="aiCustomShortLinkLabel" for="aiCustomShortLink">Got a short link? Paste it here and your AI helper message will use it.</label>
+        <input id="aiCustomShortLink" name="aiCustomShortLink" type="url" inputmode="url" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="Paste your short link here">
+      </div>
+    </div>
+  </details>
+  <div class="station-connector" aria-hidden="true"></div>
+  <details class="station" id="invite-notes">
+    <summary>
+      <span class="step-label">Step 04 <span class="opt-tag">Optional</span></span>
       <h2 class="station-title">Ready-to-send invite notes</h2>
-      <span class="step-copy">Copy a note, or rewrite it in your own words. Your link is filled in from the Member ID above.</span>
+      <span class="step-copy">Copy a note, or rewrite it in your own words. Your link is filled in from the Member ID above. A short link pasted in the step above replaces it.</span>
     </summary>
     <div class="station-body">
       <div class="script-box">
@@ -165,7 +189,7 @@ function init_tracer() {
 
   <details class="station" id="writing-posts">
     <summary>
-      <span class="step-label">Step 04 <span class="opt-tag">Optional</span></span>
+      <span class="step-label">Step 05 <span class="opt-tag">Optional</span></span>
       <h2 class="station-title">AI helper for writing posts</h2>
       <span class="step-copy">Copy this message, paste it into Grok or ChatGPT, and it will write a week of posts for you.</span>
     </summary>
@@ -176,43 +200,6 @@ https://kalyanima.in/?ref=&lt;your ID#&gt;</div>
       <p class="ai-open-line"><a id="openGrokBtn" href="https://grok.com" target="_blank" rel="noopener">Open Grok</a> <span aria-hidden="true">&middot;</span> <a id="openChatgptBtn" href="https://chatgpt.com" target="_blank" rel="noopener">Open ChatGPT</a></p>
     </div>
   </details>
-  <div class="station-connector" aria-hidden="true"></div>
-
-  <details class="station" id="see-which-posts">
-    <summary>
-      <span class="step-label">Step 05 <span class="opt-tag">Optional</span></span>
-      <h2 class="station-title">See which posts bring visitors</h2>
-      <span class="step-copy">This counts how many times someone clicks the link in a post. It does not count how many people opened the post itself.</span>
-    </summary>
-    <div class="station-body">
-      <ol class="see-steps">
-        <li class="see-step">Copy your Kalyani link.
-          <button type="button" class="step-btn" id="copyKalyaniLinkBtn">Copy your Kalyani link</button>
-        </li>
-        <li class="see-step">Open the short link and tracking site and sign up with your name, email, and a password. Your partner code is filled in for you.
-          <a class="step-btn" href="https://gozhc.com/signup?code=KALYANI-JGHW-G7GF" target="_blank" rel="noopener">Join Shortlink/Tracking Site</a>
-        </li>
-        <li class="see-step">Make a short link there and paste your Kalyani link into it.</li>
-        <li class="see-step">Use that short link in your posts. Check back anytime to see how many clicks each one got.</li>
-      </ol>
-      <div class="shortlink-field">
-        <label id="aiCustomShortLinkLabel" for="aiCustomShortLink">Got a short link? Paste it here and your AI helper message will use it.</label>
-        <input id="aiCustomShortLink" name="aiCustomShortLink" type="url" inputmode="url" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="Paste your short link here">
-      </div>
-    </div>
-  </details>
-  <div class="station-connector" aria-hidden="true"></div>
-
-  <section class="ops-closing" aria-label="Closing Note">
-    <div class="ops-closing-card">
-      <div class="ops-closing-seal" aria-hidden="true">KM</div>
-      <p class="ops-closing-eyebrow">PLACEHOLDER EYEBROW</p>
-      <h2 class="ops-closing-title">Placeholder title</h2>
-      <p class="ops-closing-body">Placeholder summary — final text coming.</p>
-      <p class="ops-closing-note">Placeholder note.</p>
-      <p class="ops-closing-sign">Hope to see you soon, &mdash; Kalyani Ma</p>
-    </div>
-  </section>
 
   <div class="more-links">
     <p>How you get paid is on <a href="/how-you-earn">its own page</a>.</p>
@@ -286,6 +273,20 @@ https://kalyanima.in/?ref=&lt;your ID#&gt;</div>
     }
   }
 
+  function pastedShortLink(){
+    const el = document.getElementById("aiCustomShortLink");
+    return customShareUrl(el ? el.value : "");
+  }
+  function toolUrl(){
+    return pastedShortLink() || shareUrl(cleanId());
+  }
+  function noteText(template){
+    return template + toolUrl();
+  }
+  function renderNotes(){
+    notes.forEach(function(x){ if (x.el) x.el.textContent = noteText(x.t); });
+  }
+
   function updateLink(){
     const clean = cleanId();
     if (input && input.value !== clean) input.value = clean;
@@ -296,7 +297,7 @@ https://kalyanima.in/?ref=&lt;your ID#&gt;</div>
       funnelEl.textContent = shareUrl(clean);
       funnelEl.classList.toggle("is-placeholder", !clean);
     }
-    notes.forEach(function(x){ if (x.el) x.el.textContent = x.t + shareUrl(clean); });
+    renderNotes();
     if (pBtn) pBtn.href = pdfHref(clean);
   }
 
@@ -354,15 +355,17 @@ https://kalyanima.in/?ref=&lt;your ID#&gt;</div>
 
   document.querySelectorAll("[data-copy-target]").forEach(function(btn){
     btn.addEventListener("click", function(){
-      const el = document.getElementById(btn.getAttribute("data-copy-target"));
-      if (!el) return;
+      const id = btn.getAttribute("data-copy-target");
+      const note = notes.find(function(x){ return x.el && x.el.id === id; });
+      if (!note) return;
       const orig = btn.getAttribute("data-copy-label") || "Copy Note";
       btn.setAttribute("data-copy-label", orig);
-      if (!cleanId() || el.textContent.indexOf("<your ID#>") !== -1) {
+      const text = noteText(note.t);
+      if (text.indexOf("<your ID#>") !== -1) {
         showNeedId(btn);
         return;
       }
-      copyText(el.textContent.trim(), btn, orig);
+      copyText(text, btn, orig);
     });
   });
 
@@ -385,15 +388,16 @@ https://kalyanima.in/?ref=&lt;your ID#&gt;</div>
     } catch (e) { return ""; }
   }
   function currentShare(){
-    return customShareUrl(shortEl ? shortEl.value : "") || shareUrl(cleanId());
+    return toolUrl();
   }
   function messageText(){
     return PROMPT_PREFIX.trimEnd() + "\n" + currentShare();
   }
   function aiReady(){
-    return !!(cleanId() || customShareUrl(shortEl ? shortEl.value : ""));
+    return !!(cleanId() || pastedShortLink());
   }
   function syncAi(){
+    renderNotes();
     const text = messageText();
     if (promptEl) promptEl.textContent = text;
     const q = encodeURIComponent(text);
@@ -416,7 +420,7 @@ https://kalyanima.in/?ref=&lt;your ID#&gt;</div>
 
   if (copyAiBtn) copyAiBtn.addEventListener("click", function(){
     if (!aiReady()) { showNeedId(copyAiBtn); return; }
-    copyText(promptEl ? promptEl.textContent.trim() : messageText(), copyAiBtn, "Copy message");
+    copyText(messageText(), copyAiBtn, "Copy message");
   });
   function guardOpen(event, link){
     if (aiReady()) return;
