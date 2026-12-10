@@ -117,10 +117,10 @@ function init_tracer() {
     <p class="step-label">Step 01</p>
     <h2 class="station-title">Start here: get your link</h2>
     <p class="hero-lead">Type your Member ID. Tap Copy Link, then share it anywhere.</p>
-    <label for="memberId" id="memberIdLabel">Your d&#333;TERRA Member ID</label>
+    <label for="memberId" id="memberIdLabel">Your d&#333;TERRA Member ID Number</label>
     <input type="text" id="memberId" inputmode="numeric" pattern="[0-9]*" maxlength="10" placeholder="e.g. 12345" autocomplete="off">
     <p id="memberIdHint" class="need-id-note" role="status"></p>
-    <label for="funnelUrl">Your link</label>
+    <label for="funnelUrl">Your Kalyani Partner Link to Share</label>
     <div class="output-box">
       <span class="output-url is-placeholder" id="funnelUrl">https://kalyanima.in/?ref=&lt;your ID#&gt;</span>
       <button class="btn-copy" type="button" id="copyBtn">Copy Link</button>
@@ -304,7 +304,7 @@ https://kalyanima.in/?ref=&lt;your ID#&gt;</div>
     const clean = cleanId();
     if (input && input.value !== clean) input.value = clean;
     writeSavedId(clean);
-    if (idLabel) idLabel.textContent = clean ? "Your Member ID" : "Your dōTERRA Member ID";
+    if (idLabel) idLabel.textContent = "Your dōTERRA Member ID Number";
     if (clean && idHint) idHint.textContent = "";
     if (funnelEl) {
       funnelEl.textContent = shareUrl(clean);
