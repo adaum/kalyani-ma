@@ -392,16 +392,38 @@ main{flex:1;width:100%;max-width:720px;min-width:0;margin:0 auto;padding:28px 20
   opacity:1;
 }
 .ops-hold{padding:0;text-align:left;}
-.ops-hold summary{list-style:none;cursor:pointer;padding:18px 20px;}
+.ops-hold summary{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:start;
+  column-gap:12px;
+  row-gap:6px;
+  list-style:none;
+  cursor:pointer;
+  padding:22px 20px 16px 26px;
+}
 .ops-hold summary::-webkit-details-marker{display:none;}
 .ops-hold summary::marker{content:"";}
 .ops-hold summary:focus-visible{outline:2px solid #F2CA76;outline-offset:-3px;border-radius:16px;}
-.ops-hold-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}
-.ops-hold-text{flex:1 1 16rem;min-width:0;}
-.ops-hold .ops-done-title{margin:0;text-align:left;}
-.ops-hold-text .step-copy{display:block;margin:6px 0 0;text-align:left;color:#E8E6DF;}
-.ops-hold-body{padding:0 20px 20px;}
-.ops-hold .ops-done-body{text-align:left;}
+.ops-hold .ops-done-title{grid-column:1;margin:0;text-align:left;}
+.ops-hold summary .tap-cue{grid-column:2;grid-row:1 / -1;align-self:start;justify-self:end;}
+.ops-hold-body{padding:0 20px 20px 26px;}
+.ops-hold .ops-done-body{
+  display:block;
+  max-width:none;
+  width:auto;
+  margin:8px 0 0;
+  text-align:left;
+  color:#E8E6DF;
+}
+.ops-hold:not([open]) .ops-hold-preview{
+  display:-webkit-box;
+  -webkit-box-orient:vertical;
+  -webkit-line-clamp:2;
+  line-clamp:2;
+  overflow:hidden;
+}
+.ops-hold[open] .ops-hold-preview{grid-column:1 / -1;}
 .tap-cue{
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
   min-height:44px;padding:8px 14px;border-radius:999px;
@@ -815,7 +837,10 @@ footer{
 
 @media (max-width:520px){
   .optional-divider{margin:44px 4px;font-size:20px;}
-  .ops-hold .tap-cue{width:100%;}
+  .ops-hold summary{grid-template-columns:minmax(0,1fr);padding:16px 16px 14px;}
+  .ops-hold summary .tap-cue{grid-column:1;grid-row:auto;width:100%;}
+  .ops-hold[open] .ops-hold-preview{grid-column:1;}
+  .ops-hold-body{padding:0 16px 18px;}
   #opsBriefing .ops-status .ops-status-inner{flex-wrap:nowrap;align-items:center;padding:5px 12px;gap:8px;}
   #opsBriefing .ops-status .ops-status-seal{width:26px;height:26px;flex-basis:26px;font-size:9px;}
   #opsBriefing .ops-status .ops-status-gold{font-size:9px;letter-spacing:.04em;line-height:1.15;}
