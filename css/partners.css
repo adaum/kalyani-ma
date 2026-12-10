@@ -873,3 +873,7 @@ footer{
   details.extra .extra-body{padding:0 16px 18px;}
   #aiCustomShortLink{font-size:14px;padding:12px 10px;}
 }
+
+.extras-intro{margin:-28px 0 32px;padding:20px 26px;text-align:left;}
+.extras-intro .ops-done-body{margin:0;max-width:none;text-align:left;}
+@media (max-width:640px){.extras-intro{padding:16px 18px;margin:-36px 0 24px;}}
