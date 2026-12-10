@@ -113,35 +113,52 @@ function init_tracer() {
 </div>
 <div class="station-connector" aria-hidden="true"></div>
 <main class="ops-column">
-  <section class="hero" id="get-your-link">
-    <p class="step-label">Step 01</p>
-    <h2 class="station-title">Start here: get your link</h2>
-    <p class="hero-lead">Once you have your d&#333;TERRA Member ID (which you receive directly from d&#333;TERRA), type or paste it into the <strong>Your d&#333;TERRA Member ID Number</strong> field directly below. Your Member ID is instantly converted into your personal <strong>Kalyani Partner Link</strong> right underneath it. Copy that link and save it in a text file&mdash;you will want it handy later, and it helps keep everything organized.</p>
-    <label for="memberId" id="memberIdLabel">Your d&#333;TERRA Member ID Number</label>
-    <input type="text" id="memberId" inputmode="numeric" pattern="[0-9]*" maxlength="10" placeholder="e.g. 12345" autocomplete="off">
-    <p id="memberIdHint" class="need-id-note" role="status"></p>
-    <label for="funnelUrl">Your Kalyani Partner Link to Share</label>
-    <div class="output-box">
-      <span class="output-url is-placeholder" id="funnelUrl">https://kalyanima.in/?ref=&lt;your ID#&gt;</span>
-      <button class="btn-copy" type="button" id="copyBtn">Copy Link</button>
+  <details class="station" id="get-your-link">
+    <summary>
+      <p class="step-label">Step 01</p>
+      <h2 class="station-title">Start here: get your link</h2>
+      <p class="hero-lead">Once you have your d&#333;TERRA Member ID (which you receive directly from d&#333;TERRA), type or paste it into the <strong>Your d&#333;TERRA Member ID Number</strong> field directly below. Your Member ID is instantly converted into your personal <strong>Kalyani Partner Link</strong> right underneath it. Copy that link and save it in a text file&mdash;you will want it handy later, and it helps keep everything organized.</p>
+      <span class="tap-cue"><span class="tap-word tap-word-open">Tap to open</span><span class="tap-word tap-word-close">Tap to close</span><span class="tap-chevron" aria-hidden="true"></span></span>
+    </summary>
+    <div class="station-body">
+      <label for="memberId" id="memberIdLabel">Your d&#333;TERRA Member ID Number</label>
+      <input type="text" id="memberId" inputmode="numeric" pattern="[0-9]*" maxlength="10" placeholder="e.g. 12345" autocomplete="off">
+      <p id="memberIdHint" class="need-id-note" role="status"></p>
+      <label for="funnelUrl">Your Kalyani Partner Link to Share</label>
+      <div class="output-box">
+        <span class="output-url is-placeholder" id="funnelUrl">https://kalyanima.in/?ref=&lt;your ID#&gt;</span>
+        <button class="btn-copy" type="button" id="copyBtn">Copy Link</button>
+      </div>
     </div>
-  </section>
+  </details>
   <div class="station-connector" aria-hidden="true"></div>
 
-  <section class="station" id="share-blueprint">
-    <p class="step-label">Step 02</p>
-    <h2 class="station-title">Send Kalyani&rsquo;s free guide</h2>
-    <p class="step-copy">The d&#333;TERRA Member ID you entered above is automatically embedded into your shareable copy of <em>The Household Botanical Blueprint</em>, which you can download and send directly to anyone you know who may be interested.</p>
-    <p class="step-copy">To verify that your Partner ID is locked in, download the Blueprint PDF, scroll to the final page (Page 16), and look in the bottom-left corner. You will see <strong>DOC #:[Your ID #]</strong> printed directly above <strong>KALYANI BOTANICAL ARCHIVE</strong>. This is the exact same stamped Blueprint people receive when they visit the Kalyani Archive through your Partner Link, carrying the same embedded Partner ID.</p>
-    <a href="#memberId" target="_blank" rel="noopener" class="pdf-btn" id="stampedPdfBtn">Download my Blueprint PDF</a>
-  </section>
+  <details class="station" id="share-blueprint">
+    <summary>
+      <p class="step-label">Step 02</p>
+      <h2 class="station-title">Send Kalyani&rsquo;s free guide</h2>
+      <p class="step-copy">The d&#333;TERRA Member ID you entered above is automatically embedded into your shareable copy of <em>The Household Botanical Blueprint</em>, which you can download and send directly to anyone you know who may be interested.</p>
+      <p class="step-copy">To verify that your Partner ID is locked in, download the Blueprint PDF, scroll to the final page (Page 16), and look in the bottom-left corner. You will see <strong>DOC #:[Your ID #]</strong> printed directly above <strong>KALYANI BOTANICAL ARCHIVE</strong>. This is the exact same stamped Blueprint people receive when they visit the Kalyani Archive through your Partner Link, carrying the same embedded Partner ID.</p>
+      <span class="tap-cue"><span class="tap-word tap-word-open">Tap to open</span><span class="tap-word tap-word-close">Tap to close</span><span class="tap-chevron" aria-hidden="true"></span></span>
+    </summary>
+    <div class="station-body">
+      <a href="#memberId" target="_blank" rel="noopener" class="pdf-btn" id="stampedPdfBtn">Download my Blueprint PDF</a>
+    </div>
+  </details>
   <div class="station-connector" aria-hidden="true"></div>
 
-  <section class="ops-done ops-hold" id="step2-note" aria-label="How it all works">
-    <h2 class="ops-done-title">How it all works</h2>
-    <p class="ops-done-body">The Kalyani system is genuinely easy to use&mdash;it was designed that way. There was no point in building a state-of-the-art system if everyday people couldn&rsquo;t use it effortlessly. It had to be intuitive.</p>
-    <p class="ops-done-body">With that said, the first two steps are dead simple. You share or post your Kalyani Partner Link directly with people&mdash;in messages, ads, or across social platforms like Facebook, X, Instagram, and TikTok. When someone visits the archive, downloads <em>The Household Botanical Blueprint</em>, and clicks the <strong>Access Your Personal Wholesale Account (Up to 25% Off) &rarr;</strong> button on Page 16, they are taken straight to the d&#333;TERRA website with your referral attached&mdash;so you receive full credit when they join and make a purchase. It really is that simple.</p>
-  </section>
+  <details class="ops-done ops-hold" id="step2-note">
+    <summary>
+      <span class="ops-hold-head">
+        <h2 class="ops-done-title">How it all works</h2>
+        <span class="tap-cue"><span class="tap-word tap-word-open">Tap to open</span><span class="tap-word tap-word-close">Tap to close</span><span class="tap-chevron" aria-hidden="true"></span></span>
+      </span>
+    </summary>
+    <div class="ops-hold-body">
+      <p class="ops-done-body">The Kalyani system is genuinely easy to use&mdash;it was designed that way. There was no point in building a state-of-the-art system if everyday people couldn&rsquo;t use it effortlessly. It had to be intuitive.</p>
+      <p class="ops-done-body">With that said, the first two steps are dead simple. You share or post your Kalyani Partner Link directly with people&mdash;in messages, ads, or across social platforms like Facebook, X, Instagram, and TikTok. When someone visits the archive, downloads <em>The Household Botanical Blueprint</em>, and clicks the <strong>Access Your Personal Wholesale Account (Up to 25% Off) &rarr;</strong> button on Page 16, they are taken straight to the d&#333;TERRA website with your referral attached&mdash;so you receive full credit when they join and make a purchase. It really is that simple.</p>
+    </div>
+  </details>
   <p class="optional-divider">Optional Extras</p>
 
   <details class="station" id="see-which-posts">
@@ -149,6 +166,7 @@ function init_tracer() {
       <span class="step-label">Step 03 <span class="opt-tag">Optional</span></span>
       <h2 class="station-title">See which posts get clicks</h2>
       <span class="step-copy">This counts how many times someone clicks the link in a post. It does not count how many people opened the post itself.</span>
+      <span class="tap-cue"><span class="tap-word tap-word-open">Tap to open</span><span class="tap-word tap-word-close">Tap to close</span><span class="tap-chevron" aria-hidden="true"></span></span>
     </summary>
     <div class="station-body">
       <ol class="see-steps">
@@ -173,6 +191,7 @@ function init_tracer() {
       <span class="step-label">Step 04 <span class="opt-tag">Optional</span></span>
       <h2 class="station-title">Messages you can copy and paste</h2>
       <span class="step-copy">Copy a note, or rewrite it in your own words. Your link is filled in from the Member ID above. A short link pasted in the step above replaces it.</span>
+      <span class="tap-cue"><span class="tap-word tap-word-open">Tap to open</span><span class="tap-word tap-word-close">Tap to close</span><span class="tap-chevron" aria-hidden="true"></span></span>
     </summary>
     <div class="station-body">
       <div class="script-box">
@@ -199,6 +218,7 @@ function init_tracer() {
       <span class="step-label">Step 05 <span class="opt-tag">Optional</span></span>
       <h2 class="station-title">Let an AI helper write your posts</h2>
       <span class="step-copy">Copy this message, paste it into Grok or ChatGPT, and it will write a week of posts for you.</span>
+      <span class="tap-cue"><span class="tap-word tap-word-open">Tap to open</span><span class="tap-word tap-word-close">Tap to close</span><span class="tap-chevron" aria-hidden="true"></span></span>
     </summary>
     <div class="station-body">
       <div id="aiPrompt">Act as a calm, grounded household researcher sharing educational tips about essential oil label transparency. Write 7 short, non-pushy social media posts and photo captions teaching readers how to turn an essential oil bottle around, look for the Latin botanical species name, check the bottom of the glass for a lot number and expiration date, and watch out for mineral oil or synthetic fragrance fillers. Never make medical claims, never use hype or sales pressure, and invite curious readers to read the free 16-page Household Botanical Blueprint at:
