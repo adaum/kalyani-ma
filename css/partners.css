@@ -397,7 +397,9 @@ main{flex:1;width:100%;max-width:720px;min-width:0;margin:0 auto;padding:28px 20
 .ops-hold summary::marker{content:"";}
 .ops-hold summary:focus-visible{outline:2px solid #F2CA76;outline-offset:-3px;border-radius:16px;}
 .ops-hold-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+.ops-hold-text{flex:1 1 16rem;min-width:0;}
 .ops-hold .ops-done-title{margin:0;text-align:left;}
+.ops-hold-text .step-copy{display:block;margin:6px 0 0;text-align:left;color:#E8E6DF;}
 .ops-hold-body{padding:0 20px 20px;}
 .ops-hold .ops-done-body{text-align:left;}
 .tap-cue{
@@ -813,6 +815,7 @@ footer{
 
 @media (max-width:520px){
   .optional-divider{margin:44px 4px;font-size:20px;}
+  .ops-hold .tap-cue{width:100%;}
   #opsBriefing .ops-status .ops-status-inner{flex-wrap:nowrap;align-items:center;padding:5px 12px;gap:8px;}
   #opsBriefing .ops-status .ops-status-seal{width:26px;height:26px;flex-basis:26px;font-size:9px;}
   #opsBriefing .ops-status .ops-status-gold{font-size:9px;letter-spacing:.04em;line-height:1.15;}
