@@ -113,28 +113,38 @@ function init_tracer() {
 </div>
 <div class="station-connector" aria-hidden="true"></div>
 <main class="ops-column">
-  <section class="hero" id="get-your-link">
-    <p class="step-label">Step 01</p>
-    <h2 class="station-title">Start here: get your link</h2>
-    <p class="hero-lead">Once you have your d&#333;TERRA Member ID (which you receive directly from d&#333;TERRA), type or paste it into the <strong>Your d&#333;TERRA Member ID Number</strong> field directly below. Your Member ID is instantly converted into your personal <strong>Kalyani Partner Link</strong> right underneath it. Copy that link and save it in a text file&mdash;you will want it handy later, and it helps keep everything organized.</p>
-    <label for="memberId" id="memberIdLabel">Your d&#333;TERRA Member ID Number</label>
-    <input type="text" id="memberId" inputmode="numeric" pattern="[0-9]*" maxlength="10" placeholder="e.g. 12345" autocomplete="off">
-    <p id="memberIdHint" class="need-id-note" role="status"></p>
-    <label for="funnelUrl">Your Kalyani Partner Link to Share</label>
-    <div class="output-box">
-      <span class="output-url is-placeholder" id="funnelUrl">https://kalyanima.in/?ref=&lt;your ID#&gt;</span>
-      <button class="btn-copy" type="button" id="copyBtn">Copy Link</button>
+  <details class="station" id="get-your-link">
+    <summary>
+      <p class="step-label">Step 01</p>
+      <h2 class="station-title">Start here: get your link</h2>
+      <p class="hero-lead">Once you have your d&#333;TERRA Member ID (which you receive directly from d&#333;TERRA), type or paste it into the <strong>Your d&#333;TERRA Member ID Number</strong> field directly below. Your Member ID is instantly converted into your personal <strong>Kalyani Partner Link</strong> right underneath it. Copy that link and save it in a text file&mdash;you will want it handy later, and it helps keep everything organized.</p>
+      <span class="tap-cue"><span class="tap-word tap-word-open">Tap to open</span><span class="tap-word tap-word-close">Tap to close</span><span class="tap-chevron" aria-hidden="true"></span></span>
+    </summary>
+    <div class="station-body">
+      <label for="memberId" id="memberIdLabel">Your d&#333;TERRA Member ID Number</label>
+      <input type="text" id="memberId" inputmode="numeric" pattern="[0-9]*" maxlength="10" placeholder="e.g. 12345" autocomplete="off">
+      <p id="memberIdHint" class="need-id-note" role="status"></p>
+      <label for="funnelUrl">Your Kalyani Partner Link to Share</label>
+      <div class="output-box">
+        <span class="output-url is-placeholder" id="funnelUrl">https://kalyanima.in/?ref=&lt;your ID#&gt;</span>
+        <button class="btn-copy" type="button" id="copyBtn">Copy Link</button>
+      </div>
     </div>
-  </section>
+  </details>
   <div class="station-connector" aria-hidden="true"></div>
 
-  <section class="station" id="share-blueprint">
-    <p class="step-label">Step 02</p>
-    <h2 class="station-title">Send Kalyani&rsquo;s free guide</h2>
-    <p class="step-copy">The d&#333;TERRA Member ID you entered above is automatically embedded into your shareable copy of <em>The Household Botanical Blueprint</em>, which you can download and send directly to anyone you know who may be interested.</p>
-    <p class="step-copy">To verify that your Partner ID is locked in, download the Blueprint PDF, scroll to the final page (Page 16), and look in the bottom-left corner. You will see <strong>DOC #:[Your ID #]</strong> printed directly above <strong>KALYANI BOTANICAL ARCHIVE</strong>. This is the exact same stamped Blueprint people receive when they visit the Kalyani Archive through your Partner Link, carrying the same embedded Partner ID.</p>
-    <a href="#memberId" target="_blank" rel="noopener" class="pdf-btn" id="stampedPdfBtn">Download my Blueprint PDF</a>
-  </section>
+  <details class="station" id="share-blueprint">
+    <summary>
+      <p class="step-label">Step 02</p>
+      <h2 class="station-title">Send Kalyani&rsquo;s free guide</h2>
+      <p class="step-copy">The d&#333;TERRA Member ID you entered above is automatically embedded into your shareable copy of <em>The Household Botanical Blueprint</em>, which you can download and send directly to anyone you know who may be interested.</p>
+      <p class="step-copy">To verify that your Partner ID is locked in, download the Blueprint PDF, scroll to the final page (Page 16), and look in the bottom-left corner. You will see <strong>DOC #:[Your ID #]</strong> printed directly above <strong>KALYANI BOTANICAL ARCHIVE</strong>. This is the exact same stamped Blueprint people receive when they visit the Kalyani Archive through your Partner Link, carrying the same embedded Partner ID.</p>
+      <span class="tap-cue"><span class="tap-word tap-word-open">Tap to open</span><span class="tap-word tap-word-close">Tap to close</span><span class="tap-chevron" aria-hidden="true"></span></span>
+    </summary>
+    <div class="station-body">
+      <a href="#memberId" target="_blank" rel="noopener" class="pdf-btn" id="stampedPdfBtn">Download my Blueprint PDF</a>
+    </div>
+  </details>
   <div class="station-connector" aria-hidden="true"></div>
 
   <details class="ops-done ops-hold" id="step2-note">

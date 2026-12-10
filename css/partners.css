@@ -508,16 +508,18 @@ details.station summary::-webkit-details-marker{display:none;}
 details.station summary::marker{content:"";}
 details.station summary .step-label,
 details.station summary .station-title,
-details.station summary .step-copy{grid-column:1;}
-details.station summary .tap-cue{grid-column:2;grid-row:1 / span 3;justify-self:end;}
-details.station summary:focus-visible{outline:2px solid #F2CA76;outline-offset:-3px;border-radius:16px;}
+details.station summary .step-copy,
+details.station summary .hero-lead{grid-column:1;}
+details.station summary .hero-lead,
 details.station summary .step-copy{margin:0;}
+details.station summary .tap-cue{grid-column:2;grid-row:1 / -1;align-self:center;justify-self:end;}
+details.station summary:focus-visible{outline:2px solid #F2CA76;outline-offset:-3px;border-radius:16px;}
 details.station .station-body{
   padding:16px 26px 24px;
   border-top:1px solid rgba(203,178,121,0.16);
 }
 .station-body > :first-child{margin-top:0;}
-.hero > label{
+#get-your-link label{
   display:block;font-family:'Cinzel',serif;font-size:11.5px;letter-spacing:0.12em;
   text-transform:uppercase;color:var(--accent-gold);margin:0 0 8px;font-weight:600;
 }
