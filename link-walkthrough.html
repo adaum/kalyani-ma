@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>How to make your short links | Kalyani Ma</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/partners.css">
+<style>
+.walk-lead{font-family:'Newsreader',Georgia,serif;font-size:18px;line-height:1.65;color:#E8E6DF;margin:0 0 18px;}
+.pn-flipbook{margin-top:8px;border-radius:12px;border:1px solid var(--border-gold);background:linear-gradient(165deg,rgba(18,32,23,0.96),rgba(9,16,12,0.98));box-shadow:0 16px 38px rgba(0,0,0,0.52);overflow:hidden;max-width:100%;}
+.pn-fb-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:12px 16px;background:rgba(13,24,17,0.95);border-bottom:1px solid var(--border);}
+.pn-fb-badge{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.06em;text-transform:uppercase;color:var(--accent-gold);}
+.pn-fb-dots{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.pn-fb-dot{width:44px;height:44px;border-radius:8px;border:1px solid var(--border);background:rgba(255,255,255,0.03);color:#E8E6DF;font-family:'JetBrains Mono',monospace;font-size:16px;cursor:pointer;}
+.pn-fb-dot:hover{border-color:var(--border-gold);color:#EFE6CF;}
+.pn-fb-dot.active{background:rgba(201,164,92,0.18);border-color:var(--accent-gold);color:#EFE6CF;font-weight:600;}
+.pn-fb-stage{position:relative;padding:10px 10px 16px;}
+.pn-fb-screen{position:relative;border-radius:8px;overflow:hidden;border:1px solid rgba(201,164,92,0.28);background:#050806;cursor:zoom-in;}
+.pn-fb-screen img{display:block;width:100%;height:auto;max-width:100%;transition:transform 0.14s ease-out;}
+.pn-fb-screen.is-zooming img{transform:scale(1.85);}
+.pn-fb-zoom-pill{position:absolute;right:10px;bottom:10px;padding:6px 10px;border-radius:6px;background:rgba(7,12,8,0.86);border:1px solid rgba(203,178,121,0.5);color:#F2CA76;font-family:'JetBrains Mono',monospace;font-size:12px;pointer-events:none;}
+.pn-fb-copy{margin:14px 10px 0;padding:14px 16px;border-radius:8px;background:rgba(255,255,255,0.025);border:1px solid rgba(255,255,255,0.06);}
+.pn-fb-step-kicker{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:var(--accent-gold);margin-bottom:6px;}
+.pn-fb-title{font-family:'Newsreader',Georgia,serif;font-size:26px;font-weight:600;color:#F5EFE0;line-height:1.25;margin:0 0 8px;}
+.pn-fb-text{font-family:'Newsreader',Georgia,serif;font-size:18px;line-height:1.65;color:#E8E6DF;margin:0;}
+.pn-fb-tip{margin-top:10px;padding-top:10px;border-top:1px dashed rgba(201,164,92,0.24);font-family:'Newsreader',Georgia,serif;font-size:17px;line-height:1.55;color:#E8E6DF;}
+.pn-fb-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;background:rgba(13,24,17,0.95);border-top:1px solid var(--border);}
+.pn-fb-btn{min-height:48px;padding:12px 18px;border-radius:8px;border:1px solid var(--border-gold);background:rgba(201,164,92,0.12);color:#EFE6CF;font-family:'Plus Jakarta Sans',sans-serif;font-size:17px;font-weight:600;cursor:pointer;}
+.pn-fb-btn:disabled{opacity:0.35;cursor:not-allowed;}
+.pn-fb-btn.primary{background:linear-gradient(135deg,#C9A45C,#A8833E);color:#0B140E;border-color:#DFBE78;}
+.pn-fb-counter{font-family:'JetBrains Mono',monospace;font-size:15px;color:#F2CA76;text-align:center;}
+.pn-fb-modal{position:fixed;inset:0;z-index:80;background:rgba(4,8,6,0.93);display:none;align-items:center;justify-content:center;padding:20px;}
+.pn-fb-modal.open{display:flex;}
+.pn-fb-modal img{max-width:96vw;max-height:88vh;width:auto;height:auto;border-radius:10px;border:1px solid var(--accent-gold);}
+.pn-fb-modal-close{position:fixed;top:16px;right:16px;min-height:44px;padding:8px 14px;border-radius:8px;border:1px solid var(--border-gold);background:#0E1A12;color:#F5EFE0;font-family:'Plus Jakarta Sans',sans-serif;font-size:16px;font-weight:600;cursor:pointer;}
+@media (max-width:520px){
+  .pn-fb-title{font-size:22px;}
+  .pn-fb-nav{flex-wrap:wrap;}
+  .pn-fb-counter{flex:1 0 100%;order:-1;}
+  .pn-fb-btn{flex:1 1 calc(50% - 8px);}
+  .pn-fb-zoom-pill{font-size:11px;left:10px;right:10px;text-align:center;}
+}
+</style>
+</head>
+<body class="ops-page">
+
+<div id="partnerGateOverlay" role="dialog" aria-modal="true" aria-labelledby="partnerGateTitle">
+  <form class="gate-card" id="partnerGateForm" novalidate>
+    <div class="gate-seal" aria-hidden="true">KM</div>
+    <h2 id="partnerGateTitle">Partner sign-in</h2>
+    <p class="gate-sub">Enter your d&#333;TERRA Member ID and the email you used with d&#333;TERRA.</p>
+    <div class="gate-field">
+      <label class="gate-label" for="gateMemberId">d&#333;TERRA Member ID</label>
+      <input id="gateMemberId" name="memberId" type="text" placeholder="e.g. 1234567" autocomplete="off" required>
+    </div>
+    <div class="gate-field">
+      <label class="gate-label" for="gateEmail">d&#333;TERRA Enrollment Email</label>
+      <input id="gateEmail" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+    </div>
+    <button class="gate-submit" type="submit">Enter</button>
+    <p id="partnerGateError" role="alert" hidden></p>
+    <p class="gate-note">Your details are only used to check you are a partner.</p>
+  </form>
+</div>
+
+<div id="protectedPortalContent" hidden>
+<nav class="top-nav">
+  <div class="nav-wrap">
+    <a class="brand" href="/partners">
+      <span class="seal">KM</span>
+      <span class="brand-text">Kalyani Ma</span>
+    </a>
+    <div class="nav-right">
+      <a class="back-link" href="/partners">Back to the partner page</a>
+    </div>
+  </div>
+</nav>
+<main>
+  <h1 class="subpage-title">How to make your short links</h1>
+  <p class="walk-lead">Keep this page open in one tab and the short link site in another.</p>
+
+  <div class="pn-flipbook" id="gozhcManualBook" tabindex="0" aria-label="the short link site step-by-step field manual">
+    <div class="pn-fb-top">
+      <div class="pn-fb-badge">Illustrated Field Manual &bull; the short link site</div>
+      <div class="pn-fb-dots" id="pnFbDots" role="tablist" aria-label="Manual pages"></div>
+    </div>
+    <div class="pn-fb-stage" id="pnFbStage">
+      <div class="pn-fb-screen" id="pnFbScreen" title="Click to expand full screen">
+        <img id="pnFbImg" src="/assets/gozhc-manual/step-1.webp" alt="Step 1: Copy Code and Open the short link site">
+        <span class="pn-fb-zoom-pill">Hover to zoom &bull; Click for full screen</span>
+      </div>
+      <div class="pn-fb-copy">
+        <div class="pn-fb-step-kicker" id="pnFbKicker">Page 1 of 6 &bull; Getting Started</div>
+        <h2 class="pn-fb-title" id="pnFbTitle">Copy Your Kalyani Partner Invite Code</h2>
+        <p class="pn-fb-text" id="pnFbText">Scroll just below the quick-link examples in the Kalyani Partner Invite Code box in the <strong>Link Tracking</strong> tab and tap <strong>Copy Code</strong> next to your Kalyani Partner Invite Code—this unlocks your the short link site account completely free. Next, tap <strong>Open the short link site &#8599;</strong> to open the tracker in a second tab beside this guide.</p>
+        <div class="pn-fb-tip" id="pnFbTip"><strong>Calm pace:</strong> Keep this manual open in one tab and the short link site in the next so you can flip pages at your own speed.</div>
+      </div>
+    </div>
+    <div class="pn-fb-nav">
+      <button type="button" class="pn-fb-btn" id="pnFbPrev" disabled>&larr; Previous Page</button>
+      <span class="pn-fb-counter" id="pnFbCounter">Page 1 / 6</span>
+      <button type="button" class="pn-fb-btn primary" id="pnFbNext">Next Page &rarr;</button>
+    </div>
+  </div>
+
+  <p class="receipts-line" style="margin-top:22px;"><a href="/partners">&larr; Back to the partner page</a></p>
+</main>
+<footer>&copy; 2026 Kalyani Ma &bull; Field Formulary &amp; Botanical Archive</footer>
+</div>
+
+<div class="pn-fb-modal" id="pnFbModal">
+  <button type="button" class="pn-fb-modal-close" id="pnFbModalClose">Close</button>
+  <img id="pnFbModalImg" alt="">
+</div>
+
+<script src="/js/partner-gate.js"></script>
+<script>
+(function(){
+  const pages = [
+    {
+      kicker: "Page 1 of 6 • Getting Started",
+      title: "Copy Your Kalyani Partner Invite Code",
+      img: "/assets/gozhc-manual/step-1.webp",
+      alt: "Step 1: Copy Code and Open the short link site",
+      text: "Scroll just below the quick-link examples in the Kalyani Partner Invite Code box in the <strong>Link Tracking</strong> tab and tap <strong>Copy Code</strong> next to your Kalyani Partner Invite Code—this unlocks your the short link site account completely free. Next, tap <strong>Open the short link site ↗</strong> to open the tracker in a second tab beside this guide.",
+      tip: "<strong>Calm pace:</strong> Keep this manual open in one tab and the short link site in the next so you can flip pages at your own speed."
+    },
+    {
+      kicker: "Page 2 of 6 • Free Account Registration",
+      title: "Join With Your Partner Code",
+      img: "/assets/gozhc-manual/step-2.webp",
+      alt: "Step 2: Fill out the Join the short link site registration form",
+      text: "On the short link site, tap <strong>Join with your partner code</strong> (your partner code is below). Paste your invite code into the top box, fill in your name, your email address, and a password (at least 10 characters), then tap <strong>Create my account</strong>.",
+      tip: "<strong>Note:</strong> Capital letters do not matter for the partner invite code."
+    },
+    {
+      kicker: "Page 3 of 6 • Email Confirmation",
+      title: "Verify Your Email Address Within 24 Hours",
+      img: "/assets/gozhc-manual/step-3.webp",
+      alt: "Step 3: Check your email confirmation screen",
+      text: "As soon as you submit the sign-up form, you will see the <strong>Check your email</strong> screen. Open your inbox—and check your spam or promotions folder just in case—open the confirmation message from the short link site, and click the verification link inside within 24 hours. Once verified, sign in to open your dashboard.",
+      tip: "<strong>Didn’t see it?</strong> You can tap <em>Send it again</em> right on that confirmation screen."
+    },
+    {
+      kicker: "Page 4 of 6 • Creating Tracked Links",
+      title: "Enter Your Member ID & Create Your Short Link",
+      img: "/assets/gozhc-manual/step-4.webp",
+      alt: "Step 4: Make a new short/tracking link in My links",
+      text: "Inside your <strong>My links</strong> dashboard, enter your dōTERRA Member ID in the top box (so your link routes to <code>kalyanima.in/?ref=yourID</code>). Add an optional custom ending—such as <strong>fb5</strong> or <strong>tk1</strong>—give the link a clear name like <strong>Facebook Profile</strong>, and tap <strong>Make my short link</strong>.",
+      tip: "<strong>Locked attribution:</strong> Once created, where a link goes is locked so your Member ID stays protected."
+    },
+    {
+      kicker: "Page 5 of 6 • Live Link & Click Analytics",
+      title: "Copy Your Link & View Real-Time Click Stats",
+      img: "/assets/gozhc-manual/step-5.webp",
+      alt: "Step 5: Live short link, Copy link button, and click analytics",
+      text: "Your live short link (such as <strong>the short link site/fb5</strong>) opens immediately with a one-tap <strong>Copy link</strong> button. Filter clicks by <strong>Today, 7 days, 30 days, or All time</strong>, and see daily charts alongside where people clicked from, their countries, and their devices.",
+      tip: "<strong>Clean numbers:</strong> the short link site counts real human visits only—never link previews, bots, or visitor IP addresses."
+    },
+    {
+      kicker: "Page 6 of 6 • Link Notes & Printable QR Codes",
+      title: "Save Post Notes & Download Your QR Code",
+      img: "/assets/gozhc-manual/step-6.webp",
+      alt: "Step 6: Link notes, Save changes, and PNG/SVG QR code download",
+      text: "Scroll down on your link page to jot down where and when you posted inside <strong>Link notes</strong> and tap <strong>Save changes</strong>. On the right, download your instant <strong>QR code</strong> as a <strong>PNG</strong> or <strong>SVG</strong> for printed cards, flyers, or table displays—every scan counts as a tracked click.",
+      tip: "<strong>Kalyani’s Folder Habit:</strong> Keep a dedicated <em>Kalyani Ma Asset Folder</em> on your computer or phone with your short links, QR codes, and stamped Blueprint PDF in one calm home base."
+    }
+  ];
+
+  const book = document.getElementById("gozhcManualBook");
+  if (!book) return;
+  const stage = document.getElementById("pnFbStage");
+  const imgEl = document.getElementById("pnFbImg");
+  const kickerEl = document.getElementById("pnFbKicker");
+  const titleEl = document.getElementById("pnFbTitle");
+  const textEl = document.getElementById("pnFbText");
+  const tipEl = document.getElementById("pnFbTip");
+  const prevBtn = document.getElementById("pnFbPrev");
+  const nextBtn = document.getElementById("pnFbNext");
+  const counterEl = document.getElementById("pnFbCounter");
+  const dotsWrap = document.getElementById("pnFbDots");
+  const screenEl = document.getElementById("pnFbScreen");
+  const modalEl = document.getElementById("pnFbModal");
+  const modalImg = document.getElementById("pnFbModalImg");
+  const modalClose = document.getElementById("pnFbModalClose");
+
+  if (screenEl && imgEl) {
+    screenEl.addEventListener("mousemove", function(e){
+      const r = screenEl.getBoundingClientRect();
+      const x = ((e.clientX - r.left) / r.width) * 100;
+      const y = ((e.clientY - r.top) / r.height) * 100;
+      imgEl.style.transformOrigin = x + "% " + y + "%";
+      screenEl.classList.add("is-zooming");
+    });
+    screenEl.addEventListener("mouseleave", function(){
+      screenEl.classList.remove("is-zooming");
+      imgEl.style.transformOrigin = "center center";
+    });
+  }
+  if (screenEl && modalEl && modalImg) {
+    screenEl.addEventListener("click", function(e){
+      e.stopPropagation();
+      modalImg.src = imgEl.currentSrc || imgEl.src;
+      modalImg.alt = imgEl.alt;
+      modalEl.classList.add("open");
+    });
+    modalEl.addEventListener("click", function(e){
+      if (e.target === modalEl || e.target === modalClose) modalEl.classList.remove("open");
+    });
+    document.addEventListener("keydown", function(e){
+      if (e.key === "Escape") modalEl.classList.remove("open");
+    });
+  }
+
+  let idx = 0;
+  pages.forEach(function(_, i){
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "pn-fb-dot" + (i === 0 ? " active" : "");
+    b.textContent = String(i + 1);
+    b.setAttribute("aria-label", "Go to page " + (i + 1));
+    b.addEventListener("click", function(){ goTo(i); });
+    dotsWrap.appendChild(b);
+  });
+
+  function goTo(nextIdx){
+    if (nextIdx < 0 || nextIdx >= pages.length || nextIdx === idx) return;
+    idx = nextIdx;
+    const p = pages[idx];
+    imgEl.src = p.img;
+    imgEl.alt = p.alt;
+    kickerEl.textContent = p.kicker;
+    titleEl.textContent = p.title;
+    textEl.innerHTML = p.text;
+    tipEl.innerHTML = p.tip;
+    counterEl.textContent = "Page " + (idx + 1) + " / " + pages.length;
+    prevBtn.disabled = idx === 0;
+    nextBtn.disabled = idx === pages.length - 1;
+    nextBtn.textContent = idx === pages.length - 1 ? "Manual Complete ✓" : "Next Page →";
+    Array.prototype.forEach.call(dotsWrap.children, function(d, i){
+      d.classList.toggle("active", i === idx);
+    });
+  }
+
+  prevBtn.addEventListener("click", function(){ goTo(idx - 1); });
+  nextBtn.addEventListener("click", function(){ goTo(idx + 1); });
+  book.addEventListener("keydown", function(e){
+    if (e.key === "ArrowRight") { e.preventDefault(); goTo(idx + 1); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); goTo(idx - 1); }
+  });
+  let touchX = null;
+  stage.addEventListener("touchstart", function(e){ touchX = e.changedTouches[0].clientX; }, { passive: true });
+  stage.addEventListener("touchend", function(e){
+    if (touchX === null) return;
+    const dx = e.changedTouches[0].clientX - touchX;
+    touchX = null;
+    if (Math.abs(dx) > 42) goTo(dx < 0 ? idx + 1 : idx - 1);
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>
