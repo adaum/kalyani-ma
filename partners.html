@@ -189,7 +189,7 @@ function init_tracer() {
         <li class="see-step"><strong>Paste it below &amp; track clicks:</strong> Paste your new gozhc.com short link into the box directly below so your copy-and-paste messages and AI posts automatically use it&mdash;then share it in your posts and check back on gozhc.com anytime to see how many clicks each link gets.</li>
       </ol>
       <div class="shortlink-field">
-        <label id="aiCustomShortLinkLabel" for="aiCustomShortLink">Got a short link? Paste it here and your AI helper message will use it.</label>
+        <label id="aiCustomShortLinkLabel" for="aiCustomShortLink">Got a short link? Paste it here and your messages and AI helper below will use it.</label>
         <input id="aiCustomShortLink" name="aiCustomShortLink" type="url" inputmode="url" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="Paste your short link here">
       </div>
     </div>
@@ -458,6 +458,16 @@ https://kalyanima.in/?ref=&lt;your ID#&gt;</div>
     el.addEventListener("input", syncAi);
     el.addEventListener("change", syncAi);
   }
+  const SHORT_KEY = "km_short_link";
+  if (shortEl) {
+    try { const saved = localStorage.getItem(SHORT_KEY); if (saved && !shortEl.value) shortEl.value = saved; } catch (e) {}
+    shortEl.addEventListener("input", function(){
+      try {
+        const v = shortEl.value.trim();
+        if (v) localStorage.setItem(SHORT_KEY, v); else localStorage.removeItem(SHORT_KEY);
+      } catch (e) {}
+    });
+  }
   watch(input);
   watch(shortEl);
   syncAi();
@@ -494,6 +504,7 @@ if (partnerLogoutBtn) partnerLogoutBtn.addEventListener("click", function(){
   try {
     localStorage.removeItem("km_partner_unlocked");
     localStorage.removeItem("km_verified_member_id");
+    localStorage.removeItem("km_short_link");
   } catch (e) {}
   var m = document.getElementById("memberId");
   if (m) {
