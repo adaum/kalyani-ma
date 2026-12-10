@@ -391,6 +391,7 @@ main{flex:1;width:100%;max-width:720px;min-width:0;margin:0 auto;padding:28px 20
   color:#E8E6DF;
   opacity:1;
 }
+.ops-hold .ops-done-body{text-align:left;}
 .ops-done .logout-link{
   display:inline-block;
   margin-top:14px;
