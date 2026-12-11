@@ -847,7 +847,8 @@ footer{
   #opsBriefing .ops-status .ops-status-sub{font-size:10px;line-height:1.15;}
   #opsBriefing .ops-status .ops-status-pill{flex:0 1 46%;min-width:0;padding:3px 7px;font-size:9px;line-height:1.15;white-space:normal;}
   #opsBriefing .ops-hero-wrap{padding-top:8px;}
-  #opsBriefing .jump-row{flex-wrap:nowrap;overflow-x:auto;max-width:100%;}
+  /* Step pills wrap onto new lines on phones instead of scrolling sideways */
+  #opsBriefing .jump-row{flex-wrap:wrap;overflow-x:visible;max-width:100%;}
   #opsBriefing .step-pill{flex:0 0 auto;}
   .station-connector{height:16px;}
   .hero{padding:16px 16px 14px;}
