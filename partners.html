@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <title>Partner Ops | Kalyani Ma</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
@@ -122,7 +123,7 @@ function init_tracer() {
 </div>
 <div class="station-connector" aria-hidden="true"></div>
 <main class="ops-column">
-  <details class="station" id="get-your-link">
+  <details class="station" id="get-your-link" open>
     <summary>
       <span class="step-label">Step 01</span>
       <h2 class="station-title">Start here: get your link</h2>
@@ -171,7 +172,7 @@ function init_tracer() {
   <p class="optional-divider">Optional Extras</p>
 
   <section class="ops-done extras-intro" id="extras-intro" aria-label="About the Optional Extras">
-    <p class="ops-done-body">If you are wanting to accelerate the growth of your organization, more people need to see your &lsquo;Kalyani Partner link&rsquo;. If that&rsquo;s the case, you may want to consider the three &lsquo;Optional Extras&rsquo; below. Again, this is not required, just additional ways to build your organization. You can start with Steps #1 and #2 above, then over time add the &lsquo;Optional Extras&rsquo; once you have become comfortable using the system.</p>
+    <p class="ops-done-body">If you are wanting to accelerate the growth of your organization, more people need to see your &lsquo;Kalyani Partner link&rsquo;. If that&rsquo;s the case, you may want to consider the three &lsquo;Optional Extras&rsquo; below. Again, this is not required, just additional ways to build your organization. You can start with Step 01 and Step 02 above, then over time add the &lsquo;Optional Extras&rsquo; once you have become comfortable using the system.</p>
   </section>
 
   <details class="station" id="see-which-posts">
@@ -184,7 +185,7 @@ function init_tracer() {
     <div class="station-body">
       <p class="see-intro">Here is how to set up your free account and create your short link:</p>
       <ol class="see-steps">
-        <li class="see-step"><strong>Copy your link:</strong> Go back up to <strong>Step #1</strong> and click <strong>Copy</strong> next to your <strong>Kalyani Partner Link</strong> so it is saved to your clipboard.
+        <li class="see-step"><strong>Copy your link:</strong> Click <strong>Copy</strong> below to copy your <strong>Kalyani Partner Link</strong>.
           <button type="button" class="step-btn" id="copyKalyaniLinkBtn">Copy your Kalyani link</button>
         </li>
         <li class="see-step"><strong>Open the tracker:</strong> Click <strong>The Gozhc Shortlink/Tracking Site</strong> button below. This opens gozhc.com in a new tab or window with your Kalyani partner code already filled in for you.
@@ -194,12 +195,13 @@ function init_tracer() {
         <li class="see-step"><strong>Save your login:</strong> Add your new password and gozhc.com to the text file you created earlier&mdash;and bookmark the site so it is easy to find next time.</li>
         <li class="see-step"><strong>Finish signup:</strong> Click the blue <strong>Create my account</strong> button.</li>
         <li class="see-step"><strong>Verify your email:</strong> Right after you submit the form, you will see the <strong>Check your email</strong> screen. Open your inbox (or spam/promotions folder), open the confirmation email from gozhc.com, and click the verification link inside within 24 hours&mdash;once verified, sign in to open your dashboard.</li>
-        <li class="see-step"><strong>Make your short link:</strong> Inside your gozhc.com dashboard, create a new short link and paste your <strong>Kalyani Partner Link</strong> (copied from <strong>Step #1</strong>) into it. Give it a short ending and label (such as <code>fb1</code> for Facebook) so you remember where you shared it.</li>
+        <li class="see-step"><strong>Make your short link:</strong> Inside your gozhc.com dashboard, create a new short link and paste your <strong>Kalyani Partner Link</strong> (copied from <strong>Step 01</strong>) into it. Give it a short ending and label (such as <code>fb1</code> for Facebook) so you remember where you shared it.</li>
         <li class="see-step"><strong>Paste it below &amp; track clicks:</strong> Paste your new gozhc.com short link into the box directly below so your copy-and-paste messages and AI posts automatically use it&mdash;then share it in your posts and check back on gozhc.com anytime to see how many clicks each link gets.</li>
       </ol>
       <div class="shortlink-field">
         <label id="aiCustomShortLinkLabel" for="aiCustomShortLink">Got a short link? Paste it here and your messages and AI helper below will use it.</label>
-        <input id="aiCustomShortLink" name="aiCustomShortLink" type="url" inputmode="url" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="Paste your short link here">
+        <input id="aiCustomShortLink" name="aiCustomShortLink" type="url" inputmode="url" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="Paste your short link here" aria-describedby="shortLinkNote">
+        <p id="shortLinkNote" class="shortlink-note" role="status" aria-live="polite" hidden></p>
       </div>
     </div>
   </details>
@@ -479,6 +481,27 @@ https://kalyanima.in/?ref=&lt;your ID#&gt;</div>
   watch(input);
   watch(shortEl);
   syncAi();
+
+  const shortNote = document.getElementById("shortLinkNote");
+  function updateShortNote(){
+    if (!shortNote || !shortEl) return;
+    const raw = shortEl.value.trim();
+    if (!raw) { shortNote.hidden = true; shortNote.textContent = ""; shortNote.className = "shortlink-note"; return; }
+    const ok = !!customShareUrl(raw);
+    shortNote.hidden = false;
+    if (ok) {
+      shortNote.className = "shortlink-note is-ok";
+      shortNote.textContent = "\u2713 Got it. Your messages and AI helper now use this link.";
+    } else {
+      shortNote.className = "shortlink-note is-bad";
+      shortNote.textContent = "That doesn\u2019t look like a link yet. Paste the whole short link, starting with https://gozhc.com/ \u2014 for now your messages are using your Kalyani Partner Link.";
+    }
+  }
+  if (shortEl) {
+    shortEl.addEventListener("input", updateShortNote);
+    shortEl.addEventListener("change", updateShortNote);
+  }
+  updateShortNote();
 
   if (copyAiBtn) copyAiBtn.addEventListener("click", function(){
     if (!aiReady()) { showNeedId(copyAiBtn); return; }
