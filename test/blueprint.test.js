@@ -78,7 +78,7 @@ describe('GET /api/blueprint', () => {
       uris.map((link) => link.uri).sort(),
       [
         'https://referral.doterra.me/44405',
-        'mailto:info@kalyanima.in?subject=How%20the%20Kalyani%20Sharing%20System%20Works',
+        'mailto:info@kalyanima.in?subject=Send%20Business%20Info',
       ].sort(),
     );
     for (const link of uris) {
@@ -98,7 +98,7 @@ describe('GET /api/blueprint', () => {
     assert.equal(mailtos.length, 1);
     assert.equal(
       mailtos[0].uri,
-      'mailto:info@kalyanima.in?subject=How%20the%20Kalyani%20Sharing%20System%20Works',
+      'mailto:info@kalyanima.in?subject=Send%20Business%20Info',
     );
   });
 
