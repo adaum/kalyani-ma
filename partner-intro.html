@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow, noarchive">
-  <title>How This Autonomous System Works &amp; How It Will Benefit You | Kalyani Botanical Archive</title>
+  <title>How Kalyani&rsquo;s Sharing System Works | Kalyani Botanical Archive</title>
 
   <!-- Google Fonts matching kalyanima.in & partners.html -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -133,9 +133,25 @@
     /* Quiet mono labels stay readable without matching body copy */
     #audioCurrentTime,
     #audioDuration,
-    .jump-kicker,
-    .step-pill.text-inkMuted {
+    .jump-kicker {
       color: #C9C6BC;
+    }
+    .step-pill.text-inkMuted { color: #E8E6DF; }
+
+    /* Big gold button into Partner Ops (matches the gold buttons on /partners) */
+    .enter-btn {
+      display: inline-flex; align-items: center; justify-content: center; text-align: center;
+      min-height: 60px; padding: 16px 32px; border-radius: 8px;
+      background: #CBB279; color: #0B140E;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: 18px; font-weight: 700; line-height: 1.3;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(242, 202, 118, 0.5);
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .enter-btn:hover { background: #DFCA96; transform: translateY(-1px); }
+    .enter-btn:focus-visible { outline: 3px solid #F2CA76; outline-offset: 3px; }
+    @media (max-width: 640px) {
+      .enter-btn { width: 100%; min-height: 64px; font-size: 17px; }
+      .step-pill { padding: 10px 14px !important; font-size: 13px !important; }
     }
 
     .member-note {
@@ -169,7 +185,7 @@
             Kalyani Botanical Archive &bull; Private Briefing
           </p>
           <p class="font-sans text-xs text-inkMuted">
-            Autonomous Attribution &amp; Sharing Walkthrough
+            A short walkthrough in four simple parts
           </p>
         </div>
       </div>
@@ -177,7 +193,7 @@
       <!-- Unlisted Briefing Pill Badge -->
       <div class="inline-flex items-center gap-2 rounded-full border border-goldAntique/35 bg-emeraldElevated px-3.5 py-1.5 font-sans text-xs font-medium text-goldLuminous">
         <span class="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.8)]"></span>
-        <span>Unlisted Briefing &bull; Friction-Free Attribution</span>
+        <span>Short Walkthrough &bull; Easy to Follow</span>
       </div>
     </div>
   </div>
@@ -194,10 +210,10 @@
         Kalyani Botanical Archive &bull; Private Briefing
       </p>
       <h1 class="mt-3 font-display text-3xl font-semibold leading-tight tracking-wide text-parchment sm:text-4xl md:text-[42px]">
-        How This Autonomous Sponsoring System Works
+        How Kalyani&rsquo;s Sharing System Works
       </h1>
       <p class="mx-auto mt-4 max-w-2xl font-serif text-lg leading-relaxed text-inkMuted sm:text-xl">
-        Listen to the audio below and follow the four numbered stations down the page—you are about to see the friction-free way for you to Sponsor new Team members into your organization, and where those new members also utilize the very same  duplicatable friction-free system to build your and their organization.
+        Press play below and follow the four numbered parts down the page. You are about to see the easy, no-pressure way to bring new team members into your organization&mdash;and how they can use the very same simple system to build theirs.
       </p>
     </header>
 
@@ -229,11 +245,11 @@
                   A Message from Kalyani
                 </span>
                 <span class="rounded bg-goldAntique/15 px-2 py-0.5 font-mono text-[11px] text-goldAntique">
-                  01:38 &bull; Voice Briefing
+                  <span id="audioChip">3:06</span> &bull; Voice Briefing
                 </span>
               </div>
               <p class="mt-0.5 font-serif text-base text-parchment sm:text-lg">
-                How This Autonomous System Works &amp; How It Will Benefit You<em></em></p>
+                How Kalyani&rsquo;s Sharing System Works &amp; How It Benefits You</p>
             </div>
           </div>
 
@@ -258,21 +274,21 @@
             id="audioScrub"
             type="range"
             min="0"
-            max="98"
+            max="186"
             value="0"
             aria-label="Audio progress"
             class="kalyani-scrub w-full"
           />
-          <span id="audioDuration" class="w-10 text-right font-mono text-xs">2:56</span>
+          <span id="audioDuration" class="w-10 text-right font-mono text-xs">3:06</span>
           <audio id="briefingAudio" preload="metadata" src="https://kalyani-assets.b-cdn.net/info-page.mp3"></audio>
         </div>
 
-        <!-- Quick Step Anchor Strip (Lets listener or reviewer test jumping/highlighting) -->
+        <!-- Quick jump links -->
         <div class="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-goldAntique/15 pt-3.5">
           <span class="jump-kicker font-sans text-[11px] uppercase tracking-wider">
-            Jump to Station:
+            Jump to Part:
           </span>
-          <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Jump to journey step">
+          <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Jump to a part of the walkthrough">
             <button type="button" data-jump-step="1" class="step-pill rounded-full border border-goldAntique/40 bg-emeraldDeep px-2.5 py-1 font-mono text-xs font-semibold text-goldLuminous transition hover:border-goldLuminous">
               01 &bull; Origin
             </button>
@@ -303,10 +319,10 @@
       </div>
     </section>
 
-    <!-- Vertical Connector from Audio Player into Station 01 -->
+    <!-- Vertical connector from the audio player into Part 1 -->
     <div class="mx-auto flex h-10 w-px bg-gradient-to-b from-goldAntique/60 to-goldLuminous" aria-hidden="true"></div>
 
-    <!-- 3. WIDE '01 • YOU STARTED HERE' ORIGIN CLUSTER -->
+    <!-- 3. Part 1: where it all started -->
     <section id="step-1" data-step-card="1" class="archival-card is-active-step relative rounded-2xl p-6 sm:p-8">
       <!-- Top Row: Large '01' Badge + Title -->
       <div class="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
@@ -314,14 +330,14 @@
           <button
             type="button"
             data-select-step="1"
-            aria-label="Highlight Step 01"
+            aria-label="Highlight Part 1"
             class="step-medallion is-active flex h-14 w-14 shrink-0 items-center justify-center rounded-full font-display text-xl font-bold tracking-wider"
           >
             01
           </button>
           <div>
             <span class="font-display text-xs font-bold uppercase tracking-[0.18em] text-goldLuminous">
-              Step 01 &bull; Where It All Started
+              Part 1 &bull; Where It All Started
             </span>
             <h2 class="mt-0.5 font-display text-2xl font-semibold text-parchment sm:text-3xl">
               Your Journey Began Here
@@ -329,13 +345,10 @@
           </div>
         </div>
 
-        <div class="rounded-lg border border-goldAntique/30 bg-emeraldDeep/80 px-3 py-1.5 font-mono text-xs text-goldAntique">
-          Entry Link: <span class="text-parchment">kalyanima.in/?ref=&lt;ID&gt;</span>
-        </div>
       </div>
 
       <p class="mt-4 max-w-3xl font-serif text-lg leading-relaxed text-inkMuted">
-        You arrived here in one of three friction-free passive ways: by clicking an Archive Partner&rsquo;s link on a social media site (listed below),  tapping a direct link via text, email or WhatsApp  that you received, or opening a copy of <em>The Household Botanical Blueprint</em> stamped with the Member's ID.
+        You arrived here in one of three easy ways: by clicking a partner&rsquo;s link on social media (shown below), by tapping a link a partner sent you by text, email, or WhatsApp, or by opening a copy of <em>The Household Botanical Blueprint</em> with their Member ID on it.
       </p>
 
       <!-- Visual Origin Grid: Social Brand Badges + Miniature Blueprint Cover -->
@@ -453,18 +466,18 @@
               The Household Botanical Blueprint
             </h3>
             <p class="mt-1 font-serif text-sm leading-snug text-inkMuted">
-              Even if someone forwarded you their 16-page Blueprint directly, tapping the link inside carries their referral ID straight to the archive.
+              Even if someone forwarded you their 16-page Blueprint directly, the link inside it remembers who shared it with you.
             </p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 4. CENTRAL BRUSHED-GOLD VERTICAL TIMELINE SPINE (STATIONS 02, 03, 04) -->
+    <!-- 4. Parts 2, 3 and 4 on the gold timeline -->
     <div class="timeline-spine relative mt-2 pt-10">
 
       <!-- ==============================================================
-           STATION 02: Left Text Card / Right Browser-Bar & localStorage Mockup
+           PART 2: text card on the left, simple picture on the right
            ============================================================== -->
       <article id="step-2" data-step-card="2" class="relative mb-14 grid grid-cols-1 items-center gap-6 pl-14 md:grid-cols-12 md:gap-10 md:pl-0">
 
@@ -472,71 +485,58 @@
         <button
           type="button"
           data-select-step="2"
-          aria-label="Highlight Step 02"
+          aria-label="Highlight Part 2"
           class="step-medallion absolute left-0 top-2 z-10 flex h-11 w-11 items-center justify-center rounded-full font-display text-base font-bold md:left-1/2 md:top-1/2 md:h-13 md:w-13 md:-translate-x-1/2 md:-translate-y-1/2 md:text-lg"
         >
           02
         </button>
 
-        <!-- Left Column: Station 02 Narrative Card -->
+        <!-- Left column: Part 2 text -->
         <div class="archival-card rounded-2xl p-6 md:col-span-5 md:text-right">
           <span class="font-display text-xs font-bold uppercase tracking-[0.18em] text-goldLuminous">
-            Step 02 &bull; Quiet Attribution
+            Part 2 &bull; Remembered Quietly
           </span>
           <h3 class="mt-1 font-display text-2xl font-semibold text-parchment">
             The House Remembers
           </h3>
           <p class="mt-3 font-serif text-base leading-relaxed text-inkMuted sm:text-lg">
-            The moment you landed on <span class="font-mono text-sm text-parchment">kalyanima.in</span>, the archive quietly recorded the referring partner&rsquo;s Member ID into your browser&rsquo;s <span class="font-mono text-sm text-goldAntique">localStorage</span> <span class="font-mono text-sm text-goldAntique"></span><span class="font-mono text-sm text-parchment"></span> and kept it stored until the referral process has been completed at the doterra website.
+            The moment you landed on this website, it quietly remembered which partner shared the link with you. It keeps that safe until you finish signing up on the d&#333;TERRA website.
           </p>
         </div>
 
         <!-- Center Spacer for Spine on Desktop -->
         <div class="hidden md:col-span-2 md:block"></div>
 
-        <!-- Right Column: Visual Browser-Bar & localStorage Lock Mockup -->
+        <!-- Right column: simple picture of what happened -->
         <div class="archival-card rounded-2xl p-5 md:col-span-5">
           <div class="mb-3 flex items-center justify-between">
-            <span class="font-display text-[10px] font-semibold uppercase tracking-[0.16em] text-goldAntique">
-              Live Browser Behavior
+            <span class="font-display text-[11px] font-semibold uppercase tracking-[0.16em] text-goldAntique">
+              What You Had To Do
             </span>
-            <span class="font-mono text-[11px] text-emerald-400">
-              &#10003; URL Scrubbed
+            <span class="rounded bg-goldAntique/15 px-2 py-0.5 font-mono text-[11px] text-goldLuminous">
+              Nothing
             </span>
           </div>
 
-          <!-- Clean Address Bar Mockup -->
-          <div class="rounded-xl border border-goldAntique/30 bg-emeraldDeep p-3">
-            <div class="flex items-center gap-2 rounded-lg border border-white/10 bg-[#050806] px-3 py-2 font-mono text-xs">
-              <svg class="h-3.5 w-3.5 shrink-0 text-emerald-400" viewBox="0 0 20 20" fill="currentColor">
-                <path fill-rule="evenodd" d="M10 1a4.5 4.5 0 00-4.5 4.5V9H5a2 2 0 00-2 2v6a2 2 0 002 2h10a2 2 0 002-2v-6a2 2 0 00-2-2h-.5V5.5A4.5 4.5 0 0010 1zm3 8V5.5a3 3 0 10-6 0V9h6z" clip-rule="evenodd" />
-              </svg>
-              <span class="text-parchment">https://kalyanima.in/</span>
-              <span class="ml-auto rounded bg-emerald-500/15 px-1.5 py-0.5 text-[10px] text-emerald-300">Clean Bar</span>
+          <div class="space-y-2.5">
+            <div class="flex items-center gap-3 rounded-xl border border-goldAntique/25 bg-emeraldDeep/90 px-3.5 py-2.5">
+              <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-goldAntique/20 font-mono text-xs font-bold text-goldLuminous">1</span>
+              <p class="font-sans text-base text-inkMuted">You tapped a partner&rsquo;s link.</p>
             </div>
-
-            <!-- Background Storage Pill -->
-            <div class="mt-3 flex items-center justify-between rounded-lg border border-goldAntique/35 bg-emeraldElevated/90 px-3.5 py-2.5">
-              <div>
-                <p class="font-sans text-[11px] font-semibold uppercase tracking-wider text-goldAntique">
-                  Saved Quietly in Background
-                </p>
-                <p class="font-mono text-xs text-parchment">
-                  localStorage.kalyani_ref = <span class="font-bold text-goldLuminous">"44405"</span>
-                </p>
-              </div>
-              <div class="flex h-8 w-8 items-center justify-center rounded-full border border-goldAntique/50 bg-emeraldDeep text-goldLuminous">
-                <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
-                  <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd" />
-                </svg>
-              </div>
+            <div class="flex items-center gap-3 rounded-xl border border-goldAntique/25 bg-emeraldDeep/90 px-3.5 py-2.5">
+              <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-goldAntique/20 font-mono text-xs font-bold text-goldLuminous">2</span>
+              <p class="font-sans text-base text-inkMuted">The site remembered who shared it with you.</p>
+            </div>
+            <div class="flex items-center gap-3 rounded-xl border border-goldLuminous/45 bg-gradient-to-r from-goldAntique/15 to-emeraldDeep px-3.5 py-2.5">
+              <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-goldLuminous font-mono text-xs font-bold text-emeraldDeep">&#10003;</span>
+              <p class="font-sans text-base text-goldLuminous"><strong>No pop-ups. No forms. Nothing to fill out.</strong></p>
             </div>
           </div>
         </div>
       </article>
 
       <!-- ==============================================================
-           STATION 03: Left Close-Up Page 16 Stamp Mockup / Right Text Card
+           PART 3: Page 16 picture on the left, text card on the right
            ============================================================== -->
       <article id="step-3" data-step-card="3" class="relative mb-14 grid grid-cols-1 items-center gap-6 pl-14 md:grid-cols-12 md:gap-10 md:pl-0">
 
@@ -544,20 +544,20 @@
         <button
           type="button"
           data-select-step="3"
-          aria-label="Highlight Step 03"
+          aria-label="Highlight Part 3"
           class="step-medallion absolute left-0 top-2 z-10 flex h-11 w-11 items-center justify-center rounded-full font-display text-base font-bold md:left-1/2 md:top-1/2 md:h-13 md:w-13 md:-translate-x-1/2 md:-translate-y-1/2 md:text-lg"
         >
           03
         </button>
 
-        <!-- Left Column on Desktop (Order 2 on Mobile): Close-Up Page 16 Stamp Mockup -->
+        <!-- Left Column on Desktop (Order 2 on Mobile): Close-up picture of Page 16 -->
         <div class="archival-card order-2 rounded-2xl p-5 md:order-1 md:col-span-5">
           <div class="mb-3 flex items-center justify-between">
             <span class="font-display text-[10px] font-semibold uppercase tracking-[0.16em] text-goldAntique">
-              Page 16 Dynamic Stamp Preview
+              Page 16 of Your Blueprint
             </span>
-            <span class="font-mono text-[11px] text-goldLuminous">
-              /api/blueprint
+            <span class="rounded bg-goldAntique/15 px-2 py-0.5 font-mono text-[11px] text-goldLuminous">
+              Example
             </span>
           </div>
 
@@ -568,25 +568,25 @@
                 Page 16 &bull; Where We Source Our Oils
               </p>
               <p class="mt-1 font-serif text-xs leading-snug text-[#253629]">
-                Your referring Archive Partner&rsquo;s ID is embedded automatically into your personal copy and carried forward to d&#333;TERRA:
+                Your partner&rsquo;s Member ID is printed on this page and built into the button below:
               </p>
             </div>
 
             <!-- Simulated Wholesale CTA Button -->
-            <div class="mt-3 rounded-lg bg-[#14301E] px-3 py-2 text-center font-sans text-xs font-semibold text-[#FAF7F0] shadow">
-              Access Your 25% Wholesale Account &rarr;
+            <div class="mt-3 rounded-lg bg-[#14301E] px-3 py-2 text-center font-sans text-xs font-semibold text-[#FAF7F0] shadow ring-2 ring-[#CBB279]/80">
+              Access Your Personal Wholesale Account (Up to 25% Off) &rarr;
             </div>
 
-            <!-- Archival Footer Stamp (DOC #:<ID>) -->
+            <!-- Page footer with the partner ID -->
             <div class="mt-3.5 flex items-end justify-between border-t border-[#CBB279]/50 pt-2.5">
               <div class="font-mono text-[10px] leading-tight text-[#4B584E]">
                 <div>KALYANI BOTANICAL ARCHIVE &bull; KALYANIMA.IN</div>
-                <div class="mt-0.5 inline-block rounded bg-[#CBB279]/30 px-1.5 py-0.5 font-bold text-[#142218]">
-                  DOC #:44405
+                <div class="mt-0.5 inline-block rounded bg-[#CBB279]/60 px-1.5 py-0.5 font-bold text-[#142218] ring-2 ring-[#CBB279]">
+                  DOC #:1234567
                 </div>
               </div>
-              <span class="font-display text-[9px] font-bold uppercase tracking-widest text-[#7A6230]">
-                Stamped
+              <span class="font-display text-[11px] font-bold uppercase tracking-widest text-[#5C4B26]">
+                &larr; Their ID
               </span>
             </div>
           </div>
@@ -595,20 +595,21 @@
         <!-- Center Spacer for Spine on Desktop -->
         <div class="hidden md:order-2 md:col-span-2 md:block"></div>
 
-        <!-- Right Column on Desktop (Order 1 on Mobile): Station 03 Narrative Card -->
+        <!-- Right column on desktop (first on mobile): Part 3 text -->
         <div class="archival-card order-1 rounded-2xl p-6 md:order-3 md:col-span-5">
           <span class="font-display text-xs font-bold uppercase tracking-[0.18em] text-goldLuminous">
-            Step 03 &bull; Automatic PDF Stamping
+            Part 3 &bull; Your Blueprint
           </span>
           <h3 class="mt-1 font-display text-2xl font-semibold text-parchment">
-            The blueprint magic          </h3>
+            Their ID Is Built In
+          </h3>
           <p class="mt-3 font-serif text-base leading-relaxed text-inkMuted sm:text-lg">
-            When you initiated <em>The Household Botanical Blueprint</em> request via Email or WhatsApp, that same referring partner’s ID was automatically stamped (injected) onto Page 16 of the Blueprint (<span class="font-mono text-sm text-goldAntique">DOC #:&lt;ID&gt;</span>) . The Partners ID # is embedded in the  "Access Your 25% Wholesale Account" button - upon clicking the button the person (you) were forwarded to the doTERRA website.</p>
+            When you asked for <em>The Household Botanical Blueprint</em> by email or WhatsApp, the partner who shared with you had their Member ID printed on Page 16 (look for &ldquo;DOC #&rdquo; at the bottom). Their ID is also built into the &ldquo;Access Your Personal Wholesale Account&rdquo; button. When you clicked it, you were taken to the d&#333;TERRA website with their ID already attached.</p>
         </div>
       </article>
 
       <!-- ==============================================================
-           STATION 04: Left Text Card / Right Wholesale Credit & Loop Diagram
+           PART 4: text card on the left, simple list on the right
            ============================================================== -->
       <article id="step-4" data-step-card="4" class="relative grid grid-cols-1 items-center gap-6 pl-14 md:grid-cols-12 md:gap-10 md:pl-0">
 
@@ -616,16 +617,16 @@
         <button
           type="button"
           data-select-step="4"
-          aria-label="Highlight Step 04"
+          aria-label="Highlight Part 4"
           class="step-medallion absolute left-0 top-2 z-10 flex h-11 w-11 items-center justify-center rounded-full font-display text-base font-bold md:left-1/2 md:top-1/2 md:h-13 md:w-13 md:-translate-x-1/2 md:-translate-y-1/2 md:text-lg"
         >
           04
         </button>
 
-        <!-- Left Column: Station 04 Narrative Card -->
+        <!-- Left column: Part 4 text -->
         <div class="archival-card rounded-2xl p-6 md:col-span-5 md:text-right">
           <span class="font-display text-xs font-bold uppercase tracking-[0.18em] text-goldLuminous">
-            Step 04 &bull; Credit, Commission &amp; Loop
+            Part 4 &bull; Credit &amp; Your Turn
           </span>
           <h3 class="mt-1 font-display text-2xl font-semibold text-parchment">
             Automatic Credit &amp; Placement
@@ -637,35 +638,35 @@
         <!-- Center Spacer for Spine on Desktop -->
         <div class="hidden md:col-span-2 md:block"></div>
 
-        <!-- Right Column: Visual Wholesale Credit & Loop Diagram -->
+        <!-- Right column: what happens next -->
         <div class="archival-card rounded-2xl p-5 md:col-span-5">
           <div class="mb-3 flex items-center justify-between">
             <span class="font-display text-[10px] font-semibold uppercase tracking-[0.16em] text-goldAntique">
-              Automatic Attribution Outcomes
+              What Happens Next
             </span>
             <span class="rounded bg-goldAntique/15 px-2 py-0.5 font-mono text-[11px] text-goldLuminous">
-              25% Wholesale
+              Up to 25% Off
             </span>
           </div>
 
           <div class="space-y-2.5">
             <div class="flex items-center gap-3 rounded-xl border border-goldAntique/25 bg-emeraldDeep/90 px-3.5 py-2.5">
               <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-goldAntique/20 font-mono text-xs font-bold text-goldLuminous">1</span>
-              <p class="font-sans text-xs text-inkMuted sm:text-sm">
-                <strong>Referral Credited:</strong> Enroller &amp; sponsor ID attached automatically.
+              <p class="font-sans text-sm text-inkMuted sm:text-base">
+                <strong>Referral Credited:</strong> The partner who shared with you is credited automatically.
               </p>
             </div>
 
             <div class="flex items-center gap-3 rounded-xl border border-goldAntique/25 bg-emeraldDeep/90 px-3.5 py-2.5">
               <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-goldAntique/20 font-mono text-xs font-bold text-goldLuminous">2</span>
-              <p class="font-sans text-xs text-inkMuted sm:text-sm">
+              <p class="font-sans text-sm text-inkMuted sm:text-base">
                 <strong>Commission &amp; Placement:</strong> Partner earns when orders are placed and welcomes you to their organization.
               </p>
             </div>
 
             <div class="flex items-center gap-3 rounded-xl border border-goldLuminous/45 bg-gradient-to-r from-goldAntique/15 to-emeraldDeep px-3.5 py-2.5">
               <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-goldLuminous font-mono text-xs font-bold text-emeraldDeep">&#8635;</span>
-              <p class="font-sans text-xs text-goldLuminous sm:text-sm">
+              <p class="font-sans text-sm text-goldLuminous sm:text-base">
                 <strong>Your Turn (Optional):</strong> Share your own link anytime and the house runs this exact loop for you.
               </p>
             </div>
@@ -682,31 +683,24 @@
           KM
         </div>
         <p class="font-display text-xs font-semibold uppercase tracking-[0.2em] text-goldAntique">
-          Zero friction sponsoring • easy to duplicate system
+          Simple to follow &bull; Simple to share
         </p>
         <h2 class="mt-2 font-display text-2xl font-semibold text-parchment">
-          No selling. no pressure. no hassles
+          No Selling. No Pressure. No Hassles.
         </h2>
         <div class="mx-auto mt-4 max-w-2xl text-left font-serif text-lg leading-relaxed text-inkMuted"><p>The process is simple&mdash;and that&rsquo;s the beauty of it. No selling, no hassling your friends or family, no parties, and no cold outreach required. You basically follow the exact flow that brought you here. Like I mentioned in the audio, you are here so you know it works. It&rsquo;s all explained and clearly laid out in the Partner Ops area.</p><p class="member-note"><span class="font-bold text-goldLuminous" style="color:#D9A84E;">*</span>Please note that you must already be a d&#333;TERRA member to enter the Partner Ops area, as we use your d&#333;TERRA Member ID and enrollment email to confirm that you have joined.</p><p class="mt-4 italic text-goldLuminous" style="color:#F2CA76;">Hope to see you soon, &mdash; Kalyani Ma</p></div>
 
-        <div class="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
-          <a
-            href="/partners"
-            class="inline-flex items-center justify-center rounded-xl border border-goldAntique/45 bg-emeraldDeep/80 px-5 py-3 font-sans text-sm font-semibold text-parchment transition hover:border-goldLuminous hover:text-goldLuminous"
-          >
+        <div class="mt-8 flex flex-col items-center justify-center">
+          <a href="/partners" class="enter-btn">
             Enter The Kalyani Ma Partner Ops Area &rarr;
           </a>
         </div>
-
-        <p class="mt-5 font-mono text-[11px] text-inkMuted/80">
-          Kalyani Botanical Archive &bull; Unlisted Overview &bull; Existing Referrer Attribution Preserved
-        </p>
       </div>
     </section>
 
   </main>
 
-  <!-- Interactive Audio Simulation & Station Highlight Script -->
+  <!-- Audio player and part-highlight script -->
   <script>
     (function () {
       const playBtn = document.getElementById('audioPlayBtn');
@@ -723,7 +717,7 @@
       const medallions = document.querySelectorAll('[data-select-step]');
       const jumpPills = document.querySelectorAll('[data-jump-step]');
 
-      const audio=document.getElementById('briefingAudio'),durLabel=document.getElementById('audioDuration');const fmt=s=>!isFinite(s)?'0:00':Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');function setActiveStep(n,sc){const t=String(n);stepCards.forEach(c=>c.classList.toggle('is-active-step',c.dataset.stepCard===t));medallions.forEach(b=>b.classList.toggle('is-active',b.dataset.selectStep===t));jumpPills.forEach(p=>{const a=p.dataset.jumpStep===t;p.classList.toggle('border-goldLuminous',a);p.classList.toggle('text-goldLuminous',a);p.classList.toggle('font-semibold',a);p.classList.toggle('text-inkMuted',!a);});if(sc){const el=document.getElementById('step-'+t);if(el)el.scrollIntoView({behavior:'smooth',block:'center'});}}const sync=s=>setActiveStep(s<67?1:s<86?2:s<107?3:4,false);audio.onloadedmetadata=()=>{scrub.max=Math.floor(audio.duration)||176;durLabel.textContent=fmt(audio.duration);};audio.ontimeupdate=()=>{scrub.value=Math.floor(audio.currentTime);timeLabel.textContent=fmt(audio.currentTime);sync(audio.currentTime);};audio.onplay=()=>{iconPlay.classList.add('hidden');iconPause.classList.remove('hidden');};audio.onpause=()=>{iconPlay.classList.remove('hidden');iconPause.classList.add('hidden');};audio.onended=()=>{scrub.value=0;timeLabel.textContent='0:00';setActiveStep(1,false);};playBtn.onclick=()=>audio.paused?audio.play():audio.pause();scrub.oninput=()=>{const s=+scrub.value||0;audio.currentTime=s;timeLabel.textContent=fmt(s);sync(s);};
+      const audio=document.getElementById('briefingAudio'),durLabel=document.getElementById('audioDuration');const fmt=s=>!isFinite(s)?'0:00':Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');function setActiveStep(n,sc){const t=String(n);stepCards.forEach(c=>c.classList.toggle('is-active-step',c.dataset.stepCard===t));medallions.forEach(b=>b.classList.toggle('is-active',b.dataset.selectStep===t));jumpPills.forEach(p=>{const a=p.dataset.jumpStep===t;p.classList.toggle('border-goldLuminous',a);p.classList.toggle('text-goldLuminous',a);p.classList.toggle('font-semibold',a);p.classList.toggle('text-inkMuted',!a);});if(sc){const el=document.getElementById('step-'+t);if(el)el.scrollIntoView({behavior:'smooth',block:'center'});}}const chip=document.getElementById('audioChip');const CUES=[66,86,105];const sync=s=>setActiveStep(s<CUES[0]?1:s<CUES[1]?2:s<CUES[2]?3:4,false);audio.onloadedmetadata=()=>{scrub.max=Math.floor(audio.duration)||186;durLabel.textContent=fmt(audio.duration);if(chip&&isFinite(audio.duration))chip.textContent=fmt(audio.duration);};audio.ontimeupdate=()=>{scrub.value=Math.floor(audio.currentTime);timeLabel.textContent=fmt(audio.currentTime);sync(audio.currentTime);};audio.onplay=()=>{iconPlay.classList.add('hidden');iconPause.classList.remove('hidden');};audio.onpause=()=>{iconPlay.classList.remove('hidden');iconPause.classList.add('hidden');};audio.onended=()=>{scrub.value=0;timeLabel.textContent='0:00';setActiveStep(1,false);};playBtn.onclick=()=>audio.paused?audio.play():audio.pause();scrub.oninput=()=>{const s=+scrub.value||0;audio.currentTime=s;timeLabel.textContent=fmt(s);sync(s);};
 transcriptBtn.addEventListener('click', () => {
         const isHidden = transcriptPanel.classList.toggle('hidden');
         transcriptBtn.setAttribute('aria-expanded', String(!isHidden));
@@ -731,32 +725,19 @@ transcriptBtn.addEventListener('click', () => {
         transcriptChevron.style.transform = isHidden ? 'rotate(0deg)' : 'rotate(180deg)';
       });
 
-      // Clicking any numbered medallion highlights that station
+      // Clicking any numbered medallion highlights that part
       medallions.forEach((btn) => {
         btn.addEventListener('click', () => {
           setActiveStep(btn.dataset.selectStep, false);
         });
       });
 
-      // Clicking any top station pill highlights and scrolls smoothly to that station
+      // Clicking any jump pill highlights and scrolls smoothly to that part
       jumpPills.forEach((pill) => {
         pill.addEventListener('click', () => {
           setActiveStep(pill.dataset.jumpStep, true);
         });
       });
-
-      // Preserve existing kalyani_ref in localStorage without overwriting
-      try {
-        const existingRef = localStorage.getItem('kalyani_ref');
-        if (existingRef) {
-          const stampEls = document.querySelectorAll('.mini-parchment .font-bold');
-          if (stampEls.length > 0 && /^\d+$/.test(existingRef)) {
-            stampEls[0].textContent = 'DOC #:' + existingRef;
-          }
-        }
-      } catch (e) {
-        // Ignore storage restrictions in sandboxed preview
-      }
     })();
   </script>
 </body>
