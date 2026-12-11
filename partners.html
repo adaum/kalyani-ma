@@ -95,7 +95,7 @@ function init_tracer() {
         <div class="audio-jump">
           <span class="jump-kicker">Jump to:</span>
           <div class="jump-row" role="group" aria-label="Jump to a step">
-            <button type="button" data-ops-jump="get-your-link" class="step-pill is-current rounded-full border border-goldLuminous bg-emeraldDeep px-2.5 py-1 font-sans text-xs font-semibold text-goldLuminous transition hover:border-goldLuminous">Step 01: Get your link</button>
+            <button type="button" data-ops-jump="get-your-link" class="step-pill rounded-full border border-goldAntique/30 bg-emeraldDeep px-2.5 py-1 font-sans text-xs text-inkMuted transition hover:border-goldLuminous hover:text-goldLuminous">Step 01: Get your link</button>
             <button type="button" data-ops-jump="share-blueprint" class="step-pill rounded-full border border-goldAntique/30 bg-emeraldDeep px-2.5 py-1 font-sans text-xs text-inkMuted transition hover:border-goldLuminous hover:text-goldLuminous">Step 02: Share The Botanical Blueprint</button>
             <button type="button" data-ops-jump="see-which-posts" class="step-pill rounded-full border border-goldAntique/30 bg-emeraldDeep px-2.5 py-1 font-sans text-xs text-inkMuted transition hover:border-goldLuminous hover:text-goldLuminous">Step 03: Set up your free link tracker</button>
             <button type="button" data-ops-jump="invite-notes" class="step-pill rounded-full border border-goldAntique/30 bg-emeraldDeep px-2.5 py-1 font-sans text-xs text-inkMuted transition hover:border-goldLuminous hover:text-goldLuminous">Step 04: Messages you can copy and paste</button>
@@ -604,19 +604,57 @@ if (partnerLogoutBtn) partnerLogoutBtn.addEventListener("click", function(){
       if (transcriptChevron) transcriptChevron.style.transform = isHidden ? "rotate(0deg)" : "rotate(180deg)";
     });
   }
+  // --- Jump pills follow the welcome audio ---
+  // Cue times (seconds) come from partner-info-top-audio.mp3 v20261210b (3:38).
+  // If the audio is re-recorded, these times MUST be updated to match the new recording.
+  var JUMP_CUES = [
+    { at: 100.28, step: 0 }, // Step 01: "In step one, type or paste..."
+    { at: 114.70, step: 1 }, // Step 02: "Doing that automatically embeds..."
+    { at: 145.48, step: 2 }, // Step 03: "Now, if you want to take things to the next level..."
+    { at: 202.56, step: 3 }, // Step 04: the word "four" in "Optional Step Four"
+    { at: 204.20, step: 4 }  // Step 05: the word "five" in "Optional Step Five"
+  ];
+  var jumpPills = Array.prototype.slice.call(document.querySelectorAll("[data-ops-jump]"));
+  var audioFinished = false;
+  function setJumpPill(index){
+    jumpPills.forEach(function(p, i){
+      var on = i === index;
+      p.classList.toggle("is-current", on);
+      p.classList.toggle("border-goldLuminous", on);
+      p.classList.toggle("text-goldLuminous", on);
+      p.classList.toggle("font-semibold", on);
+      p.classList.toggle("text-inkMuted", !on);
+      p.classList.toggle("border-goldAntique/30", !on);
+      if (on) p.setAttribute("aria-current", "step");
+      else p.removeAttribute("aria-current");
+      // Soft gold halo on the matching step card (same cue times as the pill).
+      var card = document.getElementById(p.getAttribute("data-ops-jump"));
+      if (card) card.classList.toggle("audio-halo", on);
+    });
+  }
+  function syncJumpPills(){
+    if (!audio || !jumpPills.length) return;
+    var t = audio.currentTime || 0;
+    var index = -1;
+    if (!audioFinished && !audio.ended) {
+      for (var i = 0; i < JUMP_CUES.length; i++) {
+        if (t >= JUMP_CUES[i].at) index = JUMP_CUES[i].step;
+      }
+    }
+    setJumpPill(index);
+  }
+  if (audio && jumpPills.length) {
+    audio.addEventListener("timeupdate", syncJumpPills);
+    audio.addEventListener("seeked", function(){ if (!audio.ended) audioFinished = false; syncJumpPills(); });
+    audio.addEventListener("play", function(){ audioFinished = false; syncJumpPills(); });
+    audio.addEventListener("ended", function(){ audioFinished = true; setJumpPill(-1); });
+    syncJumpPills();
+  }
   document.querySelectorAll("[data-ops-jump]").forEach(function(pill){
     pill.addEventListener("click", function(){
       var id = pill.getAttribute("data-ops-jump");
       var target = document.getElementById(id);
-      document.querySelectorAll("[data-ops-jump]").forEach(function(other){
-        var on = other === pill;
-        other.classList.toggle("is-current", on);
-        other.classList.toggle("border-goldLuminous", on);
-        other.classList.toggle("text-goldLuminous", on);
-        other.classList.toggle("font-semibold", on);
-        other.classList.toggle("text-inkMuted", !on);
-        other.classList.toggle("border-goldAntique/30", !on);
-      });
+      // The gold highlight follows Kalyani's audio (see syncJumpPills above), not clicks.
       if (!target) return;
       if (target.tagName === "DETAILS") target.open = true;
       target.scrollIntoView({ behavior: "smooth", block: "start" });

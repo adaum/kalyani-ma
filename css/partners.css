@@ -879,3 +879,21 @@ footer{
 .extras-intro .ops-done-body{margin:0;max-width:none;text-align:left;}
 @media (max-width:640px){.extras-intro{padding:16px 18px;margin:-36px 0 24px;}}
 .see-intro{margin:0 0 12px;text-align:left;}
+
+/* Active step card follows Kalyani's welcome audio (cue times in partners.html).
+   Only the glow changes: no size, border, or layout change. */
+details.station{
+  transition:box-shadow .6s ease;
+}
+details.station.audio-halo{
+  box-shadow:0 22px 54px rgba(0,0,0,0.45), 0 0 0 1px rgba(242,202,118,0.9), 0 0 24px rgba(242,202,118,0.35), 0 0 48px rgba(242,202,118,0.14);
+  animation:station-halo-pulse 3.2s ease-in-out infinite;
+}
+@keyframes station-halo-pulse{
+  0%,100%{box-shadow:0 22px 54px rgba(0,0,0,0.45), 0 0 0 1px rgba(242,202,118,0.75), 0 0 18px rgba(242,202,118,0.26), 0 0 40px rgba(242,202,118,0.10);}
+  50%{box-shadow:0 22px 54px rgba(0,0,0,0.45), 0 0 0 1px rgba(242,202,118,1), 0 0 30px rgba(242,202,118,0.45), 0 0 60px rgba(242,202,118,0.18);}
+}
+@media (prefers-reduced-motion: reduce){
+  details.station.audio-halo{animation:none;}
+  details.station{transition:none;}
+}
