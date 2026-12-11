@@ -106,7 +106,11 @@ async function POST(request) {
       error: 'Verification failed: Please enter the exact email address on file with dōTERRA.'
     });
   }
-  await sendAuditEmail({ memberId: rawId, email, joinDate, sponsorRef });
+  // The browser tells us this Member ID was already reported from it, so skip
+  // the repeat email. Anything other than a real `true` still sends.
+  if (data.alreadyReported !== true) {
+    await sendAuditEmail({ memberId: rawId, email, joinDate, sponsorRef });
+  }
   return json(200, { ok: true, memberId: rawId });
 }
 
