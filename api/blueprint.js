@@ -1,6 +1,6 @@
 const fs = require('fs');
 const path = require('path');
-const { PDFDocument, PDFName, PDFFont, PDFString, PDFArray, decodePDFRawStream, rgb } = require('pdf-lib');
+const { PDFDocument, PDFName, PDFFont, PDFString, rgb } = require('pdf-lib');
 
 const DEFAULT_REF = '44405';
 
@@ -33,34 +33,6 @@ function setWholesaleUri(pdfDoc, annot, targetUrl) {
       URI: uriString,
     }),
   );
-}
-
-// Page 16 wholesale button: deeper blue #17488F with white text (was dark green
-// #13261B with gold #DFC384 text). Only the two color operators are swapped;
-// the gold border, wording, position and link annotation stay as they are.
-const BUTTON_FILL_GREEN = '.0745 .149 .1059 RG .0745 .149 .1059 rg\n/G3 gs\nEMC\n/Link <</MCID 13 >>BDC';
-const BUTTON_FILL_BLUE = '.0902 .2824 .5608 RG .0902 .2824 .5608 rg\n/G3 gs\nEMC\n/Link <</MCID 13 >>BDC';
-const BUTTON_TEXT_GOLD = '.8745 .7647 .5176 RG .8745 .7647 .5176 rg\nEMC\n/NonStruct <</MCID 43 >>BDC';
-const BUTTON_TEXT_WHITE = '1 1 1 RG 1 1 1 rg\nEMC\n/NonStruct <</MCID 43 >>BDC';
-
-function recolorWholesaleButton(pdfDoc, lastPage) {
-  const contents = lastPage.node.get(PDFName.of('Contents'));
-  const refs = contents instanceof PDFArray ? contents.asArray() : [contents];
-  for (const ref of refs) {
-    const stream = pdfDoc.context.lookup(ref);
-    if (!stream || typeof stream.getContents !== 'function') continue;
-    const text = Buffer.from(decodePDFRawStream(stream).decode()).toString('latin1');
-    if (text.split(BUTTON_FILL_GREEN).length !== 2 || text.split(BUTTON_TEXT_GOLD).length !== 2) continue;
-    const updated = text.replace(BUTTON_FILL_GREEN, BUTTON_FILL_BLUE).replace(BUTTON_TEXT_GOLD, BUTTON_TEXT_WHITE);
-    const newRef = pdfDoc.context.register(pdfDoc.context.flateStream(Buffer.from(updated, 'latin1')));
-    if (contents instanceof PDFArray) {
-      contents.set(contents.asArray().indexOf(ref), newRef);
-    } else {
-      lastPage.node.set(PDFName.of('Contents'), newRef);
-    }
-    return true;
-  }
-  return false;
 }
 
 function stampWholesaleLink(pdfDoc, lastPage, targetUrl) {
@@ -129,7 +101,6 @@ module.exports = async function handler(req, res) {
       }
     }
 
-    recolorWholesaleButton(pdfDoc, lastPage);
     stampWholesaleLink(pdfDoc, lastPage, targetUrl);
 
     const fontSize = 5.75;
