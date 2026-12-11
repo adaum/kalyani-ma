@@ -76,7 +76,7 @@ function init_tracer() {
             <div class="audio-copy">
               <div class="audio-kicker-row">
                 <h2 class="audio-kicker">A welcome from Kalyani</h2>
-                <span id="audioDurationChip" class="audio-pill">Optional &bull; 3:41</span>
+                <span id="audioDurationChip" class="audio-pill">Optional &bull; 3:38</span>
               </div>
               <p class="audio-title">Hear Kalyani explain it in her own words</p>
             </div>
@@ -89,8 +89,8 @@ function init_tracer() {
         <div class="audio-times">
           <span id="audioCurrentTime">0:00</span>
           <input id="audioScrub" type="range" min="0" max="0" value="0" aria-label="Audio progress" class="kalyani-scrub">
-          <span id="audioDuration">3:41</span>
-          <audio id="briefingAudio" preload="metadata" src="https://kalyani-assets.b-cdn.net/partner-info-top-audio.mp3"></audio>
+          <span id="audioDuration">3:38</span>
+          <audio id="briefingAudio" preload="metadata" src="https://kalyani-assets.b-cdn.net/partner-info-top-audio.mp3?v=20261210b"></audio>
         </div>
         <div class="audio-jump">
           <span class="jump-kicker">Jump to:</span>
@@ -111,7 +111,7 @@ function init_tracer() {
           <p class="mt-3 text-parchment/95">You have complete freedom in how you use this system, and there is zero pressure either way. If you prefer a simple, low-key, or passive approach, keep it easy and stay right in the top two steps.</p>
           <p class="mt-3 text-parchment/95">In Step One, type or paste your d&#333;TERRA Member ID into the box to generate your personal Kalyani Partner Link right underneath it. Copy that link and drop it straight into your new folder so you always have it handy.</p>
           <p class="mt-3 text-parchment/95">Doing that automatically embeds your d&#333;TERRA Member ID into your personal copy of The Household Botanical Blueprint in Step Two. You can download your Blueprint right there, scroll to Page 16, and check the bottom-left corner to verify that your matching doc number (your d&#333;TERRA ID number) is locked in&mdash;then send that guide directly to anyone you think would enjoy it, or simply share your Partner Link and let the archive deliver it for you.</p>
-          <p class="mt-3 text-parchment/95">Now, if you want to take things to the next level and grow your organization a little faster, scroll down past the How It All Works box into the Optional Extras section.</p>
+          <p class="mt-3 text-parchment/95">Now, if you want to take things to the next level, head on down to the Optional Extras section, just below the How It All Works box.</p>
           <p class="mt-3 text-parchment/95">When you are ready to build your organization a little faster, continue on to Optional Step Three and set up your free account at our short-link and tracking site, gozhc.com, using the Kalyani archive ID code already filled in for you. Save your gozhc.com web address and password into your Kalyani Partner Folder, verify your email, and create a separate short link for each place you share&mdash;like Facebook, TikTok, or direct messages&mdash;so you can see clearly which posts are bringing visitors into the archive and which ones are not.</p>
           <p class="mt-3 text-parchment/95">Once your short link is ready, paste it into the box right below Step Three, and Optional Step Four and Optional Step Five&mdash;the copy-and-paste invite messages and the free AI post writer&mdash;will automatically swap your new tracking link in for you.</p>
           <p class="mt-3 text-parchment/95">Take your time, start at whatever pace feels comfortable for you.</p>
@@ -543,7 +543,7 @@ if (partnerLogoutBtn) partnerLogoutBtn.addEventListener("click", function(){
   var transcriptLabel = document.getElementById("transcriptToggleLabel");
   var transcriptChevron = document.getElementById("transcriptChevron");
   var transcriptPanel = document.getElementById("transcriptPanel");
-  var FALLBACK = "3:41";
+  var FALLBACK = "3:38";
   function clock(seconds){
     var mins = Math.floor(seconds / 60);
     var secs = String(Math.floor(seconds % 60)).padStart(2, "0");
