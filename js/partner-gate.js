@@ -1,6 +1,9 @@
 (function() {
   const UNLOCK_KEY = "km_partner_unlocked";
   const VERIFIED_ID_KEY = "km_verified_member_id";
+  // IDs that already triggered the leads@ notification from this browser.
+  // Log Out deliberately does NOT clear this key.
+  const REPORTED_IDS_KEY = "km_partner_reported_ids";
   const GATE_COPY = {
     title: "Partner sign-in",
     subtitle: "Enter your dōTERRA Member ID and the email you used with dōTERRA.",
@@ -76,6 +79,28 @@
     if (localStorage.getItem(UNLOCK_KEY) === "1") unlock("");
   } catch (e) {}
 
+  function readReportedIds() {
+    try {
+      const list = JSON.parse(localStorage.getItem(REPORTED_IDS_KEY) || "[]");
+      return Array.isArray(list) ? list.map(String) : [];
+    } catch (e) { return []; }
+  }
+
+  function wasReported(mid) {
+    return !!mid && readReportedIds().indexOf(String(mid)) !== -1;
+  }
+
+  function rememberReported(mid) {
+    if (!mid) return;
+    try {
+      const list = readReportedIds();
+      if (list.indexOf(String(mid)) === -1) {
+        list.push(String(mid));
+        localStorage.setItem(REPORTED_IDS_KEY, JSON.stringify(list));
+      }
+    } catch (e) {}
+  }
+
   form.addEventListener("submit", async function(event) {
     event.preventDefault();
     showError("");
@@ -97,6 +122,8 @@
       }
     }
 
+    const alreadyReported = !isCodeAttempt && wasReported(rawId);
+
     let sponsorRef = "";
     try { sponsorRef = localStorage.getItem("km_ref") || ""; } catch (e) {}
 
@@ -112,7 +139,8 @@
           memberId: rawId,
           passcode: rawId,
           email: email,
-          sponsorRef: sponsorRef
+          sponsorRef: sponsorRef,
+          alreadyReported: alreadyReported
         }),
       });
       const data = await response.json().catch(function() { return {}; });
@@ -120,6 +148,7 @@
         const confirmedId = data.memberId || (!isCodeAttempt ? rawId : "");
         idInput.value = "";
         emailInput.value = "";
+        if (confirmedId) rememberReported(confirmedId);
         unlock(confirmedId, { clearId: !confirmedId });
         return;
       }
