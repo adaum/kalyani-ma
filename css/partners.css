@@ -897,3 +897,50 @@ details.station.audio-halo{
   details.station.audio-halo{animation:none;}
   details.station{transition:none;}
 }
+
+/* ---- Audit fixes (Dec 2026): friendlier short-link note, bigger tap targets, brighter body text ---- */
+.shortlink-note{margin:10px 0 0;font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;line-height:1.5;color:#E8E6DF;}
+.shortlink-note[hidden]{display:none;}
+.shortlink-note.is-ok{color:#9FE0B0;}
+.shortlink-note.is-bad{color:#F2CA76;}
+
+/* Body text that was dim gray on this dark page -> near-white (small labels stay dim) */
+body.ops-page .more-links p:not(.disclosure-note){color:#E8E6DF;}
+body.ops-page .ai-open-line{color:#E8E6DF;}
+body.ops-page .ai-open-line a{color:#E8E6DF;}
+body.ops-page .ai-open-line a:hover{color:#F2CA76;}
+
+/* Easier-to-hit links: invisible padding grows the tap area to 44px+ without moving the text */
+body.ops-page .ai-open-line a,
+body.ops-page .more-links p:not(.disclosure-note) a{
+  display:inline-block;padding:13px 6px;margin:-13px -6px;
+}
+body.ops-page .ops-done .logout-link{
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;margin-top:10px;
+}
+body.ops-page #opsBriefing #transcriptToggleBtn{min-height:44px;}
+
+@media (max-width:640px), (pointer:coarse){
+  body.ops-page #opsBriefing .step-pill{
+    display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;font-size:13px;line-height:1.25;text-align:left;
+  }
+  body.ops-page #opsBriefing .jump-row{gap:4px;}
+  /* Audio bar: the whole 44px-tall strip can be grabbed; the thin gold line is drawn on the track */
+  body.ops-page #opsBriefing .kalyani-scrub{
+    height:44px;background:transparent;margin:0;padding:0;touch-action:pan-y;
+  }
+  body.ops-page #opsBriefing .kalyani-scrub::-webkit-slider-runnable-track{
+    height:6px;border-radius:999px;background:rgba(203,178,121,0.35);
+  }
+  body.ops-page #opsBriefing .kalyani-scrub::-moz-range-track{
+    height:6px;border-radius:999px;background:rgba(203,178,121,0.35);
+  }
+  body.ops-page #opsBriefing .kalyani-scrub::-webkit-slider-thumb{
+    width:26px;height:26px;margin-top:-10px;
+  }
+  body.ops-page #opsBriefing .kalyani-scrub::-moz-range-thumb{
+    width:26px;height:26px;
+  }
+  body.ops-page .ops-done .logout-link{font-size:16px;}
+  body.ops-page .ai-open-line{font-size:16px;}
+}

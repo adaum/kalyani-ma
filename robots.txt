@@ -3,3 +3,5 @@ Allow: /
 Disallow: /partners.html
 Disallow: /partner-intro.html
 Disallow: /partner-intro
+
+Sitemap: https://www.kalyanima.in/sitemap.xml
