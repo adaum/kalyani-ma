@@ -20,6 +20,11 @@
       "source": "/terms",
       "destination": "/terms-of-use",
       "permanent": false
+    },
+    {
+      "source": "/assets/household-botanical-blueprint.pdf",
+      "destination": "/api/blueprint",
+      "permanent": false
     }
   ],
   "headers": [
@@ -37,10 +42,6 @@
     {
       "source": "/favicon.ico",
       "destination": "/favicon.svg"
-    },
-    {
-      "source": "/assets/household-botanical-blueprint.pdf",
-      "destination": "/not-found-hidden"
     }
   ]
 }
