@@ -10,16 +10,38 @@
       "source": "/tracking.html",
       "destination": "/partners#see-which-posts",
       "permanent": false
+    },
+    {
+      "source": "/privacy",
+      "destination": "/privacy-policy",
+      "permanent": false
+    },
+    {
+      "source": "/terms",
+      "destination": "/terms-of-use",
+      "permanent": false
+    },
+    {
+      "source": "/assets/household-botanical-blueprint.pdf",
+      "destination": "/api/blueprint",
+      "permanent": false
+    }
+  ],
+  "headers": [
+    {
+      "source": "/",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://www.kalyanima.in/>; rel=\"canonical\""
+        }
+      ]
     }
   ],
   "rewrites": [
     {
-      "source": "/privacy",
-      "destination": "/privacy-policy.html"
-    },
-    {
-      "source": "/terms",
-      "destination": "/terms-of-use.html"
+      "source": "/favicon.ico",
+      "destination": "/favicon.svg"
     }
   ]
 }

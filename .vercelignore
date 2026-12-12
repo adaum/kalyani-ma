@@ -1,0 +1,7 @@
+# Internal files that should never be served on the public site.
+# (api/_private holds the Blueprint PDF that api/blueprint.js stamps - do NOT ignore it.)
+SETUP-WHATSAPP.md
+test/
+blueprint-preview/
+blueprint-v2/
+**/__pycache__/

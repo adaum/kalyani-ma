@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <title>Partner Ops | Kalyani Ma</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
@@ -44,69 +45,77 @@ function init_tracer() {
 
 <div id="protectedPortalContent" hidden>
 <div id="opsBriefing">
-  <div class="border-b border-goldAntique/20 bg-emeraldDeep/90 backdrop-blur-sm">
-    <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
-      <div class="flex items-center gap-3">
-        <div class="flex h-10 w-10 items-center justify-center rounded-full border border-goldAntique/70 bg-emeraldCard font-display text-sm font-bold tracking-wider text-goldLuminous shadow-inner">KM</div>
-        <div>
-          <p class="font-display text-[11px] font-semibold uppercase tracking-[0.18em] text-goldAntique">Kalyani Botanical Archive &bull; Private Briefing</p>
-          <p class="font-sans text-xs text-inkMuted">Autonomous Attribution &amp; Sharing Walkthrough</p>
+  <div class="ops-status border-b border-goldAntique/20 bg-emeraldDeep/90 backdrop-blur-sm">
+    <div class="ops-status-inner mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 sm:px-6">
+      <div class="ops-status-brand flex items-center gap-3">
+        <div class="ops-status-seal flex h-10 w-10 items-center justify-center rounded-full border border-goldAntique/70 bg-emeraldCard font-display text-sm font-bold tracking-wider text-goldLuminous shadow-inner" aria-hidden="true">KM</div>
+        <div class="ops-status-copy">
+          <p class="ops-status-gold font-display text-[11px] font-semibold uppercase tracking-[0.18em] text-goldAntique">Kalyani Botanical Archive &bull; Partner Area</p>
+          <p class="ops-status-sub font-sans text-xs">Getting started walkthrough</p>
         </div>
       </div>
-      <div class="inline-flex items-center gap-2 rounded-full border border-goldAntique/35 bg-emeraldElevated px-3.5 py-1.5 font-sans text-xs font-medium text-goldLuminous">
-        <span class="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.8)]"></span>
-        <span>Unlisted Briefing &bull; Friction-Free Attribution</span>
+      <div class="ops-status-pill inline-flex items-center gap-2 rounded-full border border-goldAntique/35 bg-emeraldElevated font-sans text-xs font-medium text-goldLuminous">
+        <span class="ops-status-dot h-2 w-2 rounded-full bg-emerald-400" aria-hidden="true"></span>
+        <span>Private page &bull; For partners only</span>
       </div>
     </div>
   </div>
-  <div class="mx-auto max-w-5xl px-4 pb-0 pt-10 sm:px-6 sm:pt-12">
+  <div class="ops-hero-wrap mx-auto max-w-5xl px-4 pb-0">
     <header class="mx-auto max-w-3xl text-center">
-      <div class="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full border border-goldAntique/80 bg-emeraldCard font-display text-xl font-bold tracking-widest text-goldLuminous shadow-[0_0_30px_rgba(203,178,121,0.16)]">KM</div>
-      <p class="font-display text-xs font-semibold uppercase tracking-[0.22em] text-goldAntique">Kalyani Botanical Archive &bull; Private Briefing</p>
-      <h1 class="mt-3 font-display text-3xl font-semibold leading-tight tracking-wide text-parchment sm:text-4xl md:text-[42px]">Welcome To The<br>Partner Operations Area</h1>
-      <p class="mx-auto mt-4 max-w-2xl font-serif text-lg leading-relaxed text-inkMuted sm:text-xl">Listen to the audio below and follow the four numbered stations down the page&mdash;you are about to see the friction-free way for you to Sponsor new Team members into your organization, and where those new members also utilize the very same  duplicatable friction-free system to build your and their organization.</p>
+      <div class="ops-seal" aria-hidden="true">KM</div>
+      <h1 class="ops-title font-display font-semibold leading-tight text-parchment">Welcome, partner.<br>Here&rsquo;s how to get started</h1>
+      <p class="hero-intro mx-auto mt-3 max-w-xl font-serif text-lg leading-snug sm:text-xl">Two easy steps: get your link, then share The Botanical Blueprint. The rest is optional.</p>
     </header>
-    <section aria-label="Kalyani Audio Walkthrough" class="ops-rail mx-auto mt-8">
-      <div class="archival-card rounded-2xl p-5 sm:p-6">
-        <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <div class="flex items-center gap-3.5">
-            <button id="audioPlayBtn" type="button" aria-label="Play Kalyani audio briefing" class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-goldLuminous to-goldAntique text-emeraldDeep shadow-lg transition hover:brightness-105 active:scale-95">
-              <svg id="iconPlay" class="ml-0.5 h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-              <svg id="iconPause" class="hidden h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+    <section aria-label="A welcome from Kalyani" class="ops-rail mx-auto mt-4">
+      <div class="archival-card audio-card rounded-2xl">
+        <div class="audio-top">
+          <div class="audio-id">
+            <button id="audioPlayBtn" type="button" aria-label="Play Kalyani's welcome">
+              <svg id="iconPlay" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              <svg id="iconPause" class="hidden" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
             </button>
-            <div>
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="font-display text-xs font-bold uppercase tracking-[0.14em] text-goldLuminous">A Message from Kalyani</span>
-                <span id="audioDurationChip" class="rounded bg-goldAntique/15 px-2 py-0.5 font-mono text-[11px] text-goldAntique">Voice Briefing</span>
+            <div class="audio-copy">
+              <div class="audio-kicker-row">
+                <h2 class="audio-kicker">A welcome from Kalyani</h2>
+                <span id="audioDurationChip" class="audio-pill">Optional &bull; 3:38</span>
               </div>
-              <p class="mt-0.5 font-serif text-base text-parchment sm:text-lg">How This Autonomous System Works &amp; How It Will Benefit You</p>
+              <p class="audio-title">Hear Kalyani explain it in her own words</p>
             </div>
           </div>
-          <button id="transcriptToggleBtn" type="button" aria-expanded="false" aria-controls="transcriptPanel" class="inline-flex items-center justify-center gap-1.5 self-start rounded-lg border border-goldAntique/40 bg-emeraldDeep/70 px-3 py-2 font-sans text-xs font-semibold text-goldAntique transition hover:border-goldLuminous hover:text-goldLuminous sm:self-center">
+          <button id="transcriptToggleBtn" type="button" aria-expanded="false" aria-controls="transcriptPanel">
             <span id="transcriptToggleLabel">Read Transcript</span>
-            <svg id="transcriptChevron" class="h-3.5 w-3.5 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+            <svg id="transcriptChevron" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
           </button>
         </div>
-        <div class="mt-4 flex items-center gap-3">
-          <span id="audioCurrentTime" class="w-10 font-mono text-xs">0:00</span>
-          <input id="audioScrub" type="range" min="0" max="0" value="0" aria-label="Audio progress" class="kalyani-scrub w-full">
-          <span id="audioDuration" class="w-10 text-right font-mono text-xs">0:00</span>
-          <audio id="briefingAudio" preload="metadata" src="https://kalyani-assets.b-cdn.net/partner-welcome-audio-v2.mp3"></audio>
+        <div class="audio-times">
+          <span id="audioCurrentTime">0:00</span>
+          <input id="audioScrub" type="range" min="0" max="0" value="0" aria-label="Audio progress" class="kalyani-scrub">
+          <span id="audioDuration">3:38</span>
+          <audio id="briefingAudio" preload="metadata" src="https://kalyani-assets.b-cdn.net/partner-info-top-audio.mp3?v=20261210b"></audio>
         </div>
-        <div class="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-goldAntique/15 pt-3.5">
-          <span class="jump-kicker font-sans text-[11px] uppercase tracking-wider">Jump to Station:</span>
-          <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Jump to journey step">
-            <button type="button" data-ops-jump="get-your-link" class="step-pill is-current rounded-full border border-goldLuminous bg-emeraldDeep px-2.5 py-1 font-mono text-xs font-semibold text-goldLuminous transition hover:border-goldLuminous">01. Your Link</button>
-            <button type="button" data-ops-jump="share-blueprint" class="step-pill rounded-full border border-goldAntique/30 bg-emeraldDeep px-2.5 py-1 font-mono text-xs text-inkMuted transition hover:border-goldLuminous hover:text-goldLuminous">02. Blueprint</button>
-            <button type="button" data-ops-jump="see-which-posts" class="step-pill rounded-full border border-goldAntique/30 bg-emeraldDeep px-2.5 py-1 font-mono text-xs text-inkMuted transition hover:border-goldLuminous hover:text-goldLuminous">03. Trackers</button>
-            <button type="button" data-ops-jump="invite-notes" class="step-pill rounded-full border border-goldAntique/30 bg-emeraldDeep px-2.5 py-1 font-mono text-xs text-inkMuted transition hover:border-goldLuminous hover:text-goldLuminous">04. Notes</button>
-            <button type="button" data-ops-jump="writing-posts" class="step-pill rounded-full border border-goldAntique/30 bg-emeraldDeep px-2.5 py-1 font-mono text-xs text-inkMuted transition hover:border-goldLuminous hover:text-goldLuminous">05. Posts</button>
+        <div class="audio-jump">
+          <span class="jump-kicker">Jump to:</span>
+          <div class="jump-row" role="group" aria-label="Jump to a step">
+            <button type="button" data-ops-jump="get-your-link" class="step-pill rounded-full border border-goldAntique/30 bg-emeraldDeep px-2.5 py-1 font-sans text-xs text-inkMuted transition hover:border-goldLuminous hover:text-goldLuminous">Step 01: Get your link</button>
+            <button type="button" data-ops-jump="share-blueprint" class="step-pill rounded-full border border-goldAntique/30 bg-emeraldDeep px-2.5 py-1 font-sans text-xs text-inkMuted transition hover:border-goldLuminous hover:text-goldLuminous">Step 02: Share The Botanical Blueprint</button>
+            <button type="button" data-ops-jump="see-which-posts" class="step-pill rounded-full border border-goldAntique/30 bg-emeraldDeep px-2.5 py-1 font-sans text-xs text-inkMuted transition hover:border-goldLuminous hover:text-goldLuminous">Step 03: Set up your free link tracker</button>
+            <button type="button" data-ops-jump="invite-notes" class="step-pill rounded-full border border-goldAntique/30 bg-emeraldDeep px-2.5 py-1 font-sans text-xs text-inkMuted transition hover:border-goldLuminous hover:text-goldLuminous">Step 04: Messages you can copy and paste</button>
+            <button type="button" data-ops-jump="writing-posts" class="step-pill rounded-full border border-goldAntique/30 bg-emeraldDeep px-2.5 py-1 font-sans text-xs text-inkMuted transition hover:border-goldLuminous hover:text-goldLuminous">Step 05: Let an AI helper write your posts</button>
           </div>
         </div>
         <div id="transcriptPanel" class="mt-4 hidden rounded-xl border border-goldAntique/20 bg-emeraldDeep/85 p-4 text-base leading-relaxed text-parchment/95">
           <p class="mb-2 font-display text-[11px] font-semibold uppercase tracking-[0.16em] text-goldAntique">Spoken Briefing Transcript</p>
-          <p class="italic text-parchment/90">&ldquo;Namaste, my friend. Before I explain how our sharing system works, let me be completely honest with you: <strong>I built this house because I needed it.</strong> At my age, I have no desire to spend hours sitting at a computer&mdash;and like most good people, I had zero interest in becoming a pushy salesperson, hosting living-room parties, harassing friends, or trying to conquer the world with a single sheet of paper.</p>
-          <p class="mt-3 italic text-parchment/90">In fact, look at what just happened to you. You began at <strong>Step 01</strong>&mdash;YouTube, Facebook, TikTok, Instagram, Pinterest, a direct message, or a link inside the Blueprint&mdash;and clicked an Archive Partner&rsquo;s link. At <strong>Step 02</strong>, the house quietly remembered their Member ID in the background with zero popups. At <strong>Step 03</strong>, when you requested The Household Botanical Blueprint, their ID was stamped automatically onto Page 16. And at <strong>Step 04</strong>, if you ever open a wholesale account, d&#333;TERRA credits them automatically, pays commissions when purchases are made, and places you in their organization&mdash;and if you ever share your own link, the loop repeats for you.&rdquo;</p>
+          <p class="text-parchment/95">Welcome into the Kalyani Partner Operations area. I am glad you are here&mdash;and just like the rest of this house, everything you see on this page is completely free to use, with zero catches and zero gimmicky upsells. There is nothing here to buy.</p>
+          <p class="mt-3 text-parchment/95">People often ask me, &ldquo;Why is this free? How can you offer all of this at no cost?&rdquo; The truth is simple: when I invest in your success and give you real tools that work, you grow&mdash;and as you succeed, our entire organization grows stronger right alongside you. That is the only catch&mdash;if you can even call that a catch.</p>
+          <p class="mt-3 text-parchment/95">Now, I am going to walk you through this as though you have never done anything like it before&mdash;please do not take offense at that. Some people stepping into this room have never worked with referral links or tracking dashboards before, and I want to make sure no one gets left behind.</p>
+          <p class="mt-3 text-parchment/95">Before you even start clicking around, take thirty seconds to create one dedicated folder on your phone or computer&mdash;or open a simple text file and save it inside that folder. Give it a clear name, like Kalyani Partner Folder, so you have one safe, organized drawer to keep your referral links, website addresses, and passwords together as we go.</p>
+          <p class="mt-3 text-parchment/95">You have complete freedom in how you use this system, and there is zero pressure either way. If you prefer a simple, low-key, or passive approach, keep it easy and stay right in the top two steps.</p>
+          <p class="mt-3 text-parchment/95">In Step One, type or paste your d&#333;TERRA Member ID into the box to generate your personal Kalyani Partner Link right underneath it. Copy that link and drop it straight into your new folder so you always have it handy.</p>
+          <p class="mt-3 text-parchment/95">Doing that automatically embeds your d&#333;TERRA Member ID into your personal copy of The Household Botanical Blueprint in Step Two. You can download your Blueprint right there, scroll to Page 16, and check the bottom-left corner to verify that your matching doc number (your d&#333;TERRA ID number) is locked in&mdash;then send that guide directly to anyone you think would enjoy it, or simply share your Partner Link and let the archive deliver it for you.</p>
+          <p class="mt-3 text-parchment/95">Now, if you want to take things to the next level, head on down to the Optional Extras section, just below the How It All Works box.</p>
+          <p class="mt-3 text-parchment/95">When you are ready to build your organization a little faster, continue on to Optional Step Three and set up your free account at our short-link and tracking site, gozhc.com, using the Kalyani archive ID code already filled in for you. Save your gozhc.com web address and password into your Kalyani Partner Folder, verify your email, and create a separate short link for each place you share&mdash;like Facebook, TikTok, or direct messages&mdash;so you can see clearly which posts are bringing visitors into the archive and which ones are not.</p>
+          <p class="mt-3 text-parchment/95">Once your short link is ready, paste it into the box right below Step Three, and Optional Step Four and Optional Step Five&mdash;the copy-and-paste invite messages and the free AI post writer&mdash;will automatically swap your new tracking link in for you.</p>
+          <p class="mt-3 text-parchment/95">Take your time, start at whatever pace feels comfortable for you.</p>
         </div>
       </div>
     </section>
@@ -114,49 +123,85 @@ function init_tracer() {
 </div>
 <div class="station-connector" aria-hidden="true"></div>
 <main class="ops-column">
-  <section class="hero" id="get-your-link">
-    <p class="step-label">Step 01</p>
-    <h2 class="station-title">Get your link</h2>
-    <p class="hero-lead">Type your Member ID. Tap Copy Link, then share it anywhere.</p>
-    <label for="memberId" id="memberIdLabel">Your d&#333;TERRA Member ID</label>
-    <input type="text" id="memberId" inputmode="numeric" pattern="[0-9]*" maxlength="10" placeholder="e.g. 12345" autocomplete="off">
-    <p id="memberIdHint" class="need-id-note" role="status"></p>
-    <label for="funnelUrl">Your link</label>
-    <div class="output-box">
-      <span class="output-url is-placeholder" id="funnelUrl">https://kalyanima.in/?ref=&lt;your ID#&gt;</span>
-      <button class="btn-copy" type="button" id="copyBtn">Copy Link</button>
+  <details class="station" id="get-your-link" open>
+    <summary>
+      <span class="step-label">Step 01</span>
+      <h2 class="station-title">Start here: get your link</h2>
+      <span class="step-copy">Type in your d&#333;TERRA Member ID and get your personal Kalyani Partner Link to share.</span>
+      <span class="tap-cue"><span class="tap-word tap-word-open">Tap to open</span><span class="tap-word tap-word-close">Tap to close</span><span class="tap-chevron" aria-hidden="true"></span></span>
+    </summary>
+    <div class="station-body">
+      <p class="hero-lead">Once you have your d&#333;TERRA Member ID (which you receive directly from d&#333;TERRA), type or paste it into the <strong>Your d&#333;TERRA Member ID Number</strong> field directly below. Your Member ID is instantly converted into your personal <strong>Kalyani Partner Link</strong> right underneath it. Copy that link and save it in a text file&mdash;you will want it handy later, and it helps keep everything organized.</p>
+      <label for="memberId" id="memberIdLabel">Your d&#333;TERRA Member ID Number</label>
+      <input type="text" id="memberId" inputmode="numeric" pattern="[0-9]*" maxlength="10" placeholder="e.g. 12345" autocomplete="off">
+      <p id="memberIdHint" class="need-id-note" role="status"></p>
+      <label for="funnelUrl">Your Kalyani Partner Link to Share</label>
+      <div class="output-box">
+        <span class="output-url is-placeholder" id="funnelUrl">https://kalyanima.in/?ref=&lt;your ID#&gt;</span>
+        <button class="btn-copy" type="button" id="copyBtn">Copy Link</button>
+      </div>
     </div>
-  </section>
+  </details>
   <div class="station-connector" aria-hidden="true"></div>
 
-  <section class="station" id="share-blueprint">
-    <p class="step-label">Step 02 <span class="opt-tag">Optional</span></p>
-    <h2 class="station-title">Share the Blueprint PDF</h2>
-    <p class="step-copy">Your Member ID is printed on the last page, so you still get the credit.</p>
-    <a href="#memberId" target="_blank" rel="noopener" class="pdf-btn" id="stampedPdfBtn">Download my Blueprint PDF</a>
-  </section>
+  <details class="station" id="share-blueprint">
+    <summary>
+      <span class="step-label">Step 02</span>
+      <h2 class="station-title">Share The Botanical Blueprint</h2>
+      <span class="step-copy">Download your stamped copy of The Household Botanical Blueprint and share it with anyone who may be interested.</span>
+      <span class="tap-cue"><span class="tap-word tap-word-open">Tap to open</span><span class="tap-word tap-word-close">Tap to close</span><span class="tap-chevron" aria-hidden="true"></span></span>
+    </summary>
+    <div class="station-body">
+      <p class="step-copy">The d&#333;TERRA Member ID you entered above is automatically embedded into your shareable copy of <em>The Household Botanical Blueprint</em>, which you can download and send directly to anyone you know who may be interested.</p>
+      <p class="step-copy">To verify that your Partner ID is locked in, download the Blueprint PDF, scroll to the final page (Page 16), and look in the bottom-left corner. You will see <strong>DOC #:[Your ID #]</strong> printed directly above <strong>KALYANI BOTANICAL ARCHIVE</strong>. This is the exact same stamped Blueprint people receive when they visit the Kalyani Archive through your Partner Link, carrying the same embedded Partner ID.</p>
+      <a href="#memberId" target="_blank" rel="noopener" class="pdf-btn" id="stampedPdfBtn">Download my Blueprint PDF</a>
+    </div>
+  </details>
   <div class="station-connector" aria-hidden="true"></div>
+
+  <details class="ops-done ops-hold" id="step2-note">
+    <summary>
+      <h2 class="ops-done-title">How it all works</h2>
+      <span class="ops-done-body ops-hold-preview">The Kalyani system is genuinely easy to use&mdash;it was designed that way. There was no point in building a state-of-the-art sponsoring system if everyday people couldn&rsquo;t use it effortlessly. It had to be intuitive.</span>
+      <span class="tap-cue"><span class="tap-word tap-word-open">Tap to open</span><span class="tap-word tap-word-close">Tap to close</span><span class="tap-chevron" aria-hidden="true"></span></span>
+    </summary>
+    <div class="ops-hold-body">
+      <p class="ops-done-body">With that said, the first two steps are dead simple. You share or post your Kalyani Partner Link directly with people&mdash;in messages, ads, or across social platforms like Facebook, X, Instagram, and TikTok. When someone visits the archive, downloads <em>The Household Botanical Blueprint</em>, and clicks the <strong>Access Your Personal Wholesale Account (Up to 25% Off) &rarr;</strong> button on Page 16, they are taken straight to the d&#333;TERRA website with your referral attached&mdash;so you receive full credit as being their sponsor when they join and make a purchase. It really is that simple.</p>
+    </div>
+  </details>
+  <p class="optional-divider">Optional Extras</p>
+
+  <section class="ops-done extras-intro" id="extras-intro" aria-label="About the Optional Extras">
+    <p class="ops-done-body">If you are wanting to accelerate the growth of your organization, more people need to see your &lsquo;Kalyani Partner link&rsquo;. If that&rsquo;s the case, you may want to consider the three &lsquo;Optional Extras&rsquo; below. Again, this is not required, just additional ways to build your organization. You can start with Step 01 and Step 02 above, then over time add the &lsquo;Optional Extras&rsquo; once you have become comfortable using the system.</p>
+  </section>
 
   <details class="station" id="see-which-posts">
     <summary>
       <span class="step-label">Step 03 <span class="opt-tag">Optional</span></span>
-      <h2 class="station-title">See which posts bring visitors</h2>
-      <span class="step-copy">This counts how many times someone clicks the link in a post. It does not count how many people opened the post itself.</span>
+      <h2 class="station-title">Set Up Your Free Link Tracker</h2>
+      <span class="step-copy">To see which posts and platforms are actually bringing visitors to your Kalyani link, start with the optional link-shortening and tracking site built exclusively for Kalyani Partners.</span>
+      <span class="tap-cue"><span class="tap-word tap-word-open">Tap to open</span><span class="tap-word tap-word-close">Tap to close</span><span class="tap-chevron" aria-hidden="true"></span></span>
     </summary>
     <div class="station-body">
+      <p class="see-intro">Here is how to set up your free account and create your short link:</p>
       <ol class="see-steps">
-        <li class="see-step">Copy your Kalyani link.
+        <li class="see-step"><strong>Copy your link:</strong> Click <strong>Copy</strong> below to copy your <strong>Kalyani Partner Link</strong>.
           <button type="button" class="step-btn" id="copyKalyaniLinkBtn">Copy your Kalyani link</button>
         </li>
-        <li class="see-step">Open the short link and tracking site and sign up with your name, email, and a password. Your partner code is filled in for you.
-          <a class="step-btn" href="https://gozhc.com/signup?code=KALYANI-JGHW-G7GF" target="_blank" rel="noopener">Join Shortlink/Tracking Site</a>
+        <li class="see-step"><strong>Open the tracker:</strong> Click <strong>The Gozhc Shortlink/Tracking Site</strong> button below. This opens gozhc.com in a new tab or window with your Kalyani partner code already filled in for you.
+          <a class="step-btn" href="https://gozhc.com/signup?code=KALYANI-JGHW-G7GF" target="_blank" rel="noopener">The Gozhc Shortlink/Tracking Site</a>
         </li>
-        <li class="see-step">Make a short link there and paste your Kalyani link into it.</li>
-        <li class="see-step">Use that short link in your posts. Check back anytime to see how many clicks each one got.</li>
+        <li class="see-step"><strong>Create your account:</strong> Enter your <strong>Name</strong> and <strong>Email</strong>, then choose a password (at least 10 characters) and type it a second time to confirm. Tap <strong>Show</strong> if you want to check what you typed.</li>
+        <li class="see-step"><strong>Save your login:</strong> Add your new password and gozhc.com to the text file you created earlier&mdash;and bookmark the site so it is easy to find next time.</li>
+        <li class="see-step"><strong>Finish signup:</strong> Click the blue <strong>Create my account</strong> button.</li>
+        <li class="see-step"><strong>Verify your email:</strong> Right after you submit the form, you will see the <strong>Check your email</strong> screen. Open your inbox (or spam/promotions folder), open the confirmation email from gozhc.com, and click the verification link inside within 24 hours&mdash;once verified, sign in to open your dashboard.</li>
+        <li class="see-step"><strong>Make your short link:</strong> Inside your gozhc.com dashboard, create a new short link and paste your <strong>Kalyani Partner Link</strong> (copied from <strong>Step 01</strong>) into it. Give it a short ending and label (such as <code>fb1</code> for Facebook) so you remember where you shared it.</li>
+        <li class="see-step"><strong>Paste it below &amp; track clicks:</strong> Paste your new gozhc.com short link into the box directly below so your copy-and-paste messages and AI posts automatically use it&mdash;then share it in your posts and check back on gozhc.com anytime to see how many clicks each link gets.</li>
       </ol>
       <div class="shortlink-field">
-        <label id="aiCustomShortLinkLabel" for="aiCustomShortLink">Got a short link? Paste it here and your AI helper message will use it.</label>
-        <input id="aiCustomShortLink" name="aiCustomShortLink" type="url" inputmode="url" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="Paste your short link here">
+        <label id="aiCustomShortLinkLabel" for="aiCustomShortLink">Got a short link? Paste it here and your messages and AI helper below will use it.</label>
+        <input id="aiCustomShortLink" name="aiCustomShortLink" type="url" inputmode="url" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="Paste your short link here" aria-describedby="shortLinkNote">
+        <p id="shortLinkNote" class="shortlink-note" role="status" aria-live="polite" hidden></p>
       </div>
     </div>
   </details>
@@ -164,8 +209,9 @@ function init_tracer() {
   <details class="station" id="invite-notes">
     <summary>
       <span class="step-label">Step 04 <span class="opt-tag">Optional</span></span>
-      <h2 class="station-title">Ready-to-send invite notes</h2>
+      <h2 class="station-title">Messages you can copy and paste</h2>
       <span class="step-copy">Copy a note, or rewrite it in your own words. Your link is filled in from the Member ID above. A short link pasted in the step above replaces it.</span>
+      <span class="tap-cue"><span class="tap-word tap-word-open">Tap to open</span><span class="tap-word tap-word-close">Tap to close</span><span class="tap-chevron" aria-hidden="true"></span></span>
     </summary>
     <div class="station-body">
       <div class="script-box">
@@ -190,8 +236,9 @@ function init_tracer() {
   <details class="station" id="writing-posts">
     <summary>
       <span class="step-label">Step 05 <span class="opt-tag">Optional</span></span>
-      <h2 class="station-title">AI helper for writing posts</h2>
+      <h2 class="station-title">Let an AI helper write your posts</h2>
       <span class="step-copy">Copy this message, paste it into Grok or ChatGPT, and it will write a week of posts for you.</span>
+      <span class="tap-cue"><span class="tap-word tap-word-open">Tap to open</span><span class="tap-word tap-word-close">Tap to close</span><span class="tap-chevron" aria-hidden="true"></span></span>
     </summary>
     <div class="station-body">
       <div id="aiPrompt">Act as a calm, grounded household researcher sharing educational tips about essential oil label transparency. Write 7 short, non-pushy social media posts and photo captions teaching readers how to turn an essential oil bottle around, look for the Latin botanical species name, check the bottom of the glass for a lot number and expiration date, and watch out for mineral oil or synthetic fragrance fillers. Never make medical claims, never use hype or sales pressure, and invite curious readers to read the free 16-page Household Botanical Blueprint at:
@@ -200,6 +247,13 @@ https://kalyanima.in/?ref=&lt;your ID#&gt;</div>
       <p class="ai-open-line"><a id="openGrokBtn" href="https://grok.com" target="_blank" rel="noopener">Open Grok</a> <span aria-hidden="true">&middot;</span> <a id="openChatgptBtn" href="https://chatgpt.com" target="_blank" rel="noopener">Open ChatGPT</a></p>
     </div>
   </details>
+  <div class="station-connector" aria-hidden="true"></div>
+
+  <section class="ops-done" aria-label="Your partner operations summary">
+    <h2 class="ops-done-title">Your partner operations summary</h2>
+    <p class="ops-done-body">Everything on this page flows in one straight line&mdash;from getting your link at the top to sharing the Blueprint and exploring the optional tools only when you feel ready. There is nothing complicated to memorize and nothing you have to do all at once. Start with the first two steps, share at whatever pace feels comfortable, and let the Kalyani archive do the rest for you.</p>
+    <button type="button" class="logout-link" id="partnerLogoutBtn">Log Out</button>
+  </section>
 
   <div class="more-links">
     <p>How you get paid is on <a href="/how-you-earn">its own page</a>.</p>
@@ -291,7 +345,7 @@ https://kalyanima.in/?ref=&lt;your ID#&gt;</div>
     const clean = cleanId();
     if (input && input.value !== clean) input.value = clean;
     writeSavedId(clean);
-    if (idLabel) idLabel.textContent = clean ? "Your Member ID" : "Your dōTERRA Member ID";
+    if (idLabel) idLabel.textContent = "Your dōTERRA Member ID Number";
     if (clean && idHint) idHint.textContent = "";
     if (funnelEl) {
       funnelEl.textContent = shareUrl(clean);
@@ -414,9 +468,40 @@ https://kalyanima.in/?ref=&lt;your ID#&gt;</div>
     el.addEventListener("input", syncAi);
     el.addEventListener("change", syncAi);
   }
+  const SHORT_KEY = "km_short_link";
+  if (shortEl) {
+    try { const saved = localStorage.getItem(SHORT_KEY); if (saved && !shortEl.value) shortEl.value = saved; } catch (e) {}
+    shortEl.addEventListener("input", function(){
+      try {
+        const v = shortEl.value.trim();
+        if (v) localStorage.setItem(SHORT_KEY, v); else localStorage.removeItem(SHORT_KEY);
+      } catch (e) {}
+    });
+  }
   watch(input);
   watch(shortEl);
   syncAi();
+
+  const shortNote = document.getElementById("shortLinkNote");
+  function updateShortNote(){
+    if (!shortNote || !shortEl) return;
+    const raw = shortEl.value.trim();
+    if (!raw) { shortNote.hidden = true; shortNote.textContent = ""; shortNote.className = "shortlink-note"; return; }
+    const ok = !!customShareUrl(raw);
+    shortNote.hidden = false;
+    if (ok) {
+      shortNote.className = "shortlink-note is-ok";
+      shortNote.textContent = "\u2713 Got it. Your messages and AI helper now use this link.";
+    } else {
+      shortNote.className = "shortlink-note is-bad";
+      shortNote.textContent = "That doesn\u2019t look like a link yet. Paste the whole short link, starting with https://gozhc.com/ \u2014 for now your messages are using your Kalyani Partner Link.";
+    }
+  }
+  if (shortEl) {
+    shortEl.addEventListener("input", updateShortNote);
+    shortEl.addEventListener("change", updateShortNote);
+  }
+  updateShortNote();
 
   if (copyAiBtn) copyAiBtn.addEventListener("click", function(){
     if (!aiReady()) { showNeedId(copyAiBtn); return; }
@@ -450,6 +535,7 @@ if (partnerLogoutBtn) partnerLogoutBtn.addEventListener("click", function(){
   try {
     localStorage.removeItem("km_partner_unlocked");
     localStorage.removeItem("km_verified_member_id");
+    localStorage.removeItem("km_short_link");
   } catch (e) {}
   var m = document.getElementById("memberId");
   if (m) {
@@ -479,7 +565,7 @@ if (partnerLogoutBtn) partnerLogoutBtn.addEventListener("click", function(){
   var transcriptLabel = document.getElementById("transcriptToggleLabel");
   var transcriptChevron = document.getElementById("transcriptChevron");
   var transcriptPanel = document.getElementById("transcriptPanel");
-  var FALLBACK = "4:32";
+  var FALLBACK = "3:38";
   function clock(seconds){
     var mins = Math.floor(seconds / 60);
     var secs = String(Math.floor(seconds % 60)).padStart(2, "0");
@@ -489,7 +575,7 @@ if (partnerLogoutBtn) partnerLogoutBtn.addEventListener("click", function(){
     if (!audio || !isFinite(audio.duration) || audio.duration <= 0) return false;
     var label = clock(audio.duration);
     if (durLabel) durLabel.textContent = label;
-    if (chip) chip.textContent = label + " \u2022 Voice Briefing";
+    if (chip) chip.textContent = "Optional \u2022 " + label;
     if (scrub) scrub.max = String(Math.floor(audio.duration));
     return true;
   }
@@ -499,7 +585,7 @@ if (partnerLogoutBtn) partnerLogoutBtn.addEventListener("click", function(){
       audio.addEventListener("durationchange", applyDuration);
       audio.addEventListener("error", function(){
         if (durLabel) durLabel.textContent = FALLBACK;
-        if (chip) chip.textContent = FALLBACK + " \u2022 Voice Briefing";
+        if (chip) chip.textContent = "Optional \u2022 " + FALLBACK;
       });
     }
     audio.addEventListener("timeupdate", function(){
@@ -540,19 +626,57 @@ if (partnerLogoutBtn) partnerLogoutBtn.addEventListener("click", function(){
       if (transcriptChevron) transcriptChevron.style.transform = isHidden ? "rotate(0deg)" : "rotate(180deg)";
     });
   }
+  // --- Jump pills follow the welcome audio ---
+  // Cue times (seconds) come from partner-info-top-audio.mp3 v20261210b (3:38).
+  // If the audio is re-recorded, these times MUST be updated to match the new recording.
+  var JUMP_CUES = [
+    { at: 100.28, step: 0 }, // Step 01: "In step one, type or paste..."
+    { at: 114.70, step: 1 }, // Step 02: "Doing that automatically embeds..."
+    { at: 145.48, step: 2 }, // Step 03: "Now, if you want to take things to the next level..."
+    { at: 202.56, step: 3 }, // Step 04: the word "four" in "Optional Step Four"
+    { at: 204.20, step: 4 }  // Step 05: the word "five" in "Optional Step Five"
+  ];
+  var jumpPills = Array.prototype.slice.call(document.querySelectorAll("[data-ops-jump]"));
+  var audioFinished = false;
+  function setJumpPill(index){
+    jumpPills.forEach(function(p, i){
+      var on = i === index;
+      p.classList.toggle("is-current", on);
+      p.classList.toggle("border-goldLuminous", on);
+      p.classList.toggle("text-goldLuminous", on);
+      p.classList.toggle("font-semibold", on);
+      p.classList.toggle("text-inkMuted", !on);
+      p.classList.toggle("border-goldAntique/30", !on);
+      if (on) p.setAttribute("aria-current", "step");
+      else p.removeAttribute("aria-current");
+      // Soft gold halo on the matching step card (same cue times as the pill).
+      var card = document.getElementById(p.getAttribute("data-ops-jump"));
+      if (card) card.classList.toggle("audio-halo", on);
+    });
+  }
+  function syncJumpPills(){
+    if (!audio || !jumpPills.length) return;
+    var t = audio.currentTime || 0;
+    var index = -1;
+    if (!audioFinished && !audio.ended) {
+      for (var i = 0; i < JUMP_CUES.length; i++) {
+        if (t >= JUMP_CUES[i].at) index = JUMP_CUES[i].step;
+      }
+    }
+    setJumpPill(index);
+  }
+  if (audio && jumpPills.length) {
+    audio.addEventListener("timeupdate", syncJumpPills);
+    audio.addEventListener("seeked", function(){ if (!audio.ended) audioFinished = false; syncJumpPills(); });
+    audio.addEventListener("play", function(){ audioFinished = false; syncJumpPills(); });
+    audio.addEventListener("ended", function(){ audioFinished = true; setJumpPill(-1); });
+    syncJumpPills();
+  }
   document.querySelectorAll("[data-ops-jump]").forEach(function(pill){
     pill.addEventListener("click", function(){
       var id = pill.getAttribute("data-ops-jump");
       var target = document.getElementById(id);
-      document.querySelectorAll("[data-ops-jump]").forEach(function(other){
-        var on = other === pill;
-        other.classList.toggle("is-current", on);
-        other.classList.toggle("border-goldLuminous", on);
-        other.classList.toggle("text-goldLuminous", on);
-        other.classList.toggle("font-semibold", on);
-        other.classList.toggle("text-inkMuted", !on);
-        other.classList.toggle("border-goldAntique/30", !on);
-      });
+      // The gold highlight follows Kalyani's audio (see syncJumpPills above), not clicks.
       if (!target) return;
       if (target.tagName === "DETAILS") target.open = true;
       target.scrollIntoView({ behavior: "smooth", block: "start" });
