@@ -199,10 +199,45 @@ function init_tracer() {
         <li class="see-step"><strong>Paste it below &amp; track clicks:</strong> Paste your new gozhc.com short link into the box directly below so your copy-and-paste messages and AI posts automatically use it&mdash;then share it in your posts and check back on gozhc.com anytime to see how many clicks each link gets.</li>
       </ol>
       <div class="shortlink-field">
+        <details class="gozhc-guide" id="gozhcGuide">
+          <summary><span class="gozhc-summary-text">Step-by-Step Guide: How to Create Your Free gozhc.com Tracking Link (5 Screenshots)</span></summary>
+          <div class="gozhc-book" id="gozhcBook" tabindex="0" aria-label="Five-step gozhc.com guide. Left and right arrow keys change the page.">
+            <div class="gozhc-top">
+              <p class="gozhc-kicker" id="gozhcKicker">Page 1 of 5</p>
+              <div class="gozhc-pages" role="group" aria-label="Guide pages">
+                <button type="button" class="gozhc-page is-current" data-gozhc-page="0" aria-current="page" aria-label="Page 1, Create Your Free gozhc.com Account">1</button>
+                <button type="button" class="gozhc-page" data-gozhc-page="1" aria-label="Page 2, Confirm Your Email Address">2</button>
+                <button type="button" class="gozhc-page" data-gozhc-page="2" aria-label="Page 3, Sign In to Your Dashboard">3</button>
+                <button type="button" class="gozhc-page" data-gozhc-page="3" aria-label="Page 4, Enter Your Member ID, Name Your Link &amp; Choose an Ending">4</button>
+                <button type="button" class="gozhc-page" data-gozhc-page="4" aria-label="Page 5, Copy Your Link, Save Notes, Grab a QR Code &amp; Track Clicks">5</button>
+              </div>
+            </div>
+            <button type="button" class="gozhc-screen" id="gozhcZoomOpen" aria-label="Enlarge this screenshot">
+              <img id="gozhcImg" src="/assets/gozhc-manual/step-1.webp" width="1367" height="1166" alt="Join gozhc.com form with partner code KALYANI-JGHW-G7GF already filled in" decoding="async">
+              <span class="gozhc-zoom-hint">Click to enlarge</span>
+            </button>
+            <div class="gozhc-copy">
+              <h3 class="gozhc-title" id="gozhcTitle">Create Your Free gozhc.com Account</h3>
+              <p class="gozhc-caption" id="gozhcCaption">Click <strong>The Gozhc Shortlink/Tracking Site</strong> button to open <code>gozhc.com</code> in a separate tab. Your Kalyani partner code (<code>KALYANI-JGHW-G7GF</code>) is already filled in for you at the top&mdash;enter your name, your email address, and a password (at least 10 characters), then click <strong>Create my account</strong>. <em>(Tip: Write down your <code>gozhc.com</code> email and password in your Kalyani Partner Folder and bookmark the page.)</em></p>
+            </div>
+            <div class="gozhc-nav">
+              <button type="button" class="gozhc-nav-btn" id="gozhcPrev" disabled>Previous</button>
+              <p class="gozhc-counter" id="gozhcCounter" aria-live="polite">Page 1 of 5</p>
+              <button type="button" class="gozhc-nav-btn gozhc-nav-next" id="gozhcNext">Next</button>
+            </div>
+          </div>
+        </details>
         <label id="aiCustomShortLinkLabel" for="aiCustomShortLink">Got a short link? Paste it here and your messages and AI helper below will use it.</label>
         <input id="aiCustomShortLink" name="aiCustomShortLink" type="url" inputmode="url" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="Paste your short link here" aria-describedby="shortLinkNote">
         <p id="shortLinkNote" class="shortlink-note" role="status" aria-live="polite" hidden></p>
       </div>
+      <dialog id="gozhcZoom" aria-labelledby="gozhcZoomTitle">
+        <form method="dialog" class="gozhc-zoom-bar">
+          <button type="submit" class="gozhc-zoom-close" autofocus>Close</button>
+        </form>
+        <h2 id="gozhcZoomTitle">Create Your Free gozhc.com Account</h2>
+        <img id="gozhcZoomImg" alt="" width="1367" height="1166">
+      </dialog>
     </div>
   </details>
   <div class="station-connector" aria-hidden="true"></div>
@@ -681,6 +716,134 @@ if (partnerLogoutBtn) partnerLogoutBtn.addEventListener("click", function(){
       if (target.tagName === "DETAILS") target.open = true;
       target.scrollIntoView({ behavior: "smooth", block: "start" });
     });
+  });
+})();
+</script>
+<script>
+(function(){
+  var pages = [
+    {
+      title: "Create Your Free gozhc.com Account",
+      img: "/assets/gozhc-manual/step-1.webp",
+      w: 1367,
+      h: 1166,
+      alt: "Join gozhc.com form with partner code KALYANI-JGHW-G7GF already filled in",
+      caption: "Click <strong>The Gozhc Shortlink/Tracking Site</strong> button to open <code>gozhc.com</code> in a separate tab. Your Kalyani partner code (<code>KALYANI-JGHW-G7GF</code>) is already filled in for you at the top&mdash;enter your name, your email address, and a password (at least 10 characters), then click <strong>Create my account</strong>. <em>(Tip: Write down your <code>gozhc.com</code> email and password in your Kalyani Partner Folder and bookmark the page.)</em>"
+    },
+    {
+      title: "Confirm Your Email Address",
+      img: "/assets/gozhc-manual/step-2.webp",
+      w: 569,
+      h: 431,
+      alt: "Check your email confirmation screen",
+      caption: "Right after submitting the form, you will see a confirmation message asking you to verify your email. Open your inbox (check your spam or promotions folder if you do not see it within a minute), open the email from <code>gozhc.com</code>, and click the verification link inside within 24 hours."
+    },
+    {
+      title: "Sign In to Your Dashboard",
+      img: "/assets/gozhc-manual/step-3.webp",
+      w: 1367,
+      h: 1166,
+      alt: "gozhc.com sign-in form",
+      caption: "Once your email is verified, sign in with the email address and password you just created to open your personal link dashboard."
+    },
+    {
+      title: "Enter Your Member ID, Name Your Link & Choose an Ending",
+      img: "/assets/gozhc-manual/step-4.webp",
+      w: 1367,
+      h: 1166,
+      alt: "My links form for a member ID, an optional ending, and a private link name",
+      caption: "Inside <strong>My links</strong>, type your d&#333;TERRA Member ID into the top box&mdash;this automatically connects your Kalyani Partner Link (<code>https://www.kalyanima.in/?ref=&lt;your ID&gt;</code>). Before clicking <strong>Make my short link</strong>, you can optionally create your own ending (like <code>fb-1</code> so your link reads <code>gozhc.com/fb-1</code>) and give the link a private name (like <em>Facebook post, March</em>) that only you can see. Click <strong>Make my short link</strong>, and your new short link appears in the green bar ready to use."
+    },
+    {
+      title: "Copy Your Link, Save Notes, Grab a QR Code & Track Clicks",
+      img: "/assets/gozhc-manual/step-5.webp",
+      w: 1367,
+      h: 1166,
+      alt: "Active short links with Copy link, QR code, notes, and a click table",
+      caption: "Scroll down to see all of your active links in one place. For each link, you can click <strong>Copy link</strong> to paste it into your posts, click <strong>QR code</strong> to download a scannable code for flyers, type a reminder in <strong>Link notes</strong> (such as where and when you posted it) and click <strong>Save</strong>, and check the right-hand table anytime to see how many clicks each link received today, over the past 7 or 30 days, and which platform brought those visitors in."
+    }
+  ];
+
+  var book = document.getElementById("gozhcBook");
+  var img = document.getElementById("gozhcImg");
+  var titleEl = document.getElementById("gozhcTitle");
+  var captionEl = document.getElementById("gozhcCaption");
+  var kicker = document.getElementById("gozhcKicker");
+  var counter = document.getElementById("gozhcCounter");
+  var prevBtn = document.getElementById("gozhcPrev");
+  var nextBtn = document.getElementById("gozhcNext");
+  var zoomBtn = document.getElementById("gozhcZoomOpen");
+  var dialog = document.getElementById("gozhcZoom");
+  var zoomImg = document.getElementById("gozhcZoomImg");
+  var zoomTitle = document.getElementById("gozhcZoomTitle");
+  var pageBtns = Array.prototype.slice.call(document.querySelectorAll("[data-gozhc-page]"));
+  if (!book || !img || !dialog || !pageBtns.length) return;
+
+  var idx = 0;
+
+  function show(next){
+    if (next < 0 || next >= pages.length || next === idx) return;
+    idx = next;
+    var page = pages[idx];
+    img.src = page.img;
+    img.width = page.w;
+    img.height = page.h;
+    img.alt = page.alt;
+    titleEl.textContent = page.title;
+    captionEl.innerHTML = page.caption;
+    var label = "Page " + (idx + 1) + " of " + pages.length;
+    kicker.textContent = label;
+    counter.textContent = label;
+    prevBtn.disabled = idx === 0;
+    nextBtn.disabled = idx === pages.length - 1;
+    pageBtns.forEach(function(btn, i){
+      var on = i === idx;
+      btn.classList.toggle("is-current", on);
+      if (on) btn.setAttribute("aria-current", "page");
+      else btn.removeAttribute("aria-current");
+    });
+  }
+
+  pageBtns.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      show(Number(btn.getAttribute("data-gozhc-page")));
+    });
+  });
+  prevBtn.addEventListener("click", function(){ show(idx - 1); });
+  nextBtn.addEventListener("click", function(){ show(idx + 1); });
+  book.addEventListener("keydown", function(e){
+    if (e.key === "ArrowRight") { e.preventDefault(); show(idx + 1); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); show(idx - 1); }
+  });
+
+  var touchX = null;
+  var swiped = false;
+  zoomBtn.addEventListener("touchstart", function(e){
+    touchX = e.changedTouches[0].clientX;
+    swiped = false;
+  }, { passive: true });
+  zoomBtn.addEventListener("touchend", function(e){
+    if (touchX === null) return;
+    var dx = e.changedTouches[0].clientX - touchX;
+    touchX = null;
+    if (Math.abs(dx) > 48) {
+      swiped = true;
+      show(dx < 0 ? idx + 1 : idx - 1);
+    }
+  }, { passive: true });
+
+  zoomBtn.addEventListener("click", function(){
+    if (swiped) { swiped = false; return; }
+    var page = pages[idx];
+    zoomImg.src = img.currentSrc || img.src;
+    zoomImg.width = page.w;
+    zoomImg.height = page.h;
+    zoomImg.alt = page.alt;
+    zoomTitle.textContent = page.title;
+    if (typeof dialog.showModal === "function" && !dialog.open) dialog.showModal();
+  });
+  dialog.addEventListener("close", function(){
+    dialog.returnValue = "";
   });
 })();
 </script>
