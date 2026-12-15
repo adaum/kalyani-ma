@@ -1,4 +1,4 @@
-/* Test-only preview. Does not touch attribution, WhatsApp, Brevo, or the email form. */
+/* Home-page Blueprint fan. Does not touch attribution, WhatsApp, Brevo, or the email form. */
 (function () {
   var PAGES = [
     {
