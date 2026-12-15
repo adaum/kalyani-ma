@@ -29,7 +29,7 @@
   ];
 
   var END = PAGES.length;
-  var HOLD_MS = 3600;
+  var HOLD_MS = 3000;
   var SLIDE_MS = 460;
   var EASE = "cubic-bezier(0.22, 0.61, 0.36, 1)";
 
@@ -45,7 +45,8 @@
   if (!stage || !dialog || !view || !toggle) return;
 
   var cards = Array.prototype.slice.call(stage.querySelectorAll(".look-card"));
-  var order = cards.map(function (card) { return Number(card.dataset.page); });
+  var fanCaption = document.getElementById("lookFanCaption");
+  var slots = [2, 1, 0, 4, 3];
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   var userWantsPlay = !reduceMotion.matches;
   var deckInView = true;
@@ -69,58 +70,53 @@
   }
 
   function applySlots() {
-    order.forEach(function (page, slot) {
+    slots.forEach(function (page, slot) {
       var card = cards[page];
-      card.style.setProperty("--slot", String(slot));
       card.dataset.slot = String(slot);
-      card.tabIndex = slot === 0 ? 0 : -1;
+      card.tabIndex = slot === 2 ? 0 : -1;
     });
   }
 
-  function finishShuffle(front, instant) {
-    front.classList.add("no-motion");
-    front.classList.remove("is-leaving");
-    if (!instant) front.classList.add("is-rear");
-    order.push(order.shift());
-    applySlots();
-    void front.offsetWidth;
-    front.classList.remove("no-motion");
-    if (instant) {
-      shuffling = false;
-      arm();
-      return;
-    }
-    window.requestAnimationFrame(function () {
-      front.classList.remove("is-rear");
-      shuffling = false;
-      arm();
-    });
+  function setCaption() {
+    if (fanCaption) fanCaption.textContent = PAGES[slots[2]].caption;
+  }
+
+  function rotateSlots() {
+    var wrapped = slots[4];
+    slots[4] = slots[3];
+    slots[3] = slots[2];
+    slots[2] = slots[1];
+    slots[1] = slots[0];
+    slots[0] = wrapped;
   }
 
   function shuffle() {
-    if (shuffling || !order.length) return;
+    if (shuffling) return;
     shuffling = true;
-    var front = cards[order[0]];
+    var wrapping = cards[slots[4]];
     if (reduced()) {
-      finishShuffle(front, true);
+      rotateSlots();
+      applySlots();
+      setCaption();
+      shuffling = false;
+      arm();
       return;
     }
-    front.classList.add("is-leaving");
-    var settled = false;
-    function done(event) {
-      if (settled) return;
-      if (event && (event.target !== front || event.propertyName !== "transform")) return;
-      settled = true;
-      front.removeEventListener("transitionend", done);
-      finishShuffle(front);
-    }
-    front.addEventListener("transitionend", done);
-    window.setTimeout(function () { done(); }, 900);
-    order.slice(1).forEach(function (page, slot) {
-      var card = cards[page];
-      card.style.setProperty("--slot", String(slot));
-      card.dataset.slot = String(slot);
-    });
+    if (fanCaption) fanCaption.classList.add("is-fading");
+    wrapping.classList.add("is-wrapping", "no-motion");
+    rotateSlots();
+    applySlots();
+    void wrapping.offsetWidth;
+    wrapping.classList.remove("no-motion");
+    window.setTimeout(function () {
+      wrapping.classList.remove("is-wrapping");
+      setCaption();
+      if (fanCaption) fanCaption.classList.remove("is-fading");
+    }, 260);
+    window.setTimeout(function () {
+      shuffling = false;
+      arm();
+    }, 720);
   }
 
   function shouldPlay() {
@@ -436,6 +432,7 @@
   }
 
   applySlots();
+  setCaption();
   syncToggle();
   arm();
 })();
