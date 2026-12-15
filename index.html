@@ -596,6 +596,7 @@ function init_tracer() {
 </script>
 <script src="/js/ref-capture.js"></script>
   <link rel="canonical" href="https://kalyanima.in/" />
+<link rel="stylesheet" href="/css/look-inside.css">
   <meta property="og:image" content="https://kalyanima.in/images/blueprint-mockup.webp" />
 </head>
 <body>
@@ -1029,7 +1030,62 @@ document.querySelectorAll(".kalyani-audio-box").forEach(box => {
 </script>
 
 <!-- Archival Site Footer -->
-<div style="margin: 34px auto 0; max-width: 1080px; padding: 0 16px; text-align: center;"><img src="/images/blueprint-mockup.webp" alt="The Household Botanical Blueprint" style="width: 100%; height: auto; display: block; filter: drop-shadow(0 18px 36px rgba(0,0,0,0.55));" loading="lazy"></div>
+<div class="look-inside">
+  <div class="look-fit">
+    <div class="look-stage" id="lookStage">
+      <button type="button" class="look-card" data-page="0" data-slot="2" aria-label="The Household Botanical Blueprint. Tap to look inside.">
+        <img src="/images/look-inside/01-cover.webp" alt="" width="1592" height="2060" decoding="async" loading="lazy">
+        <span class="look-glass" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="6.5"/><path d="M16 16.5 20.5 21" stroke-linecap="round"/></svg></span>
+      </button>
+      <button type="button" class="look-card" data-page="1" data-slot="1" tabindex="-1" aria-label="From the village kolhu to modern labels. Tap to look inside.">
+        <img src="/images/look-inside/02-village.webp" alt="" width="1592" height="2060" decoding="async" loading="lazy">
+        <span class="look-glass" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="6.5"/><path d="M16 16.5 20.5 21" stroke-linecap="round"/></svg></span>
+      </button>
+      <button type="button" class="look-card" data-page="2" data-slot="0" tabindex="-1" aria-label="The 76.8% mineral oil audit. Tap to look inside.">
+        <img src="/images/look-inside/03-mineral-oil.webp" alt="" width="1592" height="2060" decoding="async" loading="lazy">
+        <span class="look-glass" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="6.5"/><path d="M16 16.5 20.5 21" stroke-linecap="round"/></svg></span>
+      </button>
+      <button type="button" class="look-card" data-page="3" data-slot="4" tabindex="-1" aria-label="Batch codes and expiration stamps. Tap to look inside.">
+        <img src="/images/look-inside/04-batch-codes.webp" alt="" width="1592" height="2060" decoding="async" loading="lazy">
+        <span class="look-glass" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="6.5"/><path d="M16 16.5 20.5 21" stroke-linecap="round"/></svg></span>
+      </button>
+      <button type="button" class="look-card" data-page="4" data-slot="3" tabindex="-1" aria-label="Cold-pressed carrier oils. Tap to look inside.">
+        <img src="/images/look-inside/05-carrier-oils.webp" alt="" width="1592" height="2060" decoding="async" loading="lazy">
+        <span class="look-glass" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="6.5"/><path d="M16 16.5 20.5 21" stroke-linecap="round"/></svg></span>
+      </button>
+    </div>
+  </div>
+  <p class="look-fan-caption" id="lookFanCaption">The Household Botanical Blueprint</p>
+  <div class="look-toolbar">
+    <p class="look-hint">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16.5 20.5 21" stroke-linecap="round"/></svg>
+      Tap to look inside
+    </p>
+    <button type="button" class="look-toggle" id="lookToggle" aria-pressed="true">
+      <svg class="look-icon-pause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="4" width="4.5" height="16" rx="1"/><rect x="14.5" y="4" width="4.5" height="16" rx="1"/></svg>
+      <svg class="look-icon-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg>
+      <span id="lookToggleLabel">Pause</span>
+    </button>
+  </div>
+</div>
+
+<dialog id="lookInsideDialog" aria-labelledby="lookInsideTitle">
+  <div class="look-shell">
+    <button type="button" class="look-x" id="lookClose" aria-label="Close">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke-linecap="round"/></svg>
+    </button>
+    <button type="button" class="look-arrow look-arrow-prev" id="lookPrev" aria-label="Previous page" disabled>
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <button type="button" class="look-arrow look-arrow-next" id="lookNext" aria-label="Next page">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="look-frame">
+      <div class="look-stage-view" id="lookStageView"></div>
+    </div>
+  </div>
+  <p class="look-sr" id="lookLive" aria-live="polite"></p>
+</dialog>
 
 <footer style="width: 100%; box-sizing: border-box; margin-top: 0; padding: 44px 24px 52px; background: #070f0b; border-top: 1px solid rgba(217, 168, 78, 0.25); text-align: center;">
   <div style="max-width: 760px; margin: 0 auto;">
@@ -1199,5 +1255,6 @@ document.querySelectorAll(".kalyani-audio-box").forEach(box => {
   }
 })();
 </script>
+<script src="/js/look-inside.js"></script>
 </body>
 </html>
