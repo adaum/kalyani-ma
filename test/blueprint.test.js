@@ -2,6 +2,7 @@ const { describe, it } = require('node:test');
 const assert = require('node:assert/strict');
 const { PDFDocument, PDFName } = require('pdf-lib');
 const handler = require('../api/blueprint');
+const { encodeRef, decodeRef } = require('../api/_lib/ref-code');
 
 function mockRes() {
   return {
@@ -81,7 +82,10 @@ async function page1Links(pdfBytes) {
 }
 
 function coverSiteLink(links) {
-  return links.filter((link) => /^https:\/\/www\.kalyanima\.in\/?(\?ref=|$)/.test(link.uri));
+  return links.filter((link) => (
+    link.uri === 'https://www.kalyanima.in'
+    || /^https:\/\/www\.kalyanima\.in\/a\/[a-z0-9]+$/.test(link.uri)
+  ));
 }
 
 describe('GET /api/blueprint', () => {
@@ -135,11 +139,15 @@ describe('GET /api/blueprint', () => {
 
   it('stamps a clickable Page 1 kalyanima.in URI that carries a sanitized partner ref', async () => {
     const pdfBytes = await stamp({ ref: '43434' });
+    const code = encodeRef('43434');
     const links = coverSiteLink(await page1Links(pdfBytes));
     assert.equal(links.length, 1);
     assert.equal(links[0].subtype, '/Link');
     assert.equal(links[0].uriKind, 'string');
-    assert.equal(links[0].uri, 'https://www.kalyanima.in/?ref=43434');
+    assert.equal(links[0].uri, `https://www.kalyanima.in/a/${code}`);
+    assert.equal(links[0].uri.includes('?ref='), false);
+    assert.equal(links[0].uri.includes('43434'), false);
+    assert.equal(decodeRef(code), '43434');
     assert.equal(links[0].uri.startsWith('/https'), false);
     assert.ok(links[0].rect);
     const [x1, y1, x2, y2] = links[0].rect;

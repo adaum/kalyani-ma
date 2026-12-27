@@ -42,6 +42,14 @@
     {
       "source": "/favicon.ico",
       "destination": "/favicon.svg"
+    },
+    {
+      "source": "/a/:code",
+      "destination": "/api/a?code=:code"
+    },
+    {
+      "source": "/a",
+      "destination": "/api/a"
     }
   ]
 }

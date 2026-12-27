@@ -2,6 +2,7 @@ const fs = require('fs');
 const path = require('path');
 const fontkit = require('@pdf-lib/fontkit');
 const { PDFDocument, PDFName, PDFFont, PDFString, rgb } = require('pdf-lib');
+const { encodeRef, isValidRef } = require('./_lib/ref-code');
 
 const DEFAULT_REF = '44405';
 const COVER_SITE_LABEL = 'kalyanima.in';
@@ -50,8 +51,10 @@ function sanitizeRef(rawRef) {
 }
 
 function coverSiteUrl(partnerRef) {
-  if (!partnerRef) return COVER_SITE_ORIGIN;
-  return `${COVER_SITE_ORIGIN}/?ref=${encodeURIComponent(partnerRef)}`;
+  if (!partnerRef || !isValidRef(partnerRef)) return COVER_SITE_ORIGIN;
+  const code = encodeRef(partnerRef);
+  if (!code) return COVER_SITE_ORIGIN;
+  return `${COVER_SITE_ORIGIN}/a/${code}`;
 }
 
 function trackedTextWidth(font, text, size, tracking) {
