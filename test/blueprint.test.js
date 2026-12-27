@@ -46,28 +46,42 @@ function uriFromAction(action) {
   return { text: String(uriObj), kind: 'name' };
 }
 
-async function page16Links(pdfBytes) {
+async function pageLinks(pdfBytes, pageIndex) {
   const pdfDoc = await PDFDocument.load(pdfBytes);
   const pages = pdfDoc.getPages();
   assert.equal(pages.length, 16);
-  const lastPage = pages[15];
-  const annots = lastPage.node.Annots();
-  assert.ok(annots, 'page 16 should have annotations');
+  const page = pages[pageIndex];
+  const annots = page.node.Annots();
+  assert.ok(annots, `page ${pageIndex + 1} should have annotations`);
   const links = [];
   for (let i = 0; i < annots.size(); i++) {
     const annot = pdfDoc.context.lookup(annots.get(i));
     const subtype = annot.lookup(PDFName.of('Subtype'))?.toString();
     const action = annot.lookup(PDFName.of('A'));
     const dest = annot.lookup(PDFName.of('Dest'));
+    const rect = annot.lookup(PDFName.of('Rect'));
     const uri = uriFromAction(action);
     links.push({
       subtype,
       dest: dest ? dest.toString() : null,
       uri: uri.text,
       uriKind: uri.kind,
+      rect: rect ? rect.asArray().map((n) => n.asNumber()) : null,
     });
   }
   return links;
+}
+
+async function page16Links(pdfBytes) {
+  return pageLinks(pdfBytes, 15);
+}
+
+async function page1Links(pdfBytes) {
+  return pageLinks(pdfBytes, 0);
+}
+
+function coverSiteLink(links) {
+  return links.filter((link) => /^https:\/\/www\.kalyanima\.in\/?(\?ref=|$)/.test(link.uri));
 }
 
 describe('GET /api/blueprint', () => {
@@ -78,7 +92,7 @@ describe('GET /api/blueprint', () => {
       uris.map((link) => link.uri).sort(),
       [
         'https://referral.doterra.me/44405',
-        'mailto:info@kalyanima.in?subject=Send%20Business%20Info',
+        'mailto:info@kalyanima.in?subject=How%20the%20Kalyani%20Sharing%20System%20Works',
       ].sort(),
     );
     for (const link of uris) {
@@ -98,7 +112,7 @@ describe('GET /api/blueprint', () => {
     assert.equal(mailtos.length, 1);
     assert.equal(
       mailtos[0].uri,
-      'mailto:info@kalyanima.in?subject=Send%20Business%20Info',
+      'mailto:info@kalyanima.in?subject=How%20the%20Kalyani%20Sharing%20System%20Works',
     );
   });
 
@@ -117,5 +131,55 @@ describe('GET /api/blueprint', () => {
     const wholesale = links.filter((link) => /referral\.doterra\.me/.test(link.uri));
     assert.equal(wholesale.length, 1);
     assert.equal(wholesale[0].uri, 'https://referral.doterra.me/44405');
+  });
+
+  it('stamps a clickable Page 1 kalyanima.in URI that carries a sanitized partner ref', async () => {
+    const pdfBytes = await stamp({ ref: '43434' });
+    const links = coverSiteLink(await page1Links(pdfBytes));
+    assert.equal(links.length, 1);
+    assert.equal(links[0].subtype, '/Link');
+    assert.equal(links[0].uriKind, 'string');
+    assert.equal(links[0].uri, 'https://www.kalyanima.in/?ref=43434');
+    assert.equal(links[0].uri.startsWith('/https'), false);
+    assert.ok(links[0].rect);
+    const [x1, y1, x2, y2] = links[0].rect;
+    assert.ok(x2 > x1);
+    assert.ok(y2 > y1);
+    assert.ok(Math.abs((x1 + x2) / 2 - 306) < 2, 'Page 1 site link should be horizontally centered');
+    assert.ok(y1 > 29 && y2 < 74, 'Page 1 site link should sit between the emblem and the gold border');
+
+    const page16 = await page16Links(pdfBytes);
+    const wholesale = page16.filter((link) => /referral\.doterra\.me/.test(link.uri));
+    const mailtos = page16.filter((link) => link.uri.startsWith('mailto:'));
+    assert.equal(wholesale.length, 1);
+    assert.equal(wholesale[0].uri, 'https://referral.doterra.me/43434');
+    assert.equal(wholesale[0].uriKind, 'string');
+    assert.equal(mailtos.length, 1);
+    assert.equal(
+      mailtos[0].uri,
+      'mailto:info@kalyanima.in?subject=How%20the%20Kalyani%20Sharing%20System%20Works',
+    );
+  });
+
+  it('stamps the bare Page 1 kalyanima.in URI when no ref is passed', async () => {
+    const pdfBytes = await stamp({});
+    const links = coverSiteLink(await page1Links(pdfBytes));
+    assert.equal(links.length, 1);
+    assert.equal(links[0].subtype, '/Link');
+    assert.equal(links[0].uriKind, 'string');
+    assert.equal(links[0].uri, 'https://www.kalyanima.in');
+    assert.equal(links[0].uri.includes('?ref='), false);
+
+    const page16 = await page16Links(pdfBytes);
+    const wholesale = page16.filter((link) => /referral\.doterra\.me/.test(link.uri));
+    assert.equal(wholesale.length, 1);
+    assert.equal(wholesale[0].uri, 'https://referral.doterra.me/44405');
+  });
+
+  it('stamps the bare Page 1 kalyanima.in URI when the supplied ref is invalid', async () => {
+    const links = coverSiteLink(await page1Links(await stamp({ ref: '!!!' })));
+    assert.equal(links.length, 1);
+    assert.equal(links[0].uriKind, 'string');
+    assert.equal(links[0].uri, 'https://www.kalyanima.in');
   });
 });
