@@ -1,8 +1,18 @@
 const fs = require('fs');
 const path = require('path');
+const fontkit = require('@pdf-lib/fontkit');
 const { PDFDocument, PDFName, PDFFont, PDFString, rgb } = require('pdf-lib');
 
 const DEFAULT_REF = '44405';
+const COVER_SITE_LABEL = 'kalyanima.in';
+const COVER_SITE_ORIGIN = 'https://www.kalyanima.in';
+const COVER_GOLD = rgb(0.796, 0.698, 0.475);
+const COVER_FONT_SIZE = 8.5;
+const COVER_TRACKING = 0.45;
+// Letter page is 612×792. The KALYANI ARCHIVE emblem ends near y=73.8 and the
+// inner gold border sits near y=29.6, so this baseline centers the label in
+// the empty band between them.
+const COVER_LABEL_BASELINE = 48.2;
 
 function actionUri(action) {
   if (!action) return '';
@@ -32,6 +42,86 @@ function setWholesaleUri(pdfDoc, annot, targetUrl) {
       S: 'URI',
       URI: uriString,
     }),
+  );
+}
+
+function sanitizeRef(rawRef) {
+  return String(rawRef).trim().replace(/[^a-zA-Z0-9_-]/g, '');
+}
+
+function coverSiteUrl(partnerRef) {
+  if (!partnerRef) return COVER_SITE_ORIGIN;
+  return `${COVER_SITE_ORIGIN}/?ref=${encodeURIComponent(partnerRef)}`;
+}
+
+function trackedTextWidth(font, text, size, tracking) {
+  let width = 0;
+  for (let i = 0; i < text.length; i++) {
+    width += font.widthOfTextAtSize(text[i], size);
+    if (i < text.length - 1) width += tracking;
+  }
+  return width;
+}
+
+function drawTrackedText(page, font, text, x, y, size, tracking, color) {
+  let cursorX = x;
+  for (const ch of text) {
+    page.drawText(ch, { x: cursorX, y, size, font, color });
+    cursorX += font.widthOfTextAtSize(ch, size) + tracking;
+  }
+}
+
+function addUriLink(pdfDoc, page, rect, targetUrl) {
+  const linkAnnot = pdfDoc.context.obj({
+    Type: 'Annot',
+    Subtype: 'Link',
+    Rect: rect,
+    Border: [0, 0, 0],
+    A: pdfDoc.context.obj({
+      Type: 'Action',
+      S: 'URI',
+      URI: PDFString.of(targetUrl),
+    }),
+  });
+  const annots = page.node.Annots();
+  if (annots) {
+    annots.push(linkAnnot);
+  } else {
+    page.node.set(PDFName.of('Annots'), pdfDoc.context.obj([linkAnnot]));
+  }
+}
+
+async function stampCoverSiteLink(pdfDoc, coverPage, partnerRef) {
+  const fontPath = path.join(process.cwd(), 'assets', 'fonts', 'Inter-SemiBold.ttf');
+  const font = await pdfDoc.embedFont(fs.readFileSync(fontPath), { subset: true });
+  const { width } = coverPage.getSize();
+  const textWidth = trackedTextWidth(font, COVER_SITE_LABEL, COVER_FONT_SIZE, COVER_TRACKING);
+  const x = (width - textWidth) / 2;
+  const y = COVER_LABEL_BASELINE;
+
+  drawTrackedText(
+    coverPage,
+    font,
+    COVER_SITE_LABEL,
+    x,
+    y,
+    COVER_FONT_SIZE,
+    COVER_TRACKING,
+    COVER_GOLD,
+  );
+
+  const padX = 1.5;
+  const padY = 1.25;
+  addUriLink(
+    pdfDoc,
+    coverPage,
+    [
+      x - padX,
+      y - COVER_FONT_SIZE * 0.22 - padY,
+      x + textWidth + padX,
+      y + COVER_FONT_SIZE * 0.78 + padY,
+    ],
+    coverSiteUrl(partnerRef),
   );
 }
 
@@ -73,7 +163,8 @@ function stampWholesaleLink(pdfDoc, lastPage, targetUrl) {
 module.exports = async function handler(req, res) {
   try {
     const rawRef = Array.isArray(req.query?.ref) ? req.query.ref[0] : (req.query?.ref || '');
-    const cleanRef = String(rawRef).trim().replace(/[^a-zA-Z0-9_-]/g, '') || DEFAULT_REF;
+    const partnerRef = sanitizeRef(rawRef);
+    const cleanRef = partnerRef || DEFAULT_REF;
 
     const rawRegion = Array.isArray(req.query?.region) ? req.query.region[0] : (req.query?.region || '');
     const cleanRegion = String(rawRegion).trim().toLowerCase();
@@ -87,8 +178,12 @@ module.exports = async function handler(req, res) {
     const existingPdfBytes = fs.readFileSync(pdfPath);
 
     const pdfDoc = await PDFDocument.load(existingPdfBytes);
+    pdfDoc.registerFontkit(fontkit);
     const pages = pdfDoc.getPages();
+    const coverPage = pages[0];
     const lastPage = pages[pages.length - 1];
+
+    await stampCoverSiteLink(pdfDoc, coverPage, partnerRef);
     const resources = lastPage.node.Resources();
     const fontDict = resources.lookup(PDFName.of('Font'));
     let inheritedFont = null;
